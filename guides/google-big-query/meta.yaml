@@ -40,7 +40,7 @@ remotes:
         locator: https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp
         name: Use the BigQuery MCP server
         classification: official
-        observed_at: "2026-09-30T21:25:43Z"
+        observed_at: "2026-12-01T03:28:04Z"
       - source: provider-documentation
         locator: https://docs.cloud.google.com/bigquery/docs/reference/mcp
         name: BigQuery MCP reference
@@ -66,7 +66,12 @@ provenance:
     locator: https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp
     name: Use the BigQuery MCP server
     classification: official
-    observed_at: "2026-09-30T21:25:43Z"
+    observed_at: "2026-12-01T03:28:04Z"
+  - source: provider-documentation
+    locator: https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids
+    name: list_dataset_ids
+    classification: official
+    observed_at: "2026-12-01T03:28:04Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/bigquery/docs/reference/mcp
     name: BigQuery MCP reference

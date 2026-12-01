@@ -4,16 +4,9 @@ setup_version: 1
 
 # Set up Google BigQuery
 
-You need:
+Use a Google Cloud project and a Google Account that can configure the **Google Auth platform** and create OAuth credentials. You need **Service Usage Admin** or **Owner** if the BigQuery API is not already enabled, and an IAM role such as **Project IAM Admin** to grant access. Have the Google Account email address of each connecting user ready.
 
-- A Google Cloud project and a Google Account that can administer it, configure the **Google Auth platform**, and create OAuth credentials.
-- **Service Usage Admin** or **Owner** access if the BigQuery API is not already enabled.
-- Suitable IAM administration access, such as **Project IAM Admin**, to grant roles.
-- The Google Account email address of every user who will connect from the Speakeasy AI Control Plane.
-
-Billing is optional for initial setup.
-
-Sign in to the [Google Cloud console](https://console.cloud.google.com).
+Billing is optional for initial setup; you can use the [BigQuery sandbox](https://docs.cloud.google.com/bigquery/docs/sandbox) without enabling it. Sign in to the [Google Cloud console](https://console.cloud.google.com).
 
 ### Enable the BigQuery API {#enable-bigquery-api}
 
@@ -23,6 +16,8 @@ Sign in to the [Google Cloud console](https://console.cloud.google.com).
 4. In **Search for APIs & Services**, enter `BigQuery API`.
 5. Open **BigQuery API**.
 6. If the API is not active, click **Enable**.
+
+There is no separate BigQuery MCP switch in Google Cloud.
 
 <!-- screenshot: the BigQuery API page showing Enable, or the enabled status if the API is already active -->
 
