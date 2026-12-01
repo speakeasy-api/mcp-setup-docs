@@ -41,6 +41,8 @@ Turn the server on:
 
 At first connection, complete Google's browser authorization with an account granted the roles in [Grant the BigQuery MCP roles](external.md#grant-bigquery-mcp-roles). An **External** app in **Testing** also requires that account under **Test users**.
 
+To verify the connection, use your connected MCP client to run `list_dataset_ids` with your Google Cloud project ID as `projectId`. A successful response can contain an empty list. Listing the server’s available tools is not enough to verify sign-in because Google allows that without authentication.
+
 <!-- screenshot: Settings > Identity with User Identity, the Google provider, and Manual selected; credentials redacted -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Google's BigQuery MCP documentation](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp).
