@@ -21,7 +21,7 @@ and live endpoint and OAuth metadata checks were refreshed at
   reference lists it as the server endpoint, and the Supported products table
   repeats it. A direct JSON-RPC `tools/list` request returned HTTP 200 from this
   URL during this run.
-- **Transport**: `streamable-http`. Google labels it **HTTP**. The reference
+- **Transport**: `streamable-http`. Google’s current guide labels it **Streamable HTTP**. The reference
   sends JSON-RPC by HTTPS POST with `accept: application/json,
   text/event-stream`, and the endpoint returned a JSON response to that request
   during this run; this is the schema's `streamable-http` transport.
@@ -396,6 +396,13 @@ values above. Sequence condition: follows {#copy-client-credentials}.
 with the values above, **Save**, then **Settings > Danger Zone > Server
 Availability** > **Enable MCP server**.
 
+After Google authorization, use a read-only tool call to verify the
+connection. Google’s [BigQuery MCP guide](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp#available-tools)
+maps `list_dataset_ids` to `datasets.list` and says `tools/list` does not
+require authentication. The [`list_dataset_ids` tool reference](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids)
+documents `projectId`; a returned list, even if empty, verifies that the
+call succeeded. Listing tools alone does not verify credentials.
+
 ## Open questions
 
 - **Exact console menu grouping**: provider docs deep-link to **IAM** and
@@ -445,10 +452,14 @@ Unless another timestamp is stated, sources below were observed or re-observed
 at `2026-08-06T23:23:41Z`:
 
 - `https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp` — endpoint,
-  HTTP transport label, API enablement, required IAM roles and permissions,
+  Streamable HTTP, API enablement, required IAM roles and permissions,
   OAuth/IAM and no-API-key statements, scope, redirect-URI rule, anonymous
   `tools/list`, limitations, billing/sandbox note, write-tool caveat, and
-  quotas.
+  quotas. Re-observed `2026-12-01T03:28:04Z`; the tool quota table also maps
+  `list_dataset_ids` to `datasets.list`.
+- `https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids`
+  — `projectId` input and dataset listing behavior; observed
+  `2026-12-01T03:28:04Z`.
 - `https://docs.cloud.google.com/bigquery/docs/reference/mcp` — endpoint,
   streamable-HTTP request shape, query billing project, and setup-relevant SQL
   tool behavior.
