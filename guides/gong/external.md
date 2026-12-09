@@ -4,7 +4,7 @@ setup_version: 1
 
 # Set up Gong
 
-Before you start, confirm:
+The Gong MCP server is available on any Gong plan. Before you start, confirm:
 
 - [ ] You are a Gong **tech admin**.
 - [ ] Each person who will connect has a paid Gong seat. Collaborator seats cannot connect.
