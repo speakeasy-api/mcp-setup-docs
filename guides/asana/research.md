@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: asana
-researched_at: "2026-08-06T23:24:28Z"
+researched_at: "2026-11-13T01:12:21Z"
 ---
 
 # Asana — Research Dossier
