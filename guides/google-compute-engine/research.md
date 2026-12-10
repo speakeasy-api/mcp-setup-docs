@@ -449,6 +449,7 @@ all steps below happen inside this one project.
     section for "Applications that use client-side JavaScript to
     access Google's APIs" — not this flow; leave it empty (flagged
     decision: the docs assign it to client-side-JS apps only).
+  - Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
   - "Click **Create**. The client is created. The **OAuth 2.0 client
     created** dialog opens."
 - Warning that belongs in the step above the click: the next dialog

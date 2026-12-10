@@ -122,7 +122,8 @@ Do not add an **Authorized JavaScript origins** value.
 
 Before clicking **Create**, prepare an approved secret store. The next dialog permits the client secret to be copied only once.
 
-Click **Create**. This opens **OAuth 2.0 client created**.
+7. Select **Use this client for an AI-powered agent**.
+8. Click **Create**. This opens **OAuth 2.0 client created**.
 
 <!-- screenshot: Create client with Web application and the callback template under Authorized redirect URIs -->
 

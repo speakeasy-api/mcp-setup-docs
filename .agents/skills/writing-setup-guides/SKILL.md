@@ -1,0 +1,105 @@
+---
+name: writing-setup-guides
+description: Write, refresh, revalidate or fix an MCP server setup guide in mcp-setup-docs (guides/<slug>/research.md, meta.yaml, external.md, speakeasy.md) by following the repository doctrine. Use for any ticket or PR asking for a new setup guide, a guide refresh or revalidation, a guide fix, or review feedback on a guide PR.
+---
+
+# Writing setup guides
+
+Paths below are relative to the mcp-setup-docs repository root. The doctrine
+in `doctrine/` is the authority; this skill only tells you which parts to read
+and in what order when you work a guide outside the GitHub factory. Read each
+file in full when the step names it. Do not rely on this summary instead.
+
+If you are running inside the GitHub factory (your assignment comes from
+`factory/coordinator.md`), do not use this skill: the coordinator's workflow
+applies, and it never commits.
+
+One working session plays every role the factory splits across agents:
+research, writing, then both reviews. Keep them as separate passes, in order.
+
+## 1. Read the ground rules
+
+Read `doctrine/constitution.md`, `doctrine/shared.md` and
+`doctrine/glossary.md`. The invariants (I1 to I8) apply in full, with one
+difference for ticket-driven work: you commit, push and open the PR yourself
+(step 7). The "never commit or push" rule in `shared.md` is for the GitHub
+factory's agents, whose workflow publishes for them.
+
+## 2. Pick the guide
+
+Resolve exactly one provider and a lowercase kebab-case slug. Check
+`guides/` first and reuse an existing slug when it is the same server; never
+create a duplicate under another name. If the provider or server is
+ambiguous, stop and ask rather than guessing.
+
+For an existing guide, read all four files before changing anything. A
+refresh reruns research against the current sources; existing files are
+input, not proof.
+
+## 3. Research (`research.md`, `meta.yaml`)
+
+Follow `doctrine/roles/technical-research.md`. It also needs:
+
+- `doctrine/speakeasy-setup.md` for the Speakeasy section skeleton the
+  Dossier transcludes;
+- `doctrine/ai-control-plane-oauth.md` for what the Control Plane's OAuth
+  client supports;
+- `schema/guide.v1.schema.json` for `meta.yaml`.
+
+`mise run probe-mcp-oauth -- <mcp-url>` reports a server's OAuth discovery,
+CIMD and DCR support. Every fact needs a documentation locator and an
+observed date. Anchors are minted here and nowhere else.
+
+For a revalidation ticket, recheck each source, update observed dates, and
+change facts only where the source changed.
+
+## 4. Write (`external.md`, `speakeasy.md`)
+
+Follow `doctrine/roles/writer.md` with the persona in
+`doctrine/personas/it-admin.md` unless the task names another. The Dossier
+is the fact ceiling: if a fact needed for first connection is missing, go
+back to step 3 or record an open question, never fill it in.
+
+## 5. Review your own draft
+
+Run both review passes as written, against your own files, and fix what they
+find:
+
+- `doctrine/roles/fidelity.md`: inventions, distortions and omissions
+  against the Dossier and metadata.
+- `doctrine/roles/review.md`: can the persona finish first connection cold,
+  using only the guide?
+
+If you believe a finding is wrong, say so in the PR with a one-line reason
+instead of dropping it silently.
+
+## 6. Lint
+
+```bash
+mise run lint-guide -- ../guides/<slug>
+```
+
+The task runs from `go/`, hence the `../`. Fix every error. Do not edit
+`go/generated/`; CI regenerates it after merge.
+
+## 7. Open the PR
+
+Commit only `guides/<slug>/`. Use a conventional title such as
+`docs: add <Provider> setup guide` or `docs: refresh <Provider> setup guide`.
+In the description, list:
+
+- what changed and the main sources;
+- open questions a person must answer (with why public docs could not);
+- disputed review findings, if any.
+
+When review comments arrive, apply them through the same passes: a fact
+change starts in `research.md`, then flows to the setup files.
+
+## Do not
+
+- Edit doctrine, personas, skills, schemas, `factory/` or other guides.
+  Note friction in the PR instead; `/tune-pipeline` turns recurring friction
+  into doctrine changes.
+- Put secret values anywhere.
+- Write "Gram" in prose.
+- Copy private Pulse catalogue content into the repository.
