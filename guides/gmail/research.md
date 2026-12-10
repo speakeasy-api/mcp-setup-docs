@@ -72,6 +72,7 @@ Start at the [Google Cloud console](https://console.cloud.google.com/) with the 
   {{ gram.oauth.callback_url }}
   ```
 
+- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
 - Before clicking **Create**, be ready to save the secret in an approved secret manager: Google shows and permits downloading the full client secret only at creation.
 - Click **Create**. Copy the **Client ID** and **Client Secret** for the Speakeasy AI Control Plane, and store the secret securely before closing the creation result.
 - Screenshot note: capture the client form showing **Web application** and the **Authorized redirect URIs** row, with any organization-specific values redacted.

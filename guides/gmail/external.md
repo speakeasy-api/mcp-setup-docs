@@ -78,9 +78,10 @@ If Google Auth Platform is already configured, retain your organization's approv
 
 Before you click **Create**, prepare to save the secret in an approved secret manager. Google shows and permits downloading the full client secret only at creation.
 
-7. Click **Create**.
-8. Copy the **Client ID** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials).
-9. Copy the **Client Secret** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials), and store it securely before closing the creation result.
+7. Select **Use this client for an AI-powered agent**.
+8. Click **Create**.
+9. Copy the **Client ID** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials).
+10. Copy the **Client Secret** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials), and store it securely before closing the creation result.
 
 If you closed the creation result without saving the full secret:
 

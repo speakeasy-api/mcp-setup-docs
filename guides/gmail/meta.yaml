@@ -43,6 +43,11 @@ documentation:
   external: external.md
   speakeasy: speakeasy.md
 provenance:
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257#agentic-client
+    name: Configure OAuth Clients for AI Agents
+    classification: official
+    observed_at: "2026-12-10T18:21:24Z"
   - source: google-developers
     locator: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server
     classification: official

@@ -115,7 +115,8 @@ If **Audience** is **External** and the app is in **Testing**, add every account
 
 Prepare secure password storage before the next action. Google says the client secret in the next dialog can be copied only once.
 
-7. Click **Create**.
+7. Select **Use this client for an AI-powered agent**.
+8. Click **Create**.
 
 Keep **OAuth 2.0 client created** open.
 
