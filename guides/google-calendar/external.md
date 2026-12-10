@@ -108,7 +108,8 @@ Each **Testing** authorization expires seven days after consent. When it expires
 
 Prepare an approved secret store before the next step. Google shows the client secret after creation and does not make it accessible again.
 
-7. Click **Create**.
+7. Select **Use this client for an AI-powered agent**.
+8. Click **Create**.
 
 This opens **OAuth 2.0 client created**.
 

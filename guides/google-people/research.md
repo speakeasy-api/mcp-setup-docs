@@ -174,6 +174,7 @@ Keep it selected throughout the Google steps.
 - Under **Authorized redirect URIs**, click **+ Add URI** and enter
   `{{ gram.oauth.callback_url }}` in **URIs**. **Authorized JavaScript
   origins** is not needed for this hosted server-side flow.
+- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
 - Warning: prepare an approved secret store before clicking **Create**. The
   next dialog permits the client secret to be copied only once.
 - Click **Create**. This opens **OAuth 2.0 client created**.
