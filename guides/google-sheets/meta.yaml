@@ -3,6 +3,7 @@ schema_version: 1
 slug: google-sheets
 title: Google Sheets
 summary: Connect Google Sheets data through Google's hosted Sheets MCP server.
+speakeasy_add_server: custom-remote
 credential_setup:
   options:
     - id: oauth-client

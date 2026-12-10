@@ -3,6 +3,7 @@ schema_version: 1
 slug: google-drive
 title: Google Drive
 summary: Connect Google's hosted Drive MCP server to read and create files under each user's existing Drive permissions.
+speakeasy_add_server: custom-remote
 credential_setup:
   options:
     - id: oauth-client

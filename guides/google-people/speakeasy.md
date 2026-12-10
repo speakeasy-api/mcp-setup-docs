@@ -4,32 +4,22 @@
 
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Click **Add new** to open **Add MCP server**.
+3. Choose **Hosted remotely**.
+4. On **New remote MCP server**, paste this URL into **MCP server URL**:
 
-- If **Google People** is in the catalog:
-  1. Choose **From the catalog**.
-  2. On the **MCP Catalog** page, find Google People in **Search MCP servers...**.
-  3. Open the matching entry.
-  4. Click **Add**.
-  5. In **Add to Project**, under **Identity**, select **User Identity**.
-  6. Click **Add to Project**. If a **Guardrails** step appears, click **Skip for now**.
-  7. When the dialog finishes, the result reads "Added, but disabled until identity is set up." Click **Finish setup** to open the server's **Settings**.
-- If no matching catalog entry is available:
-  1. Choose **Hosted remotely**.
-  2. On **New remote MCP server**, paste this URL into **MCP server URL**:
+   ```text
+   https://people.googleapis.com/mcp/v1
+   ```
 
-     ```text
-     https://people.googleapis.com/mcp/v1
-     ```
+5. Leave **User session issuer** at its default.
+6. Click **Verify connectivity**.
+7. Under **Identity**, select **User Identity**. The page preselects **No Identity** for this server, so change it.
+8. If **Guardrails** appears, leave it off.
+9. Click **Save**.
 
-  3. Leave **User session issuer** at its default.
-  4. Click **Verify connectivity**.
-  5. Under **Identity**, select **User Identity**. The page preselects **No Identity** for this server, so change it.
-  6. If **Guardrails** appears, leave it off.
-  7. Click **Save**.
+Speakeasy saves the server as **Disabled** and says to finish setup in **Settings > Identity**. This is expected for Google People; the next section finishes it.
 
-Either way, Speakeasy keeps the new server **Disabled** and says to finish setup in **Settings > Identity**. This is expected for Google People; the next section finishes it.
-
-<!-- screenshot: the Add MCP server page, or the matching provider catalog entry with User Identity selected -->
+<!-- screenshot: New remote MCP server with the URL verified and User Identity selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
