@@ -30,7 +30,7 @@ credential_setup:
 documentation:
   external: external.md
   speakeasy: speakeasy.md
-speakeasy_add_server: auto
+speakeasy_add_server: custom-remote
 remotes:
   - id: hosted
     url: https://people.googleapis.com/mcp/v1
