@@ -6,8 +6,6 @@ summary: Connect the Gmail remote MCP server with a Google Cloud OAuth client.
 speakeasy_add_server: custom-remote
 credential_setup:
   requirements:
-    - id: developer-preview
-      description: Membership in the Google Workspace Developer Preview Program with the Google Cloud project registered for preview access.
     - id: google-cloud-project
       description: A Google Cloud project with permission to enable services, such as the Service Usage Admin role.
   options:
@@ -34,11 +32,11 @@ remotes:
       - source: google-developers
         locator: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server
         classification: official
-        observed_at: "2026-09-30T21:25:46Z"
+        observed_at: "2026-12-09T02:51:17Z"
       - source: google-developers
         locator: https://developers.google.com/workspace/gmail/api/reference/mcp
         classification: official
-        observed_at: "2026-08-20T19:49:41Z"
+        observed_at: "2026-12-09T02:51:17Z"
 documentation:
   external: external.md
   speakeasy: speakeasy.md
@@ -51,42 +49,38 @@ provenance:
   - source: google-developers
     locator: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server
     classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: google-developers
     locator: https://developers.google.com/workspace/gmail/api/reference/mcp
     classification: official
-    observed_at: "2026-08-20T19:49:41Z"
-  - source: google-developers
-    locator: https://developers.google.com/workspace/preview
-    classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: google-cloud-console
     locator: https://console.cloud.google.com/
     classification: official
-    observed_at: "2026-08-20T19:49:41Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: google-cloud-docs
     locator: https://docs.cloud.google.com/mcp/authenticate-mcp
     classification: official
-    observed_at: "2026-08-20T19:49:41Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: google-cloud-docs
     locator: https://docs.cloud.google.com/service-usage/docs/enable-disable
     classification: official
-    observed_at: "2026-08-20T19:49:41Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: google-cloud-support
     locator: https://support.google.com/cloud/answer/15549257?hl=en
     classification: official
-    observed_at: "2026-08-20T19:49:41Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: provider-metadata
     locator: https://gmailmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
     name: Gmail MCP protected-resource metadata
     classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: provider-metadata
     locator: https://accounts.google.com/.well-known/oauth-authorization-server
     name: Google OAuth authorization-server metadata
     classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    observed_at: "2026-12-09T02:51:17Z"
   - source: speakeasy-doctrine
     locator: doctrine/speakeasy-setup.md
     classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    observed_at: "2026-12-09T02:51:17Z"
