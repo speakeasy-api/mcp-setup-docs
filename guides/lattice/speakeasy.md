@@ -1,23 +1,26 @@
 # Speakeasy setup
 
+## Guided setup (recommended) {#guided-setup}
+
+Take the guesswork out of connecting Lattice to your agents. Speakeasy guides you through creating the Lattice MCP server, registering the exact redirect URL, entering the Client ID, and testing the connection.
+
+In the MCP Catalog, find **Lattice** and click **Add**. Select **User Identity** to start guided setup.
+
+## Manual setup in Speakeasy
+
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Click **Add new** to open **Add MCP server**.
-3. Choose **Hosted remotely**.
-4. On **New remote MCP server**, paste this value into **MCP server URL**:
+3. Choose **From the catalog**.
+4. On the **MCP Catalog** page, find **Lattice** using **Search MCP servers...**.
+5. Open its entry and click **Add**.
+6. In the **Add to Project** dialog, under **Identity**, select **User Identity**.
+7. Click **Add to Project**. If the dialog offers a **Guardrails** step, finish it or click **Skip for now**.
 
-   ```
-   https://api.latticehq.com/mcp
-   ```
+Lattice requires a client registered by hand, so the server stays **Disabled** until setup is complete. Choose **Finish setup** to continue with the guided flow, or use the manual identity steps below.
 
-5. Click **Verify connectivity**.
-6. Under **Identity**, keep **User Identity** selected.
-7. Click **Save**. This opens the server's **Overview** page.
-
-Lattice requires a client registered by hand, so the server stays **Disabled** until you finish setup in **Settings > Identity**.
-
-<!-- screenshot: New remote MCP server with the Lattice URL and User Identity selected -->
+<!-- screenshot: Lattice's catalog entry in Add to Project with User Identity selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 

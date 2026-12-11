@@ -3,7 +3,7 @@ schema_version: 1
 slug: lattice
 title: Lattice
 summary: Connect Lattice's hosted MCP server so each user can work with the Lattice data and actions their existing permissions allow.
-speakeasy_add_server: custom-remote
+speakeasy_add_server: catalog
 credential_setup:
   options:
     - id: oauth-custom-server

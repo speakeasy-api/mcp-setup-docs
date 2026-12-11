@@ -20,7 +20,7 @@ researched_at: "2026-12-11T00:47:16Z"
 1. A Lattice Integrations Admin opens **Admin > Platform > MCP Server** and selects **Add MCP Server**. A custom server represents one AI system, and Lattice recommends naming it after that system. [S1, observed 2026-12-11]
 2. Lattice displays a **Client ID** and can display a **Client Secret**. The Client ID is needed in the Speakeasy AI Control Plane. Lattice says browser-based PKCE clients do not need a secret; its secret is optional and shown only once. Speakeasy can therefore use the public-client flow without a secret. [S1, S2, observed 2026-12-11]
 3. Before completing the Lattice server, the admin registers `{{ gram.oauth.callback_url }}` as its redirect URL. Lattice permits multiple redirect URLs, added individually. [S1, observed 2026-12-11]
-4. In the Speakeasy AI Control Plane, the admin adds the hosted endpoint, uses **User Identity**, selects the discovered issuer `https://api-auth.latticehq.com`, selects **Manual**, enters the Client ID, leaves **Client secret** blank, and enters the documented scopes as one space-separated string. [S1, S2, S4, observed 2026-12-11]
+4. In the Speakeasy AI Control Plane, the admin adds Lattice from the MCP Catalog, uses **User Identity**, selects the discovered issuer `https://api-auth.latticehq.com`, selects **Manual**, enters the Client ID, leaves **Client secret** blank, and enters the documented scopes as one space-separated string. [S1, S2, S4, observed 2026-12-11]
 5. Lattice documents these scopes: `offline_access`, `mcp:employees.read`, `mcp:feedback.read`, `mcp:feedback.write`, `mcp:goals.read`, `mcp:goals.write`, `mcp:grow.read`, `mcp:meetings.read`, `mcp:reviews.read`, `mcp:reviews.write`, `mcp:surveys.read`, `mcp:updates.read`, and `mcp:updates.write`. The troubleshooting page says omitting `offline_access` can force daily reauthentication. [S1, S3, observed 2026-12-11]
 6. Each user initiates the connection, signs in to Lattice, reviews the requested permissions, and selects **Allow**. [S1, observed 2026-12-11]
 
@@ -47,10 +47,10 @@ researched_at: "2026-12-11T00:47:16Z"
 
 ## Speakeasy setup
 
-Render the canonical `doctrine/speakeasy-setup.md` custom-remote path with these values:
+Render the canonical `doctrine/speakeasy-setup.md` catalog path with these values:
 
-- Add-server path: **Hosted remotely** (`speakeasy_add_server: custom-remote`).
-- Remote URL: `https://api.latticehq.com/mcp`.
+- Add-server path: find **Lattice** in the MCP Catalog (`speakeasy_add_server: catalog`).
+- Catalog remote URL: `https://api.latticehq.com/mcp`.
 - Identity mode: **User Identity**.
 - OAuth probe: `401` with PRM challenge; issuer `https://api-auth.latticehq.com`; CIMD absent; DCR absent; registration is **Manual**. [S4, observed 2026-12-11]
 - Credential: Client ID from [Create the custom server](#create-custom-server). Leave **Client secret** blank because this connection uses PKCE. [S1, S2, S4, observed 2026-12-11]
@@ -60,7 +60,7 @@ Render the canonical `doctrine/speakeasy-setup.md` custom-remote path with these
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-Use the fixed custom-remote creation steps and values above.
+Use the fixed catalog installation steps and values above.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
