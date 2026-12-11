@@ -46,11 +46,13 @@ Follow `doctrine/roles/technical-research.md`. It also needs:
   client supports;
 - `schema/guide.v1.schema.json` for `meta.yaml`.
 
-Start with every link in the ticket (vendor docs, help-centre articles,
-announcements, earlier tickets). Whoever wrote the ticket picked them for a
-reason, and they often answer things the vendor's main docs don't, such as
-regional endpoints or how a customer finds their region. Cite each one you
-use in the Dossier's provenance.
+Read every link in the ticket (vendor docs, help-centre articles,
+announcements, earlier tickets). Cite the public-safe sources you use in the
+Dossier's provenance. For internal or sensitive sources, use a bare ticket
+ID when safe or a neutral label, plus a sanitised summary. Never put internal
+URLs, customer identifiers or other confidential details in committed files
+or the PR. A private source does not replace public evidence where the
+doctrine requires it.
 
 `mise run probe-mcp-oauth -- <mcp-url>` reports a server's OAuth discovery,
 CIMD and DCR support. Every fact needs a documentation locator and an
@@ -113,8 +115,9 @@ Commit only `guides/<slug>/`. Use a conventional title such as
 In the description, list:
 
 - what changed and the main sources;
-- every link in the ticket, each with what you took from it or why you
-  didn't use it (it didn't load, it was superseded, or it wasn't relevant);
+- every ticket source, with what it established or why you couldn't read or
+  use it. Include only public-safe URLs; use a safe bare ticket ID or a
+  neutral label and a sanitised summary or reason for sensitive sources;
 - open questions a person must answer (with why public docs could not);
 - disputed review findings, if any.
 
