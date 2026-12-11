@@ -60,6 +60,24 @@ Follow `doctrine/roles/writer.md` with the persona in
 is the fact ceiling: if a fact needed for first connection is missing, go
 back to step 3 or record an open question, never fill it in.
 
+When the server has a Speakeasy catalogue entry on a fixed endpoint, or is
+getting one in a paired aicp PR, set `speakeasy_add_server: catalog` in
+`meta.yaml`, even if Pulse doesn't list it yet. Otherwise the guide falls
+back to Custom remote, and an install added that way never records the
+catalogue entry or version. Tenanted remotes still use Custom remote. If the
+paired aicp work also adds a guided setup wizard, start `speakeasy.md` with a
+`## Guided setup (recommended) {#guided-setup}` section before the manual
+steps, as `guides/github/speakeasy.md` does, and keep `research.md`
+consistent with the install path. Say in the PR that it merges alongside the
+aicp entry PR, since it points readers at an entry that doesn't exist until
+then.
+
+When the guide has a Guided setup section, its PR description must link the
+paired aicp wizard PR (not just the entry PR) and tell reviewers to merge the
+two together, or the wizard PR first. Merged on its own, the guide sends
+readers to a wizard that doesn't exist yet, and they land in the generic
+manual flow instead.
+
 ## 5. Review your own draft
 
 Run both review passes as written, against your own files, and fix what they
