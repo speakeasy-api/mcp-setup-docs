@@ -81,6 +81,11 @@ provenance:
     name: Remediate a failing test with the Vanta MCP
     classification: official
     observed_at: "2026-12-11T03:47:56Z"
+  - source: provider-documentation
+    locator: https://help.vanta.com/en/articles/14667543-vanta-eu-and-aus-regions-sign-in-integrations-and-data-residency
+    name: "Vanta EU and AUS regions: Sign-In, Integrations, and Data Residency"
+    classification: official
+    observed_at: "2026-12-11T03:47:56Z"
   - source: endpoint-observation
     locator: https://api.vanta.com/.well-known/oauth-authorization-server/mcp
     classification: official

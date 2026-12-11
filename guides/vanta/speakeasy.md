@@ -7,10 +7,10 @@
 3. Choose **From the catalog**.
 4. On the **MCP Catalog** page, find Vanta using **Search MCP servers...**.
 5. Open the Vanta catalog entry.
-6. Under **Select endpoints to include**, select only the endpoint matching your Vanta instance:
-   - United States: `https://mcp.vanta.com/mcp`
-   - Europe: `https://mcp.eu.vanta.com/mcp`
-   - Australia: `https://mcp.aus.vanta.com/mcp`
+6. Under **Select endpoints to include**, select only the endpoint matching the address you use to sign in to Vanta. Your organization's physical location does not determine its Vanta region:
+   - `app.vanta.com`: `https://mcp.vanta.com/mcp` (United States)
+   - `app.eu.vanta.com`: `https://mcp.eu.vanta.com/mcp` (Europe)
+   - `app.aus.vanta.com`: `https://mcp.aus.vanta.com/mcp` (Australia)
 7. Keep or change the **Server name**, then click **Continue**.
 8. In **Add to Project**, change **No Identity** to **User Identity**.
 9. Click **Add to Project**.
