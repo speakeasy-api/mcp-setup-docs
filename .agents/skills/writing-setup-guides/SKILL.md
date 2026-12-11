@@ -72,6 +72,12 @@ consistent with the install path. Say in the PR that it merges alongside the
 aicp entry PR, since it points readers at an entry that doesn't exist until
 then.
 
+When the guide has a Guided setup section, its PR description must link the
+paired aicp wizard PR (not just the entry PR) and tell reviewers to merge the
+two together, or the wizard PR first. Merged on its own, the guide sends
+readers to a wizard that doesn't exist yet, and they land in the generic
+manual flow instead.
+
 ## 5. Review your own draft
 
 Run both review passes as written, against your own files, and fix what they
