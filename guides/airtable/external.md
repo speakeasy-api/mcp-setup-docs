@@ -16,7 +16,7 @@ Base permissions determine what the connection can do:
 - **Commenter** or **Read-only** access can read, but cannot create or update records.
 - Interface-only access exposes only the data and actions available on supported interface pages. It does not provide access to the underlying base.
 
-If a base is missing when the user authorizes the connection, or the user can select only an interface, ask a base Owner, Creator, or organization administrator to grant the needed base-level access. This is a base-access issue, not a blocked integration; do not change the organization's third-party integration policy to fix it.
+If a base is missing after sign-in, first ask the user to reconnect and confirm that they selected it during Airtable consent. If the base cannot be selected, ask a base Owner, Creator, or organization administrator to grant the needed base-level or interface access. This is an access issue, not a blocked integration; do not change the organization's third-party integration policy to fix it.
 
 <!-- screenshot: Airtable base or interface access dialog showing the user's permission level; no record data visible -->
 
