@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: postman
+title: Postman
+summary: Connect Postman so users can work with permitted workspaces, collections, APIs, mocks, and monitors through Postman's hosted MCP server.
+speakeasy_add_server: catalog
+aliases:
+  - com.postman/mcp
+credential_setup:
+  options:
+    - id: oauth-dynamic
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: postman-account
+      description: A Postman account with access to the resources each user needs
+    - id: us-region
+      description: Resources hosted in Postman's US region; the EU remote requires API-key authentication and is outside this catalogue entry
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: us-minimal
+    url: https://mcp.postman.com/minimal
+    transport: streamable-http
+    authentication:
+      - oauth-dynamic
+    provenance:
+      - source: provider-documentation
+        locator: https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/postman-mcp-remote-server/
+        name: Set up the Postman remote MCP server
+        classification: official
+        observed_at: "2026-12-12T06:13:00Z"
+      - source: endpoint-observation
+        locator: https://mcp.postman.com/minimal
+        classification: official
+        observed_at: "2026-12-12T06:13:00Z"
+      - source: endpoint-observation
+        locator: https://mcp.postman.com/.well-known/oauth-protected-resource/minimal
+        classification: official
+        observed_at: "2026-12-12T06:13:00Z"
+  - id: us-full
+    url: https://mcp.postman.com/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dynamic
+    provenance:
+      - source: provider-documentation
+        locator: https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/postman-mcp-remote-server/
+        name: Set up the Postman remote MCP server
+        classification: official
+        observed_at: "2026-12-12T06:13:00Z"
+      - source: endpoint-observation
+        locator: https://mcp.postman.com/mcp
+        classification: official
+        observed_at: "2026-12-12T06:13:00Z"
+      - source: endpoint-observation
+        locator: https://mcp.postman.com/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-12T06:13:00Z"
+provenance:
+  - source: speakeasy-native-catalog
+    locator: com.postman/mcp
+    name: Postman
+    classification: official
+    status: paired seeded entry defaults to US Minimal and also offers US Full; listing depends on catalogue deployment
+    observed_at: "2026-12-12T06:13:00Z"
+  - source: provider-documentation
+    locator: https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/overview/
+    name: About the Postman MCP server
+    classification: official
+    observed_at: "2026-12-12T06:13:00Z"
+  - source: provider-documentation
+    locator: https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/postman-mcp-remote-server/
+    name: Set up the Postman remote MCP server
+    classification: official
+    observed_at: "2026-12-12T06:13:00Z"
+  - source: endpoint-observation
+    locator: https://mcp.postman.com/.well-known/oauth-authorization-server
+    name: Postman MCP authorization-server metadata
+    classification: official
+    status: issuer is https://mcp.postman.com; authorization code and refresh token grants, S256 PKCE, CIMD, and dynamic client registration are advertised
+    observed_at: "2026-12-12T06:13:00Z"
+  - source: endpoint-observation
+    locator: https://mcp.eu.postman.com/minimal
+    classification: official
+    status: unauthenticated initialize returned 401 without OAuth resource metadata; provider documentation requires an API-key bearer token
+    observed_at: "2026-12-12T06:13:00Z"
