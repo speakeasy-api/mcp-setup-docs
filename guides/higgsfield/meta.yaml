@@ -66,3 +66,8 @@ provenance:
     classification: official
     status: CIMD supported and registration endpoint advertised
     observed_at: "2026-12-10T18:31:31Z"
+  - source: speakeasy-product-source
+    locator: https://github.com/speakeasy-api/aicp/tree/7878cc02134ca3f1bf3fcc7628ef0f39131820e4/client/dashboard
+    name: Speakeasy dashboard catalog, credentials, and availability flows
+    classification: official
+    observed_at: "2026-12-10T18:31:31Z"

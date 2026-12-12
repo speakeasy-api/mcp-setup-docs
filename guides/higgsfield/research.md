@@ -39,8 +39,9 @@ Per-guide values:
 - Add-server path: catalogue only. The public Speakeasy catalogue snapshot identifies `ai.higgsfield/mcp` as published with the fixed hosted remote.
 - Authentication option: OAuth with **User Identity**.
 - Discovered identity provider: `https://higgsfield.ai/_clerk`.
-- Client registration: **Auto-Configure**. The probe reports CIMD and DCR support, with CIMD preferred by the Control Plane when both are advertised.
-- Credential fields: none.
+- Client registration: automatic. The probe reports CIMD and DCR support, with CIMD preferred when both are advertised.
+- Current dashboard flow, checked against AICP `main` at commit `7878cc02134ca3f1bf3fcc7628ef0f39131820e4`: the catalog dialog uses **Continue**, optional **Skip** for Guardrails, then **Added to your project > View server**. A disabled installation retains **Finish setup**. Remote server credentials are under **Settings > Sign-in > Credentials**. The operator checks for an existing credential before using **Add credential** with **Each person's own account** and **New from scratch**. Disabled servers are enabled under **General > Availability** by choosing **Enabled**, selecting **Save**, then confirming with **Continue**.
+- Credential fields: none. Speakeasy discovers Higgsfield's Authorization Server and registers the Client automatically.
 - Fixed anchors carried from doctrine: `{#add-server-in-speakeasy}` and `{#connect-speakeasy-credentials}`.
 - Further reading: `https://higgsfield.ai/mcp`.
 - First-use outcome: each person signs in with their own Higgsfield account and follows Higgsfield's authorization prompts.
@@ -65,7 +66,8 @@ Source inventory from the sweep:
 - **Higgsfield site discovery — `https://higgsfield.ai/robots.txt` and `https://higgsfield.ai/sitemap.xml`:** checked for additional MCP setup or administration documentation; no separate setup guide was found.
 - **Live MCP and OAuth metadata — `mcp.higgsfield.ai` and `higgsfield.ai/_clerk`:** authentication and registration behavior.
 - **Speakeasy catalogue — `ai.higgsfield/mcp`:** publication state, title, transport, and remote URL.
-- **Speakeasy setup doctrine — `doctrine/speakeasy-setup.md`:** current Control Plane flow and fixed anchors.
+- **Speakeasy setup doctrine — `doctrine/speakeasy-setup.md`:** fixed guide structure and anchors.
+- **AICP dashboard source — `speakeasy-api/aicp` `main`:** current catalog installation, credential, and availability labels and transitions.
 
 Sources drawn from:
 
@@ -74,4 +76,5 @@ Sources drawn from:
 - `https://mcp.higgsfield.ai/.well-known/oauth-protected-resource/mcp` — observed `2026-12-10T18:31:31Z`. Backs the canonical resource URL, authorization server, scopes, and bearer-header method.
 - `https://higgsfield.ai/.well-known/oauth-authorization-server/_clerk` — observed `2026-12-10T18:31:31Z`. Backs the issuer and authorization and token endpoints, authorization-code and refresh-token grants, PKCE S256, CIMD support, and dynamic registration endpoint.
 - Speakeasy catalogue entry `ai.higgsfield/mcp` at snapshot `bd85ba749755a081ed57699d0c2e0f5e9fdf8edd` — observed `2026-12-10T18:31:31Z`. Backs the published status, title, fixed Streamable HTTP remote, and DCR support flag.
-- `doctrine/speakeasy-setup.md` — observed `2026-12-10T18:31:31Z`. Backs the transcluded Speakeasy-side flow, fixed anchors, and closing-pointer form.
+- `doctrine/speakeasy-setup.md` — observed `2026-12-10T18:31:31Z`. Backs the fixed anchors and closing-pointer form.
+- `speakeasy-api/aicp` `client/dashboard` at `main` commit `7878cc02134ca3f1bf3fcc7628ef0f39131820e4` — observed `2026-12-10T18:31:31Z`. Backs **Continue**, **Skip**, **Added to your project**, **View server**, **Finish setup**, **Settings > Sign-in > Credentials**, **Add credential**, **Each person's own account**, **New from scratch**, and the **General > Availability** enablement flow.
