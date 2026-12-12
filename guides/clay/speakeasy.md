@@ -8,7 +8,7 @@ In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**
 
 1. Review the setup plan. You need a Clay workspace administrator, or a teammate who can check the workspace setting, and each person who connects needs their own Clay account.
 2. On **Allow MCP clients**, select **Open Clay**. From the Clay homepage sidebar, open **Agent users**, then **Allowed MCP clients**. Find **Unknown** and turn it on. This policy permits clients created through dynamic client registration. Keep it on: disabling it blocks both new sign-ins and token refreshes for dynamically registered clients.
-3. Return to the wizard. The catalogue install automatically registers a client for the `mcp` scope, or reuses a matching enabled credential for this endpoint. It does not reuse a disabled credential or one for another endpoint. If automatic registration is not ready, select **Open identity settings**. Turn on a matching disabled Clay credential before creating another one. If no matching credential exists, follow [Connect your credentials](#connect-speakeasy-credentials) and choose **Dynamic Client Registration (DCR)**, then return to **Setup**.
+3. Return to the wizard. The catalogue install automatically registers a client for the `mcp` scope, or reuses a matching enabled credential for this endpoint. It does not reuse a disabled credential or one for another endpoint. If automatic registration is not ready, select **Open identity settings**. Turn on a matching disabled Clay credential before creating another one. If no matching credential exists, follow [Connect your credentials](#connect-speakeasy-credentials) and choose **Dynamic Client Registration (DCR)**, then return to **Setup**. Before sign-in, [enable the server if needed](#enable-server).
 4. Under **Clay sign-in**, select **Sign in** to open Clay in your browser. Sign in with a Clay account that belongs to the workspace and complete the authorization prompts.
 5. Under **Connection test**, select **Test connection**. The test initializes the connection and lists the available tools without calling any tool.
 
@@ -58,7 +58,9 @@ If no matching credential appears:
 4. If a matching credential from an earlier Clay sign-in is available, choose **New from existing** and select it. Otherwise, choose **New from scratch**, then choose **Dynamic Client Registration (DCR)** so Speakeasy can register the client automatically.
 5. Select **Add credential**.
 
-If the server shows **Disabled**, open **Settings > General > Availability**, select **Enabled**, and select **Save**. Select **Continue** if a confirmation appears.
+#### Enable the server if needed {#enable-server}
+
+If the server shows **Disabled**, open **Settings > General > Availability**, select **Enabled**, and select **Save**. Select **Continue** if a confirmation appears. Return to **Setup** before signing in.
 
 Clay limits client registration per source IP to a burst of four requests, with ten requests refilling per hour. If registration returns `429`, wait for the duration in `Retry-After`, then retry with the same server and credential setup. Do not remove an existing Clay credential or recreate the server to retry.
 
