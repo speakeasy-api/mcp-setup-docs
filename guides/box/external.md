@@ -30,8 +30,8 @@ integration.
 ### Find Custom Box MCP Server under Integrations {#find-custom-box-mcp-server}
 
 1. Select **Integrations**.
-2. Apply the **MCP Category** filter, or type `Custom Box MCP Server` in the
-   search bar at the top of the page.
+2. Open the **Categories** filter and choose **MCP**, or type
+   `Custom Box MCP Server` in the search bar at the top of the page.
 3. Find the **Custom Box MCP Server** tile. Some Box pages call this tile
    **Box MCP server**; if `Custom Box MCP Server` finds nothing, search for
    `Box MCP server` instead.
@@ -39,7 +39,7 @@ integration.
 Do not use the **Box MCP Server** tab, which controls tool access, or a named
 partner tile.
 
-<!-- screenshot: the Integrations page with the MCP Category filter applied, or Custom Box MCP Server in the search bar, and the Custom Box MCP Server tile visible -->
+<!-- screenshot: the Integrations page with the Categories filter set to MCP, or Custom Box MCP Server in the search bar, and the Custom Box MCP Server tile visible -->
 
 ### Add Integration Credentials {#add-integration-credentials}
 

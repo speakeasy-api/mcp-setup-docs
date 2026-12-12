@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: box
-researched_at: 2026-08-28T23:25:24Z
+researched_at: 2026-12-09T02:46:43Z
 ---
 
 # Box — Research Dossier
@@ -15,8 +15,8 @@ and scope strings. `support.box.com` supplies the documented Admin/Co-Admin
 eligibility, no-DCR statement, and an alternate credential-creation surface.
 Where those properties disagree on UI, this dossier uses the product-doc flow
 and records the support flow as a documented alternative rather than merging
-the labels. All public sources below were observed on
-`2026-08-28T23:25:24Z` through Exa MCP.
+the labels. All listed public sources were fetched directly and revalidated on
+`2026-12-09T02:46:43Z`.
 
 ## Server facts
 
@@ -41,8 +41,9 @@ the labels. All public sources below were observed on
   and bearer headers as supported. Box's RFC 8414 metadata at
   `https://api.box.com/.well-known/oauth-authorization-server` names issuer
   `https://api.box.com` (no trailing slash), the same two endpoints, and no
-  `registration_endpoint` or CIMD support (observed 2026-09-30). [Set up the
-  MCP server; protected-resource metadata; authorization-server metadata]
+  `registration_endpoint` or CIMD support (observed
+  `2026-12-09T02:46:43Z`). [Set up the MCP server; protected-resource metadata;
+  authorization-server metadata]
 - **OAuth scope strings:** `root_readwrite`, `ai.readwrite`, and
   `docgen.readwrite`. These are API-level strings; Box's product setup pages
   name the UI section **Access scopes** but do not publish checkbox-to-string
@@ -56,9 +57,10 @@ the labels. All public sources below were observed on
   only content that their Box permissions permit. [Set up the MCP server;
   About Box MCP Server]
 - **Catalog path:** `meta.yaml` sets `speakeasy_add_server: catalog` and
-  records the Speakeasy MCP Catalog record `com.pulsemcp.mirror/box` as
-  present, so the guide renders only the catalog path. [Canonical Speakeasy
-  setup]
+  records the current Speakeasy MCP Catalogue entry `com.box/mcp` as present.
+  The legacy `com.pulsemcp.mirror/box` key remains an alias for existing
+  consumers, so the guide renders only the catalog path. [Canonical Speakeasy
+  setup; Speakeasy catalogue source]
 
 ## Credential flow
 
@@ -269,7 +271,7 @@ tool inventory. [Manage tool access; Available tools; MCP FAQ]
 ## Speakeasy setup
 
 Canonical source: `doctrine/speakeasy-setup.md` (gram main `68b3f78`),
-observed `2026-09-30T21:30:00Z`.
+observed `2026-12-09T02:46:43Z`.
 
 Per-guide values:
 
@@ -279,7 +281,7 @@ Per-guide values:
 - Authentication Option: `oauth-integration`, mapped to **User Identity**.
   **Client ID** and **Client Secret** come from `copy-client-credentials`;
   `{{ gram.oauth.callback_url }}` is entered at `set-redirect-uri`.
-- Probe outcome (2026-09-30): an unauthenticated JSON-RPC `initialize` POST
+- Probe outcome (2026-12-09T02:46:43Z): an unauthenticated JSON-RPC `initialize` POST
   returned 401 with `resource_metadata=
   "https://mcp.box.com/.well-known/oauth-protected-resource"`.
 - PRM issuer: `https://api.box.com/`. PRM `scopes_supported`: none.
@@ -386,13 +388,13 @@ None
   no-DCR, and the alternate credential surface.
 - **Speakeasy docs:** `https://www.speakeasy.com/docs/ai-control-plane/mcp-gateway/remote-servers`.
   Used to corroborate the supported remote transport and custom/catalog paths.
-- No community, partner, issue, or catalog record was used as factual authority.
-  The coordinator-supplied Pulse note establishes only that the snapshot was
-  ready and that the Box mapping remained unknown; no private data is recorded.
+- No community, partner, or issue record was used as factual authority. The
+  Speakeasy catalogue source was checked only to confirm the current guide key
+  and endpoint; Box documentation remains authoritative for provider setup.
 
 ### Source records
 
-All records below were observed `2026-08-28T23:25:24Z`.
+All records below were revalidated `2026-12-09T02:46:43Z`.
 
 - `https://docs.box.com/llms.txt` — Box public documentation index; backs the
   documentation-property sweep and discovery of current Box MCP pages.
@@ -428,9 +430,9 @@ All records below were observed `2026-08-28T23:25:24Z`.
 - `https://docs.box.com/en/box-admin-tools/box-admin-reference/enterprise-settings-content-sharing-tab`
   — backs **Box Doc Gen**, **Box Doc Gen Permissions**, its choices, and its
   disabled default.
-- `https://docs.box.com/en/box-admin-tools/reporting-and-insights/mcp-server-activity-report`
-  — swept as current admin documentation; it concerns later usage reporting
-  and contributes no rendered setup step.
+- `https://docs.box.com/en/box-admin-tools/reporting-and-insights/mcp-tool-calls-report`
+  — redirected to the current **MCP Tool Calls Report** documentation; it
+  concerns later usage reporting and contributes no rendered setup step.
 - `https://developer.box.com/guides/box-mcp/` — backs the hosted Box MCP server
   and manual OAuth client-credential model.
 - `https://developer.box.com/guides/box-mcp/setup` — backs endpoint, OAuth
@@ -444,26 +446,28 @@ All records below were observed `2026-08-28T23:25:24Z`.
 - `https://support.box.com/hc/en-us/articles/30900136778259` — backs Box Admin
   or Co-Admin eligibility and the alternate pre-filled-name/save/open flow.
 - `https://mcp.box.com/.well-known/oauth-protected-resource` — live official
-  metadata fetched through Exa; backs resource `https://mcp.box.com/`, resource
+  metadata fetched directly; backs resource `https://mcp.box.com/`, resource
   name **Box Model Context Protocol Server**, authorization server
   `https://api.box.com/`, bearer-header support, and official resource docs.
 - `https://www.speakeasy.com/docs/ai-control-plane/mcp-gateway/remote-servers`
   — official Speakeasy documentation; backs streamable HTTP support and the
   catalog and custom-URL registration paths.
 - `doctrine/speakeasy-setup.md` — repository authority, observed
-  `2026-09-30T21:30:00Z` (gram main `68b3f78`); backs the transcluded
+  `2026-12-09T02:46:43Z` in the current checkout; backs the transcluded
   Speakeasy labels, fixed anchors, catalog path, custom identity provider
   route, and closing pointer form.
 - `https://api.box.com/.well-known/oauth-authorization-server` — observed
-  `2026-09-30T21:30:00Z`; backs issuer `https://api.box.com`, the
+  `2026-12-09T02:46:43Z`; backs issuer `https://api.box.com`, the
   authorization and token endpoints, and the absence of registration and
   CIMD support.
 - `https://developer.box.com/reference/get-authorize/` — observed
-  `2026-09-30T21:30:00Z`; backs the default of an omitted `scope` to the
+  `2026-12-09T02:46:43Z`; backs the default of an omitted `scope` to the
   application's configured scopes.
-- Live probe of `https://mcp.box.com` and its PRM on `2026-09-30T21:30:00Z`
+- Live probe of `https://mcp.box.com` and its PRM on `2026-12-09T02:46:43Z`
   — backs the 401 `resource_metadata` challenge, PRM issuer
   `https://api.box.com/`, and no advertised scopes.
-- Credential-free Pulse snapshot note supplied by the coordinator — establishes
-  snapshot readiness and an unknown Box mapping only. It is not treated as a
-  provider record, and no private catalog content is reproduced.
+- `speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.box/mcp/versions/1.0.0.json`
+  — current Speakeasy catalogue source; backs the `com.box/mcp` guide alias,
+  Box title, streamable HTTP endpoint, and catalogue presence. The earlier
+  Pulse mirror was not independently rechecked; its key remains only as a
+  legacy alias and is superseded as provenance by this source.

@@ -303,6 +303,7 @@ the selected project.
   **Authorized JavaScript origins** applies only to applications making Google
   API requests from client-side JavaScript and is not needed for this hosted
   server-side OAuth flow.
+- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
 - Warning before clicking **Create**: have a secure location ready. The next
   dialog shows the client secret for one-time copying.
 - Click **Create**. This opens **OAuth 2.0 client created**.
