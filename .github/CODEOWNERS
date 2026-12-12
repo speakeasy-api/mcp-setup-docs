@@ -1,0 +1,3 @@
+# Requests a review from the team on every pull request, including the software
+# factory's. A review request is also what moves the linked Linear ticket to In Review.
+* @speakeasy-api/speakeasy-maintainers

@@ -33,7 +33,7 @@ Open the server's **Settings** and find the **Identity** section.
 6. Open **Advanced**. In **Scope**, enter this value on one line. Do not leave **Scope** blank: a blank value requests every scope the Gmail server advertises, including `https://mail.google.com/`, which your Google app does not grant.
 
    ```text
-   https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose
+   https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/gmail.settings.basic
    ```
 
 7. Click **Save**. If Speakeasy asks you to confirm, click **Save changes**.
