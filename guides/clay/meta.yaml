@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: clay
+title: Clay
+summary: Connect Clay so each workspace member can use Clay through its hosted MCP server.
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: clay-admin-policy
+      description: Clay administrator has allowed Unknown MCP clients for the workspace
+    - id: clay-workspace-member
+      description: Each authorizing person is a member of the Clay workspace
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://api.clay.com/v3/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://university.clay.com/docs/connect-to-clay-mcp
+        name: Connect to Clay MCP
+        classification: official
+        observed_at: "2026-12-12T01:47:56Z"
+      - source: endpoint-observation
+        locator: https://api.clay.com/v3/mcp
+        classification: official
+        observed_at: "2026-12-12T01:47:56Z"
+      - source: endpoint-observation
+        locator: https://api.clay.com/.well-known/oauth-protected-resource/v3/mcp
+        classification: official
+        observed_at: "2026-12-12T01:47:56Z"
+      - source: endpoint-observation
+        locator: https://api.clay.com/.well-known/oauth-authorization-server
+        classification: official
+        observed_at: "2026-12-12T01:47:56Z"
+provenance:
+  - source: provider-documentation
+    locator: https://university.clay.com/docs/connect-to-clay-mcp
+    name: Connect to Clay MCP
+    classification: official
+    observed_at: "2026-12-12T01:47:56Z"
+  - source: endpoint-observation
+    locator: https://api.clay.com/v3/mcp
+    classification: official
+    observed_at: "2026-12-12T01:47:56Z"
+  - source: endpoint-observation
+    locator: https://api.clay.com/.well-known/oauth-protected-resource/v3/mcp
+    classification: official
+    observed_at: "2026-12-12T01:47:56Z"
+  - source: endpoint-observation
+    locator: https://api.clay.com/.well-known/oauth-authorization-server
+    classification: official
+    observed_at: "2026-12-12T01:47:56Z"
+  - source: speakeasy-native-catalog
+    name: Clay
+    classification: official
+    status: paired catalog entry with remote https://api.clay.com/v3/mcp
+    observed_at: "2026-12-12T01:47:56Z"
+  - source: repository-observation
+    locator: ../aicp/client/dashboard/src/pages/catalog/provider-setup/
+    name: Clay catalogue setup wizard
+    classification: official
+    observed_at: "2026-12-12T02:31:46Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-12T01:47:56Z"
