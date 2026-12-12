@@ -71,34 +71,36 @@ In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
 **MCP**, then select **Add new** to open **Add MCP server**. Choose **From the
 catalog**. On the **MCP Catalog** page, find Fathom using **Search MCP
 servers...**, open its catalog entry, and select **Add**. In **Add to Project**,
-keep **User Identity**, then select **Add to Project** (select **Skip for now**
-if a **Guardrails** step appears). After **Server added successfully**, select
-**Configure MCP settings**.
+keep **User Identity**, then select **Continue**. If the **Guardrails** step is
+offered, select **Add to Project** to add its recommended policy or **Skip** to
+finish without one.
 
-Speakeasy discovers Fathom's identity provider and registers a client
-automatically. There is no **Client ID** or secret to paste. If that cannot
-complete, the server is kept **Disabled** and the result says to finish setup
-in **Settings > Identity**.
+A completed install shows **Added to your project** and **View server**. Open
+**View server**. If identity setup did not complete, the server remains disabled
+and the result instead offers **Finish setup**.
+
+Speakeasy discovers Fathom's authorization server and dynamically registers a
+client during installation. There is no **Client ID** or secret to paste.
 
 Screenshot note: the Fathom catalog entry with the **Identity** choice.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section. Creation
-normally already shows **User Identity**, the `https://api.fathom.ai` provider,
-and **Auto-Configure**; keep only the Server Availability step. Otherwise,
-select **User Identity**, confirm the preselected provider is
-`https://api.fathom.ai` (a new one is badged **Will be created**), keep
-**Auto-Configure**, and select **Save**. If the server shows **Disabled**, open
-**Settings > Danger Zone > Server Availability** and turn on **Enable MCP
-server** so it shows **Enabled**.
+Open the server's **Settings**, then open **Sign-in > Credentials**. Confirm that
+an **Each person's own account** credential exists. Installation normally adds
+it automatically. If it is missing, select **Add credential**, choose **Each
+person's own account**, and complete the guided credential setup for the
+detected Fathom authorization server.
+
+If the server is disabled, open **Settings > General > Availability**, select
+**Enabled**, select **Save**, then select **Continue** in the confirmation.
 
 When provider access is first needed, complete Fathom's on-screen browser
 sign-in and authorization prompts with the account whose meeting data should be
 available.
 
-Screenshot note: **Settings > Identity** with **User Identity** selected, the
-Fathom provider, and **Auto-Configure**; values redacted.
+Screenshot note: **Settings > Sign-in > Credentials** with the Fathom
+credential; values redacted.
 
 The closing pointer is: This guide covers setup only. For anything beyond it —
 tool behavior, access, limits — see Fathom's MCP documentation at
@@ -152,6 +154,4 @@ https://developers.fathom.ai/mcp-docs.
 - `https://github.com/speakeasy-api/aicp/blob/bd85ba749755a081ed57699d0c2e0f5e9fdf8edd/server/internal/mcpregistry/catalogue/entries/ai.fathom/mcp/versions/1.0.0.json`
   — observed `2026-12-10T18:35:22Z`; Fathom catalog identity, title, remote URL,
   transport, and DCR support.
-- `doctrine/speakeasy-setup.md` — observed `2026-12-10T18:35:22Z`; fixed
-  Speakeasy-side flow, **Identity** labels, **Auto-Configure**, Server
-  Availability, screenshot notes, and anchors.
+- Speakeasy AI Control Plane `main` at `7878cc02134ca3f1bf3fcc7628ef0f39131820e4` — observed `2026-12-12`; current catalog install completion, optional Guardrails step, credential location and fallback, and availability controls. Source: `client/dashboard/src/pages/catalog/AddServerDialog.tsx`, `client/dashboard/src/pages/catalog/CatalogGuardrailsPhase.tsx`, `client/dashboard/src/components/detail/settings-groups.ts`, `client/dashboard/src/pages/mcp/x/tabs/settings/SettingsTab.tsx`, `client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx`, and `client/dashboard/src/pages/mcp/x/tabs/settings/sections/VisibilitySection.tsx`.
