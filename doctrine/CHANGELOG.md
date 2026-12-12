@@ -6,6 +6,16 @@ evidence (Run Records / Retro Notes) behind it. Required by constitution
 invariant I8; written by `/tune-pipeline` when a human approves a
 proposal, or by hand for direct human edits.
 
+## 2026-12-12: Refresh catalog, credential and availability steps in `doctrine/speakeasy-setup.md`
+
+Guide reviews #271, #272 and #280–#282 caught obsolete controls and
+catalog actions after a hosted save. Checked against AICP `47051c96`.
+Separate the two install paths, distinguish guided setup from completion
+and recovery, and check existing credentials before adding new ones.
+Document anonymous setup and require existing evidence for OAuth
+registration rather than a test client. Keep both fixed anchors and the
+path-selection rules unchanged (I1–I4). Human-approved under I8.
+
 ## 2026-09-30 — move credential setup to the Identity section
 
 Files: `doctrine/speakeasy-setup.md`, `guides/*/{speakeasy,external,research}.md`,
