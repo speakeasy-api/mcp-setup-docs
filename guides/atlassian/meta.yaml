@@ -3,7 +3,7 @@ schema_version: 1
 slug: atlassian
 title: Atlassian Rovo
 summary: Connect Atlassian Rovo so users can access their permitted Jira, Confluence, and Compass work through the hosted MCP server.
-speakeasy_add_server: auto
+speakeasy_add_server: custom-remote
 credential_setup:
   options:
     - id: oauth-dcr
@@ -31,73 +31,91 @@ remotes:
         locator: https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/
         name: Get started with the Atlassian MCP server
         classification: official
-        observed_at: "2026-09-30T00:00:00Z"
+        observed_at: "2026-12-09T02:46:54Z"
       - source: endpoint-observation
         locator: https://mcp.atlassian.com/v2/mcp
         classification: official
-        observed_at: "2026-09-30T00:00:00Z"
+        observed_at: "2026-12-09T02:46:54Z"
       - source: endpoint-observation
         locator: https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp
         classification: official
-        observed_at: "2026-09-30T00:00:00Z"
+        observed_at: "2026-12-09T02:46:54Z"
 provenance:
-  - source: pulsemcp
-    locator: query:atlassian
-    name: No exact current Atlassian Rovo title/name match
-    classification: mirror
-    status: ambiguous; one non-exact hit and no exact title/name match
-    observed_at: "2026-08-07T21:49:51Z"
-  - source: workflow-operator-notes
-    locator: assignment:atlassian
-    name: Speakeasy callback and catalog-path observations
+  - source: repository-observation
+    locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/entry.json
+    name: Speakeasy MCP Catalog Atlassian entry publication status
     classification: official
-    status: hosted callback confirmed; hosted outbound IP ranges unknown
-    observed_at: "2026-08-07T21:49:51Z"
+    status: first-party entry is unpublished
+    observed_at: "2026-12-12T00:30:25Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/versions/1.0.0.json
+    name: Speakeasy MCP Catalog Atlassian bundled version
+    classification: official
+    status: bundled version advertises v1 remotes; guide uses the verified v2 custom remote
+    observed_at: "2026-12-12T00:30:25Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx
+    name: Speakeasy MCP server Credentials section
+    classification: official
+    status: lists existing credentials and opens Add credential
+    observed_at: "2026-12-12T00:47:44Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/AddCredentialSheet.tsx
+    name: Speakeasy Add a credential sheet
+    classification: official
+    status: offers Each person's own account and Add credential
+    observed_at: "2026-12-12T00:47:44Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/VisibilitySection.tsx
+    name: Speakeasy MCP server Availability section
+    classification: official
+    status: offers Enabled and confirms Save with Continue
+    observed_at: "2026-12-12T00:47:44Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/
     name: Get started with the Atlassian MCP server
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/set-up-clients/
     name: Set up clients
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/authentication-and-authorization/
     name: Authentication and authorization
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/configure-oauth-2-1/
     name: Configure OAuth 2.1
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/configure-authentication-via-api-token/
     name: Configure authentication via API token
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/use-atlassian-rovo-mcp-server/
     name: Use Atlassian Rovo MCP Server
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/security-and-access-policies/docs/control-atlassian-mcp-server-settings/
-    name: Control Atlassian Rovo MCP server settings
+    name: Control Atlassian MCP server settings
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/security-and-access-policies/docs/specify-ip-addresses-for-product-access/
     name: Specify IP addresses for product access
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/security-and-access-policies/docs/available-atlassian-mcp-server-domains/
-    name: Available Atlassian Rovo MCP server domains
+    name: Available Atlassian MCP server domains
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/
     name: Troubleshoot and verify your setup
@@ -111,25 +129,25 @@ provenance:
   - source: endpoint-observation
     locator: https://mcp.atlassian.com/v2/mcp
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: endpoint-observation
     locator: https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: endpoint-observation
     locator: https://auth.atlassian.com/.well-known/oauth-authorization-server/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3
     name: Atlassian path-issuer authorization-server metadata (https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3)
     classification: official
-    status: CIMD supported and registration endpoint advertised; anonymous DCR registration returned HTTP 201
-    observed_at: "2026-09-30T00:00:00Z"
+    status: CIMD supported and registration endpoint advertised; registration write probe not repeated
+    observed_at: "2026-12-09T02:46:54Z"
   - source: endpoint-observation
     locator: https://auth.atlassian.com/.well-known/oauth-authorization-server
     name: Atlassian base authorization-server metadata
     classification: official
     status: base issuer advertises CIMD but no registration endpoint; not the issuer the PRM names
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
   - source: repository-doctrine
     locator: doctrine/speakeasy-setup.md
     name: Speakeasy setup canonical section
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-09T02:46:54Z"
