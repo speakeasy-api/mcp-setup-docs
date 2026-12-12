@@ -17,17 +17,16 @@
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-The Bearer Token you entered in the **Add to Project** dialog is already the server's credential. To confirm it, or to add it to an X server created without it:
+The Bearer Token you entered in the **Add to Project** dialog is already the server's credential. To confirm it, open **Settings > Sign-in** and check **Credentials**. If a credential is listed, you do not need to paste the token again.
 
-1. Open the server's **Settings** and find the **Identity** section.
-2. Select **Shared credential**.
-3. Under **Static credential**, select **Bearer**. Leave **Prefix** set to `Bearer`.
-4. In **Token**, paste the [**Bearer Token**](external.md#copy-bearer-token), without `Bearer ` in front of it.
-5. Click **Save**.
-6. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability**, turn on **Enable MCP server**, and click **Continue** to confirm. The server then shows **Enabled**.
+If no credential is listed:
 
-Do not add the token under **Custom Headers**.
+1. Under **Credentials**, click **Add credential**.
+2. Select **Static credential** and enter a name for the credential.
+3. Leave **Header name** set to `Authorization`. In **Value for Authorization**, enter `Bearer ` followed by the [**Bearer Token**](external.md#copy-bearer-token). Leave **Secret: stored encrypted, never shown** selected.
+4. Click **Add credential**.
+5. If the server shows **Disabled**, open **Settings > General**. Under **Availability**, select **Enabled** and click **Save**, then click **Continue** to confirm.
 
-<!-- screenshot: Settings > Identity with Shared credential and Bearer selected, token redacted -->
+<!-- screenshot: Settings > Sign-in showing the X credential, with the token redacted -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [X's MCP documentation](https://docs.x.com/tools/mcp).

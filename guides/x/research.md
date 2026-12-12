@@ -14,25 +14,29 @@ pipeline did not redraft it. The Guide was first researched
 
 - **Re-fetched and compared:** all ten `docs.x.com` and xurl sources in
   Provenance, unauthenticated probes of the remote URL and its OAuth
-  metadata, `doctrine/speakeasy-setup.md`, and the Speakeasy dashboard source
-  at `speakeasy-api/gram` main `af2eebf06a02239c680c251584fc2ac1adad24a1`
-  (2026-11-12).
+  metadata, `doctrine/speakeasy-setup.md`, and the Speakeasy dashboard source.
+  The existing-server credential and availability paths were checked again at
+  `speakeasy-api/aicp` main `7878cc02134ca3f1bf3fcc7628ef0f39131820e4`
+  (2026-12-12).
 - **Unchanged:** the remote URL, transport, app-only Bearer route, read-only
   limitation, no DCR or CIMD, enrollment and app-creation steps, one-time
   credential display, regeneration, and the credits prerequisite. External
   setup needed no wording change.
 - **Changed upstream:** the PRM and issuer metadata now advertise more scopes
   (recorded under Speakeasy setup). This does not affect the app-only Guide.
-- **Changed in Speakeasy:** gram #7296 (2026-10-08) renamed the **No
-  Identity** mode to **Manual**. gram #8037 (2026-10-29) renamed **Service
-  Account** to **Shared credential**, with format groups **Static
-  credential** (**Bearer**, **Basic**, **Manual**) and **Service account**.
-  gram #8250 (2026-10-28) replaced the **Server added successfully** banner
-  and **Configure MCP settings** with an **Added to your project** card that
-  links to the server with **View server**, and changed the Guardrails step's
-  dismiss control to **Skip**. `speakeasy.md` now uses the current labels.
-  `doctrine/speakeasy-setup.md` still carries the old ones and needs a
-  human-approved refresh.
+- **Changed in Speakeasy:** earlier product changes renamed **No Identity** to
+  **Manual** and **Service Account** to **Shared credential**, with format
+  groups **Static credential** (**Bearer**, **Basic**, **Manual**) and
+  **Service account**. They also replaced the **Server added successfully**
+  banner and **Configure MCP settings** with an **Added to your project** card
+  that links to the server with **View server**, and changed the Guardrails
+  step's dismiss control to **Skip**. The current existing-server path is
+  **Settings > Sign-in > Credentials**. An existing credential is reused; a
+  missing credential is added with **Add credential > Static credential** and
+  an `Authorization: Bearer <token>` stored header. **Availability** is under
+  **Settings > General**, not **Danger Zone**. `speakeasy.md` now uses the
+  current labels. `doctrine/speakeasy-setup.md` still carries the old creation
+  labels and needs a human-approved refresh.
 - **Not re-checked:** the Speakeasy MCP Catalog record
   `com.pulsemcp.mirror/xdevplatform-xmcp`. This run had no catalog or Pulse
   access (the public Pulse API needs a key), so its observation stays at
@@ -170,9 +174,9 @@ route and must not be substituted into this Guide.
 ## Speakeasy setup
 
 Per-guide values rendered into the canonical
-`doctrine/speakeasy-setup.md` skeleton (gram `main` `68b3f78`), with labels
-re-checked against gram `main` `af2eebf` (2026-11-12). Where the two differ,
-the product source governs:
+`doctrine/speakeasy-setup.md` skeleton, with labels re-checked against AICP
+`main` `7878cc021` (2026-12-12). Where the two differ, the product source
+governs:
 
 - Provider: X.
 - Remote URL: `https://api.x.com/mcp` (shared public endpoint; not tenanted).
@@ -181,8 +185,8 @@ the product source governs:
   title `X`. Render only the catalog path; enter `X` in the catalog search
   box.
 - Authentication Option: app-only Bearer Token (`api_key` in Metadata) →
-  identity mode **Shared credential** (the doctrine's **Service Account**,
-  renamed in gram #8037), **Static credential** format **Bearer**.
+  identity mode **Shared credential** (the doctrine's former **Service
+  Account** label), **Static credential** format **Bearer**.
 - Credential origin: **Bearer Token** from {#copy-bearer-token}, pasted raw
   into **Token**. The **Bearer** format shows a **Prefix** field that
   defaults to `Bearer` (`EMPTY_AGENT_CREDENTIAL` in
@@ -213,25 +217,32 @@ the product source governs:
 - Scope string: not applicable.
 - Identity default at creation: the catalog dialog preselects **User
   Identity** only when the entry supports OAuth client registration; X does
-  not, so the dialog starts on **Manual** (the doctrine's **No Identity**,
-  renamed in gram #7296). The Guide tells readers to select **Shared
-  credential** explicitly.
-- Add-dialog flow at gram `af2eebf` (`pages/catalog/AddServerDialog.tsx`,
+  not, so the dialog starts on **Manual** (the doctrine's former **No
+  Identity** label). The Guide tells readers to select **Shared credential**
+  explicitly.
+- Add-dialog flow in AICP (`pages/catalog/AddServerDialog.tsx`,
   `pages/catalog/CatalogGuardrailsPhase.tsx`): the configure step's primary
   button reads **Add to Project**, or **Continue** when a Guardrails step is
   offered (feature-flagged and limited to organization admins). The
   Guardrails step offers **Skip** and **Add to Project**. On success the
   dialog is titled **Added to Project** and shows a card reading **Added to
   your project** with **View server**, which opens the server. **Server added
-  successfully** and **Configure MCP settings** no longer exist (gram #8250).
-- Server Availability: a Shared credential entered at creation leaves the
-  server enabled (`configureCreatedIdentity.ts`). A server created without it
-  is held **Disabled** ("Added, but disabled until identity is set up." with
-  **Finish setup**), and saving the identity later does not enable it. So
+  successfully** and **Configure MCP settings** no longer exist.
+- Existing-server credentials at AICP `7878cc021` are under **Settings >
+  Sign-in > Credentials** (`CredentialsSection.tsx`). If a credential is
+  already listed, it is reused without entering the token again. If none is
+  listed, **Add credential > Static credential** starts with an
+  `Authorization` stored header; the reader enters `Bearer <token>` in
+  **Value for Authorization**, leaves **Secret: stored encrypted, never
+  shown** selected, and clicks **Add credential** (`AddCredentialSheet.tsx`,
+  `CredentialHeadersEditor.tsx`).
+- Availability: a Shared credential entered at creation leaves the server
+  enabled (`configureCreatedIdentity.ts`). A server created without it is held
+  **Disabled**. Adding a credential later does not enable it, so
   {#connect-speakeasy-credentials} ends with the conditional **Settings >
-  Danger Zone > Server Availability** step: turn on **Enable MCP server**,
-  then confirm with **Continue** in the **Enable MCP server?** dialog
-  (`DangerZoneSection.tsx`).
+  General > Availability** step: select **Enabled**, click **Save**, then
+  confirm with **Continue** in the **Enable MCP server?** dialog
+  (`SettingsTab.tsx`, `VisibilitySection.tsx`).
 - Further-reading URL: `https://docs.x.com/tools/mcp`.
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
@@ -254,17 +265,17 @@ and **Bearer** selected; redact the token.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Creation already configured the identity. To confirm it, or for an X server
-created without the credential: open the server's **Settings**, find the
-**Identity** section, select **Shared credential**, choose **Bearer** under
-**Static credential** with **Prefix** left at `Bearer`, paste the raw Bearer
-Token into **Token**, and click **Save**. If the server shows **Disabled**,
-open **Settings > Danger Zone > Server Availability**, turn on **Enable MCP
-server**, and click **Continue** to confirm, so it shows **Enabled**. Do not
-add the token under **Custom Headers**.
+Creation already configured the credential. To confirm it, open **Settings >
+Sign-in** and check **Credentials**. If a credential is listed, do not paste
+the token again. If none is listed, click **Add credential**, select **Static
+credential**, enter a name, leave **Header name** as `Authorization`, enter
+`Bearer <token>` in **Value for Authorization**, leave **Secret: stored
+encrypted, never shown** selected, and click **Add credential**. If the server
+shows **Disabled**, open **Settings > General**, select **Enabled** under
+**Availability**, click **Save**, and click **Continue** to confirm.
 
-Screenshot note: **Settings > Identity** with **Shared credential** and
-**Bearer** selected; redact the token.
+Screenshot note: **Settings > Sign-in** showing the X credential; redact the
+token.
 
 This guide covers setup only. For anything beyond it — billing, tool behavior,
 limits — see X's MCP documentation at
@@ -312,9 +323,9 @@ limits — see X's MCP documentation at
   used only for the fixed Speakeasy-side flow and anchors.
 - **Live endpoint probes:** the remote URL and its OAuth metadata, probed
   without credentials on 2026-09-30 and again on 2026-11-13.
-- **Speakeasy product source:** `speakeasy-api/gram` main `af2eebf`
-  (2026-11-12), `client/dashboard/src`, read to check the labels
-  `doctrine/speakeasy-setup.md` carries.
+- **Speakeasy product source:** `speakeasy-api/aicp` main `7878cc021`
+  (2026-12-12), `client/dashboard/src`, read to check the creation flow, the
+  existing-server credential path, and availability controls.
 
 ### Fact sources
 
@@ -378,24 +389,23 @@ limits — see X's MCP documentation at
   probes observed `2026-11-13T01:10:40Z` (first `2026-09-30T00:00:00Z`).
   Back the 401 `resource_metadata` challenge, the PRM issuer and scope list,
   the authorize and token endpoints, and the absence of DCR and CIMD.
-- `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`) — re-read
-  `2026-11-13T01:12:00Z`; unchanged since 2026-09-30. Backs the fixed
-  {#add-server-in-speakeasy} and {#connect-speakeasy-credentials} anchors,
-  the add-server navigation, resolved catalog path, the identity-at-creation
-  rules, the Server Availability step, and closing pointer form. Its
-  **Service Account**, **No Identity**, **Server added successfully** and
-  **Configure MCP settings** labels are stale; see the next entry.
-- `speakeasy-api/gram` main `af2eebf06a02239c680c251584fc2ac1adad24a1`
-  (2026-11-12) — observed `2026-11-13T01:18:00Z`.
-  `client/dashboard/src/components/app-sidebar.tsx`, `routes.tsx`,
-  `pages/mcp/MCP.tsx`, `pages/mcp/add/AddMcpServer.tsx`,
-  `pages/catalog/{Catalog.tsx,AddServerDialog.tsx,CatalogGuardrailsPhase.tsx}`,
-  `lib/remote-identity/components/{IdentityModeCards.tsx,ServiceAccountPanel.tsx,CredentialFields.tsx}`,
-  `lib/remote-identity/{model/credential.ts,drafts/useCredentialDraft.ts}`,
+- `doctrine/speakeasy-setup.md` — re-read `2026-11-13T01:12:00Z`; unchanged
+  since 2026-09-30. Backs the fixed {#add-server-in-speakeasy} and
+  {#connect-speakeasy-credentials} anchors, add-server navigation, resolved
+  catalog path, identity-at-creation rules, conditional availability step,
+  and closing pointer form. Its **Service Account**, **No Identity**, **Server
+  added successfully** and **Configure MCP settings** labels are stale; see
+  the next entry.
+- `speakeasy-api/aicp` main
+  `7878cc02134ca3f1bf3fcc7628ef0f39131820e4` (2026-12-12) — observed
+  `2026-12-12T00:20:49Z`. `client/dashboard/src/pages/catalog`,
+  `lib/authorization-servers`,
   `pages/sources/remote-mcp/configureCreatedIdentity.ts`, and
-  `pages/mcp/x/tabs/settings/sections/{authentication/AuthenticationSection.tsx,authentication/RemoteMcpIdentitySection.tsx,DangerZoneSection.tsx}`.
-  Backs every Speakeasy label in `speakeasy.md`, the **Prefix** default, the
-  add-dialog flow, and the creation outcome.
+  `pages/mcp/x/tabs/settings/{SettingsTab.tsx,sections/VisibilitySection.tsx,sections/authentication}`.
+  Backs the Speakeasy labels in `speakeasy.md`, the **Prefix** default, the
+  add-dialog flow, the creation outcome, **Settings > Sign-in > Credentials**,
+  the static `Authorization` header form, and **Settings > General >
+  Availability**.
 - Speakeasy MCP Catalog record `com.pulsemcp.mirror/xdevplatform-xmcp`
   (title `X`) — observed `2026-09-30T00:00:00Z`, `source: pulsemcp`; not
   re-checked on 2026-11-13 (no catalog access). Backs catalog presence and
