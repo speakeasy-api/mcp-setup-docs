@@ -161,7 +161,8 @@ Google can request more information through the support and developer-contact em
    ```
 
 7. Prepare a secure location for the client secret, which the next dialog shows for one-time copying.
-8. Click **Create**.
+8. Select **Use this client for an AI-powered agent**.
+9. Click **Create**.
 
 This opens **OAuth 2.0 client created**.
 

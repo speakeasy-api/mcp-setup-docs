@@ -168,6 +168,7 @@ copy its credentials, and conditionally allow it in the Google Admin console.
   {{ gram.oauth.callback_url }}
   ```
 
+- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
 - Before clicking **Create**, prepare secure storage. Google's MCP
   authentication documentation says the client secret can be copied only once.
 - Click **Create** and keep **OAuth 2.0 client created** open.

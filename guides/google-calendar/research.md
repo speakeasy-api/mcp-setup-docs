@@ -183,6 +183,7 @@ Cloud project's organization.
 - Under **Authorized redirect URIs**, click **+ Add URI** and enter
   `{{ gram.oauth.callback_url }}` in **URIs**. The Calendar procedure does not
   require an **Authorized JavaScript origin** for this server connection.
+- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
 - Before clicking **Create**, prepare an approved secret store: Google says the
   client secret is visible only after creation and is not accessible again.
 - Click **Create**. This opens **OAuth 2.0 client created**.

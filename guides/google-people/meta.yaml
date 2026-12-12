@@ -30,7 +30,7 @@ credential_setup:
 documentation:
   external: external.md
   speakeasy: speakeasy.md
-speakeasy_add_server: auto
+speakeasy_add_server: custom-remote
 remotes:
   - id: hosted
     url: https://people.googleapis.com/mcp/v1
@@ -49,6 +49,11 @@ remotes:
         classification: official
         observed_at: "2026-09-30T21:25:46Z"
 provenance:
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257#agentic-client
+    name: Configure OAuth Clients for AI Agents
+    classification: official
+    observed_at: "2026-12-10T18:21:24Z"
   - source: provider-documentation
     locator: https://developers.google.com/people/v1/configure-mcp-server
     name: Configure the People API MCP server
