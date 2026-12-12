@@ -8,6 +8,7 @@ Observed 2026-12-12. This dossier covers the hosted Postman MCP server and does 
 - [Set up the Postman remote MCP server](https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/postman-mcp-remote-server/) — official endpoint and client setup instructions.
 - Unauthenticated protocol and OAuth discovery requests to the endpoints and metadata URLs recorded in `meta.yaml`. No client was registered and no API key was created or sent.
 - Workspace searches found no existing Postman catalogue entry or setup guide. The dashboard already had a regression fixture asserting that distinct Postman region and toolset URLs are retained; it was not an entry or endpoint claim.
+- The paired AICP dashboard source and GRW-573 review feedback establish the current chooser, completion, credential reuse, and availability controls described below.
 
 ## Established facts
 
@@ -23,9 +24,12 @@ Observed 2026-12-12. This dossier covers the hosted Postman MCP server and does 
 ## Installation decisions
 
 - Publish `com.postman/mcp` with US Minimal first and US Full second.
-- The endpoint chooser names both the region and toolset, explains the access difference, and preselects only **US · Minimal (recommended)**.
+- The endpoint chooser names both the region and toolset, explains the access difference, and preselects only **US · Minimal (recommended)**. Because the chooser permits multiple selections, choosing Full instead requires clearing Minimal before selecting **US · Full**. Automatic installs are limited to Minimal.
 - Use automatic per-user OAuth registration for both included remotes. Do not request or store a Postman API key.
 - Keep EU as a documented limitation until the install flow can represent region-specific authentication separately.
+- Current dashboard flow: when Guardrails are unavailable, installation uses **Add to Project**; when offered, it uses **Continue** followed by **Skip**. Success uses **Added to your project > View server**, while a disabled result offers **Finish setup**. Credentials are under **Settings > Sign-in > Credentials**. Reuse or turn on a matching credential before adding one; when adding, the flow offers **New from existing** or **New from scratch** with DCR. Disabled servers are enabled under **General > Availability** with **Enabled**, **Save**, and **Continue** when prompted.
+
+Screenshot notes: capture the endpoint chooser with Minimal selected and Full unselected, including the separate checkboxes; **Settings > Sign-in > Credentials** with an enabled matching Postman credential; and **Settings > General > Availability** with **Enabled** selected. Redact credential values.
 
 ## Human verification status
 
