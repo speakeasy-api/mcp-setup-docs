@@ -186,18 +186,23 @@ The documented path is Asana main app > profile photo > **Settings** >
 
 ## Speakeasy setup
 
-Canonical source: `doctrine/speakeasy-setup.md` (gram main `68b3f78`),
-observed `2026-12-10T06:19:30Z`.
+Canonical source: `doctrine/speakeasy-setup.md`, observed
+`2026-12-10T06:19:30Z`. The dashboard path was revalidated on 2026-12-10
+against AICP main `7a63054d02` and the paired catalogue branch at
+`f8172260c0`.
 
 Per-guide values:
 
 - Remote URL: `https://mcp.asana.com/v2/mcp` (shared, not tenanted)
-- Add-server path: catalog only (**From the catalog**), resolved by the
-  Speakeasy MCP Catalog record `com.pulsemcp.mirror/asana-mcp`.
-- Authentication Option: `oauth-mcp-app`, mapped to **User Identity**.
-  **Client ID** and **Client secret** come from {#create-mcp-app}; the
-  redirect `{{ gram.oauth.callback_url }}` is registered at
-  {#configure-oauth-redirect}.
+- Add-server path: catalog only (**From the catalog**), resolved by either
+  `com.asana/mcp` or the existing Speakeasy MCP Catalog mirror record
+  `com.pulsemcp.mirror/asana-mcp`. The `com.asana/mcp` entry is paired with
+  this guide but is not available until its catalogue change is published.
+- Authentication Option: `oauth-mcp-app`, mapped to **User Identity** during
+  installation and **Each person's own account** under **Settings > Sign-in >
+  Credentials**. **Client ID** and **Client secret** come from
+  {#create-mcp-app}; the redirect `{{ gram.oauth.callback_url }}` is
+  registered at {#configure-oauth-redirect}.
 - Probe outcome (2026-12-10): an unauthenticated JSON-RPC `initialize` POST
   returned 401 with `resource_metadata=
   "https://mcp.asana.com/.well-known/oauth-protected-resource/v2"`.
@@ -207,48 +212,60 @@ Per-guide values:
   `registration_endpoint` and no `client_id_metadata_document_supported`.
   Neither CIMD nor DCR is available.
 - Registration choice: **Manual**. The dashboard defaults to **Manual** here
-  because nothing automatic is advertised. Creation with **User Identity**
-  cannot register a client, so the server is kept **Disabled** and the
-  result points to **Settings > Identity**; the guide says this is expected
-  and ends with **Server Availability**.
-- Scope string for **Advanced > Scope**: `default`. Asana's integration
-  guide says to use `default` or omit `scope`; its Common issues section
-  says other scope values produce "Invalid scope(s) requested". A blank
-  **Scope** would request the PRM list, which is also only `default`.
+  because nothing automatic is advertised. Installation with **User
+  Identity** cannot register the client, so the server is kept **Disabled**
+  and **Finish setup** opens **Settings > Sign-in** with **Add a credential**.
+  The guide ends by selecting **Enabled** under **Settings > General >
+  Availability** and saving the change.
+- Credential path: **Add a credential** > **Each person's own account** >
+  **New from scratch**. Use the detected `https://app.asana.com`
+  authorization server, use a **Manual** client, enter the Asana client ID and secret,
+  select `default` under **Scopes**, and click **Add credential**.
+- Scope value for **Scopes**: `default`. Asana's integration guide says to use
+  `default` or omit `scope`; its Common issues section says other scope values
+  produce "Invalid scope(s) requested". An empty selection would request the
+  PRM list, which is also only `default`, but the guide selects the advertised
+  value explicitly.
 - Further reading: `https://developers.asana.com/docs/using-asanas-mcp-server`
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
+
+This path requires an **Asana** entry in the **MCP Catalog**. If it does not
+appear, stop and return after the catalogue entry is published.
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
 **MCP**, then click **Add new** to open **Add MCP server**. Choose **From
 the catalog**. On the **MCP Catalog** page, find **Asana** using **Search
 MCP servers...**, open its catalog entry, and click **Add**. In **Add to
-Project**, select **User Identity** under **Identity** (the dialog
-preselects **No Identity** unless the entry supports client registration),
-then click **Add to Project**. Finish or **Skip for now** any
-**Guardrails** step. Because Asana needs a hand-registered client, the
-result says to finish setup in **Settings > Identity** and the server stays
-**Disabled**.
+Project**, keep **User Identity** under **Identity**. If the primary button
+says **Add to Project**, click it. If it says **Continue**, click
+**Continue**, then click **Skip** on the guardrails step to add the server
+without a guardrail. Because Asana needs a hand-registered client, the
+server stays **Disabled**. Click **Finish setup** to open **Settings >
+Sign-in**.
 
 Screenshot note: Asana's catalog entry in **Add to Project** with **User
 Identity** selected.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-In the server's **Settings**, open the **Identity** section and select
-**User Identity**. In **Choose an identity provider**, confirm
-`https://app.asana.com` (badged **Will be created** when new), or choose it
-with **Search identity providers…**. Choose **Manual**, paste the **Client
-ID** and **Client secret** from {#create-mcp-app} (Asana requires the
-secret despite the "Optional" placeholder), enter `default` under
-**Advanced > Scope**, and click **Save**. This surface shows no redirect
-URI; {#configure-oauth-redirect} carries the callback check. Then open
-**Danger Zone > Server Availability** and turn on **Enable MCP server** so
-it shows **Enabled**.
+Under **Settings > Sign-in**, the **Add a credential** panel opens for the
+unfinished setup. If it is closed, click **Add credential** under
+**Credentials**. Enter a recognizable **Name**, choose **Each person's own
+account**, and keep **New from scratch** under **Sign-in**. Confirm the
+**Authorization Server** is `https://app.asana.com`, keep the client type
+**Manual**, paste the **Client ID** and **Client secret** from
+{#create-mcp-app}, select `default` under **Scopes**, and click **Add
+credential**. Asana requires the secret even if its field is described as
+optional. The registered redirect URI must still match
+`{{ gram.oauth.callback_url }}` from {#configure-oauth-redirect}.
 
-Screenshot note: **Settings > Identity** with **User Identity**, the
-`app.asana.com` provider, and **Manual** selected; credential values
-redacted.
+Then open **Settings > General > Availability**, select **Enabled**, click
+**Save**, and confirm the availability change.
+
+Screenshot note: **Settings > Sign-in > Credentials** with **Each person's
+own account**, the `app.asana.com` authorization server, **Manual**, and
+`default` selected; credential values redacted.
 
 Closing pointer: "This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see Asana's MCP documentation at
