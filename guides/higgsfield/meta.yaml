@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: higgsfield
+title: Higgsfield
+summary: Connect the Speakeasy AI Control Plane to Higgsfield's hosted MCP server so users can create images, videos, and other media with their own Higgsfield accounts.
+aliases:
+  - ai.higgsfield/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dynamic
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: higgsfield-account
+      description: A Higgsfield account for each person who will use the server
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.higgsfield.ai/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dynamic
+    provenance:
+      - source: provider-documentation
+        locator: https://higgsfield.ai/mcp
+        name: Higgsfield MCP
+        classification: official
+        observed_at: "2026-12-10T18:31:31Z"
+      - source: endpoint-observation
+        locator: https://mcp.higgsfield.ai/mcp
+        classification: official
+        observed_at: "2026-12-10T18:31:31Z"
+      - source: endpoint-observation
+        locator: https://mcp.higgsfield.ai/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-10T18:31:31Z"
+provenance:
+  - source: provider-documentation
+    locator: https://higgsfield.ai/mcp
+    name: Higgsfield MCP
+    classification: official
+    observed_at: "2026-12-10T18:31:31Z"
+  - source: speakeasy-catalogue
+    locator: ai.higgsfield/mcp
+    name: Higgsfield
+    classification: official
+    status: published entry with remote https://mcp.higgsfield.ai/mcp
+    observed_at: "2026-12-10T18:31:31Z"
+  - source: endpoint-observation
+    locator: https://mcp.higgsfield.ai/mcp
+    classification: official
+    status: unauthenticated initialize returned 401 with a resource_metadata challenge
+    observed_at: "2026-12-10T18:31:31Z"
+  - source: endpoint-observation
+    locator: https://mcp.higgsfield.ai/.well-known/oauth-protected-resource/mcp
+    name: Higgsfield protected-resource metadata
+    classification: official
+    observed_at: "2026-12-10T18:31:31Z"
+  - source: endpoint-observation
+    locator: https://higgsfield.ai/.well-known/oauth-authorization-server/_clerk
+    name: Higgsfield authorization-server metadata
+    classification: official
+    status: CIMD supported and registration endpoint advertised
+    observed_at: "2026-12-10T18:31:31Z"
+  - source: speakeasy-product-source
+    locator: https://github.com/speakeasy-api/aicp/tree/7878cc02134ca3f1bf3fcc7628ef0f39131820e4/client/dashboard
+    name: Speakeasy dashboard catalog, credentials, and availability flows
+    classification: official
+    observed_at: "2026-12-10T18:31:31Z"
