@@ -6,6 +6,17 @@ researched_at: 2026-11-14T09:12:52Z
 
 # Zapier — Research Dossier
 
+## Review follow-up 2026-12-12
+
+Review feedback was checked against `speakeasy-api/aicp` main at
+`7878cc02134ca3f1bf3fcc7628ef0f39131820e4` on 2026-12-12. The server
+settings flow has moved from **Identity** and **Danger Zone** to **Sign-in >
+Credentials** and **General > Availability**. The Guide now checks for the
+credential created during catalog installation before offering **Add
+credential**, and uses the current **Enabled**, **Save**, and **Continue**
+controls. No Zapier source was re-fetched and no Zapier provenance date was
+advanced in this follow-up.
+
 ## Revalidation 2026-11-14
 
 The catalogue worker revalidated this Guide for Linear GRW-459; the factory
@@ -155,16 +166,14 @@ MCP connection itself.
 ## Speakeasy setup
 
 Canonical source: `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`),
-observed `2026-09-30`. Labels re-checked against the product source at gram
-`main` `121c3bf` (2026-11-14): `client/dashboard/src/pages/catalog/AddServerDialog.tsx`,
-`pages/catalog/CatalogGuardrailsPhase.tsx`,
-`pages/catalog/useRemoteMcpInstallWorkflow.ts`,
-`pages/catalog/hooks/serverMetadata.ts`,
-`pages/mcp/x/tabs/settings/sections/authentication/CreationIdentityChoice.tsx`,
-`pages/mcp/x/tabs/settings/sections/authentication/AuthenticationSection.tsx`,
-`pages/mcp/x/tabs/settings/sections/DangerZoneSection.tsx`, and
-`lib/remote-identity/` (`components/IdentityModeCards.tsx`,
-`components/ProviderRow.tsx`, `drafts/useIdentityDraft.ts`). Where doctrine
+observed `2026-09-30`. The doctrine still describes the retired settings UI.
+Labels were re-checked against `speakeasy-api/aicp` main
+`7878cc02134ca3f1bf3fcc7628ef0f39131820e4` (2026-12-12):
+`client/dashboard/src/components/detail/settings-groups.ts`,
+`pages/mcp/x/tabs/settings/SettingsTab.tsx`,
+`pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx`,
+`pages/mcp/x/tabs/settings/sections/authentication/AddCredentialSheet.tsx`,
+and `pages/mcp/x/tabs/settings/sections/VisibilitySection.tsx`. Where doctrine
 and the product source differ, the product source governs.
 
 Per-guide values:
@@ -188,16 +197,18 @@ Per-guide values:
 - CIMD / DCR: no `client_id_metadata_document_supported`; registration
   endpoint `https://mcp.zapier.com/api/v1/oauth/register`; anonymous DCR
   returned 201 on `2026-09-30` (not repeated)
-- Registration choice: **Auto-Configure** (DCR, the only method offered).
-  The **Add to Project** dialog preselects **User Identity** when the
-  catalog entry advertises DCR or CIMD (`supportsAutomaticOAuth`); otherwise
-  it preselects **Manual**. The flag on the PulseMCP entry was not
-  re-checked, so the Guide tells the reader to select **User Identity** if it
-  is not already selected. Creation normally configures the identity; the
-  credential section is a confirmation plus the fallback.
-- Scope: none entered; **Auto-Configure** has no **Scope** control
-- Server Availability: rendered as a conditional final step when creation
-  left the server **Disabled**
+- Registration choice during catalog installation: **Auto-Configure** (DCR,
+  the only method offered in the creation flow checked on 2026-11-14). The
+  **Add to Project** dialog preselects **User Identity** when the catalog entry
+  advertises DCR or CIMD (`supportsAutomaticOAuth`); otherwise it preselects
+  **Manual**. The flag on the PulseMCP entry was not re-checked, so the Guide
+  tells the reader to select **User Identity** if it is not already selected.
+  Creation normally adds the credential. In the current settings UI, check
+  **Sign-in > Credentials** first and use **Add credential** only if it is
+  missing.
+- Scope: none entered during automatic registration
+- Server Availability: **Settings > General > Availability**, rendered as a
+  conditional final step when creation left the server **Disabled**
 - Further reading: `https://docs.zapier.com/mcp/get-started/quickstart` (the
   destination of the former `mcp/get-started/connect` link)
 
@@ -222,24 +233,21 @@ Screenshot note: the Zapier catalog entry with the **Identity** choice.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section. Creation
-normally already shows **User Identity**, the `mcp.zapier.com`
-authorization server, and **Auto-Configure**; keep only the Server
-Availability step. Otherwise: select **User Identity**, confirm the
-authorization server shown is `mcp.zapier.com` (one that does not exist yet
-is badged **Will be created**; if a different one is shown, open the picker
-and search **Search authorization servers…** for `mcp.zapier.com`), keep
-**Auto-Configure**, and click **Save**. If the server shows **Disabled**,
-open **Settings > Danger Zone > Server Availability**, turn on **Enable MCP
-server**, and confirm with **Continue** in the **Enable MCP server?** dialog
-so it shows **Enabled**.
+Open the server's **Settings**, select **Sign-in**, and find **Credentials**.
+Creation normally already added a Zapier credential; leave it in place. If it
+is missing, select **Add credential**, choose **Each person's own account**,
+confirm the detected `mcp.zapier.com` Authorization Server, and select **Add
+credential**. Under **Settings > General > Availability**, leave an
+**Enabled** server unchanged. If it is **Disabled**, select **Enabled**,
+select **Save**, and confirm with **Continue** in the **Enable MCP server?**
+dialog.
 
 When provider access is first needed, complete Zapier's on-screen browser
 sign-in and authorization prompts with the account whose app connections
 should be available.
 
-Screenshot note: **Settings > Identity** with **User Identity** selected,
-the Zapier authorization server, and **Auto-Configure**; values redacted.
+Screenshot note: **Settings > Sign-in > Credentials** with the Zapier
+credential; values redacted.
 
 The closing pointer is: This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see Zapier's MCP documentation at
@@ -280,8 +288,8 @@ https://docs.zapier.com/mcp/get-started/quickstart.
   article previously cited now redirects to the developer docs; not used.
 - Speakeasy setup doctrine: `doctrine/speakeasy-setup.md` (gram `main`
   `68b3f78`). Used for the fixed Speakeasy-side flow and anchors.
-- Speakeasy product source: `speakeasy-api/gram` `client/dashboard` at
-  `main` `121c3bf`. Used for current Speakeasy labels.
+- Speakeasy product source: `speakeasy-api/aicp` `client/dashboard` at
+  `main` `7878cc0`. Used for current Speakeasy labels.
 
 ### Source records
 
@@ -329,7 +337,7 @@ https://docs.zapier.com/mcp/get-started/quickstart.
 - `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`) — observed
   `2026-09-30`; fixed Speakeasy-side flow, **Identity** section, anchors,
   **Auto-Configure**, Server Availability, and screenshot notes.
-- `https://github.com/speakeasy-api/gram/tree/121c3bfba8734c7c5ba49d44870bb8c76c4c9768/client/dashboard`
-  — observed `2026-11-14T09:12:00Z`; current catalog add, Guardrails,
-  completion, identity, authorization-server, and Server Availability
-  labels.
+- `https://github.com/speakeasy-api/aicp/tree/7878cc02134ca3f1bf3fcc7628ef0f39131820e4/client/dashboard`
+  — observed `2026-12-12T00:25:44Z`; current **Sign-in > Credentials**, **Add
+  credential**, and **General > Availability** labels and controls. Catalog
+  installation labels were not re-checked in this follow-up.

@@ -18,16 +18,15 @@ When it adds the server, Speakeasy discovers Zapier's authorization server and r
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section. It normally shows **User Identity** with the `mcp.zapier.com` authorization server and **Auto-Configure** already set; skip to step 5.
+Open the server's **Settings**, select **Sign-in**, and find **Credentials**. If a Zapier credential already appears, leave it in place and continue to step 4.
 
-1. Select **User Identity**.
-2. Confirm the authorization server shown is `mcp.zapier.com`. One that does not exist yet shows **Will be created**. If a different one is shown, open it, search for `mcp.zapier.com` in **Search authorization servers…**, and choose it.
-3. Keep **Auto-Configure** selected.
-4. Select **Save**.
-5. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability**, turn on **Enable MCP server**, and select **Continue** to confirm, so it shows **Enabled**.
+1. If no Zapier credential appears, select **Add credential**.
+2. Choose **Each person's own account**.
+3. Confirm that the sign-in uses the detected `mcp.zapier.com` Authorization Server, then select **Add credential**.
+4. Under **Settings > General > Availability**, check the server's availability. If it is **Disabled**, select **Enabled**, select **Save**, and then select **Continue** to confirm.
 
 When a person first uses the server, they sign in to Zapier with the account whose app connections should be available and complete Zapier's on-screen authorization prompts.
 
-<!-- screenshot: Settings > Identity with User Identity selected, the Zapier authorization server, and Auto-Configure; values redacted -->
+<!-- screenshot: Settings > Sign-in > Credentials with the Zapier credential; values redacted -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Zapier's MCP documentation](https://docs.zapier.com/mcp/get-started/quickstart).
