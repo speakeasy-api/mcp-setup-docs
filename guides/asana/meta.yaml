@@ -27,7 +27,7 @@ credential_setup:
     - id: workspace-membership
       description: Membership in each Asana workspace selected for a Specific workspaces distribution
     - id: organization-app-approval
-      description: Organization super-admin approval when the Asana organization uses App management to block unapproved apps
+      description: Organization super-admin approval when the Asana organization uses integrations management to block integrations or require approval
 documentation:
   external: external.md
   speakeasy: speakeasy.md

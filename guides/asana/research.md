@@ -10,10 +10,11 @@ Source ruling for this guide: Asana's developer-docs page **Integrating
 with Asana's MCP Server** is the primary source for the V2 MCP app flow,
 endpoint, authentication, and distribution labels. **Manage your app**
 supplies the transition from Asana's main app to the developer console.
-The Help Center's app-management and admin-console articles supply the
-Enterprise+ admin governance gate and its complete navigation path. Live
-endpoint metadata corroborates the server and OAuth facts. The older V1
-server is outside this guide.
+The Help Center's **Integrations management** article (formerly titled
+App management and integrations; same URL) supplies the admin
+governance gate and its unblock path, and the admin-console article
+supplies the entry point. Live endpoint metadata corroborates the server
+and OAuth facts. The older V1 server is outside this guide.
 
 ## Server facts
 
@@ -51,13 +52,20 @@ server is outside this guide.
   `com.pulsemcp.mirror/asana-mcp`, titled **Asana**, so this Guide uses
   only the catalog add-server path.
 - **Organization governance gate:** the MCP client app must not be blocked
-  by the user's organization. On Enterprise+ and Legacy Enterprise,
-  organization super admins can use Asana App management to allow, block,
-  or require approval for individual V2 MCP clients. Division admins and
-  non-super-admins cannot access App management. This governs whether
-  users can authorize the app; it is not required merely to create the
-  developer app. Other tiers do not have the self-service App management
-  feature documented by the Help Center.
+  by the user's organization. Organization super admins can use Asana
+  **Integrations management** (the developer docs call it app
+  management) to block individual integrations or to require approval
+  before any integration can be used; V2 MCP clients are governed per
+  client. Division admins and non-super-admins cannot access it. This
+  governs whether users can authorize the app; it is not required merely
+  to create the developer app.
+- **Plan coverage of that gate conflicts between first-party sources.**
+  **Using Asana's MCP Server** says customers in Enterprise+ or Legacy
+  Enterprise can allow or block MCP clients. The Help Center article's
+  **Who can use this feature?** box lists Starter, Advanced, Enterprise,
+  Enterprise+, and Legacy Enterprise, and the article says organizations
+  without these controls can restrict access by contacting Asana Support.
+  The guide therefore states the gate without a plan restriction.
 
 ## Credential flow
 
@@ -161,18 +169,20 @@ The documented path is Asana main app > profile photo > **Settings** >
 - Screenshot note: **Manage distribution** with **Distribution method**
   and the two choices visible; for the internal path, also show the
   selected workspace list without exposing unrelated organization data.
-- Plan/permission caveat at authorization time: if the organization uses
-  Enterprise+ or Legacy Enterprise App management, an organization super
-  admin must ensure this V2 client is allowed under the organization's app
-  policy before users authorize it.
+- Permission caveat at authorization time: if the organization uses
+  integrations management to block integrations or require approval, an
+  organization super admin must ensure this V2 client is allowed under
+  the organization's integration policy before users authorize it.
 - If authorization says the app is explicitly blocked: as an
   organization super admin, return to Asana, click the profile photo, and
-  select **Admin console** > **Apps** > **Manage apps** > **Connected
-  apps**. Select the associated MCP client app, then click **Unblock**.
-  Division admins and non-super-admins cannot perform this action.
-- Screenshot note for the conditional unblock: **Connected apps** with
-  the selected app's **Unblock** control; exclude user activity and
-  unrelated apps.
+  select **Admin console** > **Integrations** > **Integration management**
+  > **Connected**. Select the associated MCP client app, then click
+  **Unblock**. If the organization requires integration approval, approve
+  the integration instead. Division admins and non-super-admins cannot
+  perform this action.
+- Screenshot note for the conditional unblock: the **Connected** tab in
+  **Integration management**, then the selected app's **Unblock** control;
+  exclude user activity and unrelated apps.
 
 ## Speakeasy setup
 
@@ -250,6 +260,14 @@ https://developers.asana.com/docs/using-asanas-mcp-server."
   app creation in the developer console. They establish only that the app
   creator must belong to a workspace to add it under **Specific
   workspaces**.
+- The two Help Center articles disagree on the admin-console navigation
+  label. **Integrations management** says **Integrations** > **Integration
+  management** > **Connected**; the admin-console overview still lists an
+  **Apps** tab for managing integrations and connected tools. The guide
+  follows the specific how-to article, as the research role directs for
+  console-UI conflicts. Neither article still documents the earlier
+  **Manage apps** > **Connected apps** labels. A rendered-console check is
+  worthwhile.
 - The integration page documents protected-resource metadata at
   `https://mcp.asana.com/v2/.well-known/oauth-protected-resource`, which
   returned 404 this run and again on 2026-09-30. The live MCP challenge points to
@@ -267,8 +285,8 @@ Source inventory from the sweep:
   `/llms.txt` index was available and was searched before fetching the
   relevant pages.
 - **Product/admin Help Center — `help.asana.com`:** account navigation
-  and organization App management. Targeted Help Center search and direct
-  article fetches were used.
+  and organization integrations management. Targeted Help Center search
+  and direct article fetches were used.
 - **Asana Forum — `forum.asana.com`:** official V2 GA changelog post,
   used to corroborate V2 status, Streamable HTTP, and workspace-scoped
   authorization.
@@ -289,8 +307,8 @@ Sources drawn from:
 - `https://developers.asana.com/docs/using-asanas-mcp-server` ("Using
   Asana's MCP Server") — observed `2026-12-10T06:19:30Z`. Backs endpoint,
   Streamable HTTP, user authorization, the requirement that the client app
-  not be blocked, and Enterprise+/Legacy Enterprise app-management
-  availability.
+  not be blocked, and its statement that Enterprise+ and Legacy
+  Enterprise customers can allow or block MCP clients.
 - `https://developers.asana.com/docs/manage-and-share-your-app` ("Manage
   your app") — observed `2026-12-10T06:19:30Z`. Backs direct developer
   console URL and main-app navigation: profile photo > **Settings** >
@@ -311,14 +329,17 @@ Sources drawn from:
   `2026-12-10T06:19:30Z`. Corroborates V2 endpoint, OAuth pre-registration,
   required client ID/secret, Streamable HTTP, and exact redirect matching.
 - `https://help.asana.com/s/article/app-management-and-integrations?language=en_US`
-  ("App management and integrations") — observed
-  `2026-12-10T06:19:30Z`. Backs Enterprise+/Legacy Enterprise gate,
-  super-admin-only App management, **Apps** > **Manage apps** >
-  **Connected apps**, app selection and **Unblock**, allow/block/approval
-  modes, and division-admin/non-super-admin exclusion.
+  ("Integrations management", formerly "App management and
+  integrations") — observed `2026-12-10T06:19:30Z`. Backs super-admin-only
+  integrations management, **Integrations** > **Integration management**
+  > **Connected**, selecting an integration and **Unblock**, approving
+  instead of unblocking in require-approval mode, the allow-all and
+  require-approval modes, division-admin and non-super-admin exclusion,
+  and the **Who can use this feature?** tier list recorded in Server facts.
 - `https://help.asana.com/s/article/what-is-the-admin-console?language=en_US`
   ("What is the admin console?") — observed `2026-12-10T06:19:30Z`.
-  Backs profile photo > **Admin console** and the **Apps** tab.
+  Backs profile photo > **Admin console**; its tab overview still lists an
+  **Apps** tab (see Open questions).
 - `https://help.asana.com/s/article/api?language=en_US` ("API") —
   observed `2026-12-10T06:19:30Z`. Corroborates the profile/settings/apps
   route into developer app management.
