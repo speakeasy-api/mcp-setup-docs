@@ -9,9 +9,8 @@
 5. Open the **Fathom** entry.
 6. Select **Add**.
 7. In the **Add to Project** dialog, under **Identity**, keep **User Identity** selected.
-8. Select **Continue**.
-9. If the **Guardrails** step is offered, select **Add to Project** to add its recommended policy or **Skip** to finish without one.
-10. After **Added to your project** appears, select **View server**. If identity setup did not complete, select **Finish setup** instead.
+8. Select **Add to Project**. If the button instead says **Continue**, select it, then select **Skip** on the **Guardrails** step.
+9. After **Added to your project** appears, select **View server**. If identity setup did not complete, select **Finish setup** instead.
 
 When it adds the server, Speakeasy discovers Fathom's authorization server and registers a client automatically. There is no **Client ID** or secret to paste. If registration does not complete, the server remains disabled until you finish setup.
 

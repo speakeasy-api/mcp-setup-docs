@@ -71,9 +71,9 @@ In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
 **MCP**, then select **Add new** to open **Add MCP server**. Choose **From the
 catalog**. On the **MCP Catalog** page, find Fathom using **Search MCP
 servers...**, open its catalog entry, and select **Add**. In **Add to Project**,
-keep **User Identity**, then select **Continue**. If the **Guardrails** step is
-offered, select **Add to Project** to add its recommended policy or **Skip** to
-finish without one.
+keep **User Identity**, then select **Add to Project**. If the button instead
+says **Continue**, select it, then select **Skip** on the **Guardrails** step to
+finish the install without adding a policy.
 
 A completed install shows **Added to your project** and **View server**. Open
 **View server**. If identity setup did not complete, the server remains disabled
