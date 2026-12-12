@@ -23,13 +23,14 @@ On save, Speakeasy discovers Atlassian's Authorization Server and registers a cl
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings > Sign-in > Credentials**. If Speakeasy already configured **User Identity** when you added the server, skip to step 5.
+Open the server's **Settings > Sign-in > Credentials**. Check the credential list first. If it already includes an **Each person's own account** credential, keep it. Otherwise:
 
-1. Select **User Identity**.
-2. Use the Authorization Server Speakeasy discovers from the Atlassian Rovo MCP server. If it shows **Will be created**, Speakeasy will create it when you save. You do not need to create an Authorization Server manually or choose one by name.
-3. Select **Auto-Configure**. There is no **Client ID** or secret to paste.
-4. Click **Save**.
-5. If the server shows **Disabled**, open **Settings > General > Availability** and turn on **Enable MCP server** so it shows **Enabled**.
+1. Click **Add credential**.
+2. Select **Each person's own account**.
+3. Keep the Atlassian sign-in settings Speakeasy discovers from the remote server. There is no **Client ID** or secret to paste.
+4. Click **Add credential**.
+
+If the server is **Disabled**, open **Settings > General > Availability**, select **Enabled**, click **Save**, and then click **Continue**.
 
 If Speakeasy does not discover an Authorization Server, confirm the remote URL is `https://mcp.atlassian.com/v2/mcp` before retrying setup. If the picker shows multiple Authorization Servers, use the one whose issuer matches `authorization_servers` in [Atlassian's OAuth discovery metadata](https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp). A matching hostname alone is not enough.
 
@@ -41,6 +42,6 @@ When a person first uses the server, Atlassian prompts them in the browser:
 
 If organization policy rejects the flow, complete [Allow the Speakeasy OAuth domain](external.md#allow-speakeasy-domain), then retry the connection.
 
-<!-- screenshot: Settings > Sign-in > Credentials with User Identity selected, the discovered Authorization Server, and Auto-Configure -->
+<!-- screenshot: Settings > Sign-in > Credentials showing an existing Each person's own account credential, or Add a credential with Each person's own account selected -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Atlassian's MCP documentation](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/).

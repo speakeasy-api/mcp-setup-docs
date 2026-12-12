@@ -38,9 +38,10 @@ supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration
   URL with HTTP transport. The older SSE endpoint
   `https://mcp.atlassian.com/v1/sse` is unsupported after June 30, 2026.
 - **Authentication Option documented here:** OAuth 2.1 with automatic client
-  registration. The issuer advertises both CIMD and DCR; Speakeasy's
-  **Auto-Configure** flow defaults to CIMD when both are available. The metadata
-  records the provider's dynamic-registration capability. OAuth is Atlassian's
+  registration. The issuer advertises both CIMD and DCR; Speakeasy detects the
+  Atlassian sign-in settings when an administrator adds an **Each person's own
+  account** credential. The metadata records the provider's dynamic-registration
+  capability. OAuth is Atlassian's
   primary and recommended mechanism for an interactive user-driven connection.
   No Client ID or Client Secret is created in Atlassian Administration for this
   option.
@@ -103,9 +104,10 @@ supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration
 The selected Authentication Option does not require an Atlassian developer app
 or pre-created credentials. The Speakeasy AI Control Plane follows the remote's
 protected-resource metadata to the path issuer
-`https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3` and registers
-its own client automatically (**Auto-Configure**, CIMD by default, DCR also
-advertised). Do not construct or substitute a registration endpoint, and do
+`https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3`. When an
+administrator adds an **Each person's own account** credential, Speakeasy uses
+the detected sign-in settings and registers its own client. Do not construct or
+substitute a registration endpoint, and do
 not use the base issuer `https://auth.atlassian.com` in its place. The
 registered client uses the hosted callback `{{ gram.oauth.callback_url }}`;
 the reader does not create an OAuth app or paste the callback into an
@@ -194,16 +196,18 @@ Per-guide values:
   not just the hostname.
 - CIMD / DCR: the path issuer advertises both; anonymous DCR returned 201.
   CIMD was not exercised end to end, so no registration method is named
-- Registration choice: **Auto-Configure** (dashboard default); creation
-  normally configures the identity, so the credential section is a
-  confirmation plus the fallback
-- Scope: none entered. **Auto-Configure** has no **Scope** control; the PRM
-  advertises 38 scopes and Atlassian's consent screen determines the granted
-  apps
+- Credential recovery: first check **Settings > Sign-in > Credentials** for an
+  existing **Each person's own account** credential. If absent, use **Add
+  credential** > **Each person's own account**, keep the detected Atlassian
+  sign-in settings, and click **Add credential**
+- Scope: none entered. The default detected-sign-in path needs no scope input;
+  the PRM advertises 38 scopes and Atlassian's consent screen determines the
+  granted apps
 - External credential fields: none. External governance step when required:
   {#allow-speakeasy-domain}
-- Server Availability: rendered as a conditional final step when creation
-  left the server **Disabled**
+- Server Availability: when creation leaves the server **Disabled**, use
+  **Settings > General > Availability**, select **Enabled**, click **Save**, and
+  confirm with **Continue**
 - Further reading:
   `https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/`
 
@@ -226,24 +230,24 @@ the v2 Atlassian URL and **User Identity** selected.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings > Sign-in > Credentials**. If creation already
-configured **User Identity**, go to **Settings > General > Availability**.
-Otherwise, select **User Identity**, use the Authorization Server discovered
-from the MCP URL (a new one is badged **Will be created**), select
-**Auto-Configure**, and click **Save**. There is no **Client ID** or secret
-to paste. If discovery fails, check the v2 remote URL and retry connectivity
-verification; if multiple Authorization Servers appear, match the full issuer
-in the live protected-resource metadata. If the server shows **Disabled**,
-open **Settings > General > Availability** and turn on **Enable MCP server**.
+Open the server's **Settings > Sign-in > Credentials** and check for an
+existing **Each person's own account** credential. If none exists, click **Add
+credential**, select **Each person's own account**, keep the Atlassian sign-in
+settings discovered from the MCP URL, and click **Add credential**. There is no
+**Client ID** or secret to paste. If discovery fails, check the v2 remote URL
+and retry connectivity verification; if multiple Authorization Servers appear,
+match the full issuer in the live protected-resource metadata. If the server is
+**Disabled**, open **Settings > General > Availability**, select **Enabled**,
+click **Save**, and confirm with **Continue**.
 
 When first prompted for provider access, sign in with the intended Atlassian
 account, authorize the intended Atlassian Cloud site, and enable the intended
 Atlassian apps. If the flow is rejected by organization policy, complete
 {#allow-speakeasy-domain} and retry.
 
-Screenshot note: **Settings > Sign-in > Credentials** with **User Identity**
-selected, the Atlassian Authorization Server, and **Auto-Configure**; values
-redacted.
+Screenshot note: **Settings > Sign-in > Credentials** showing an existing
+**Each person's own account** credential, or **Add a credential** with **Each
+person's own account** selected; values redacted.
 
 Closing pointer: "This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see Atlassian's MCP documentation at
@@ -293,9 +297,13 @@ Sources drawn from:
   the decision to add Atlassian's verified v2 endpoint directly. The prior
   Pulse mirror lookup is retired because the first-party entry itself was
   inspected.
-- `speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/SettingsTab.test.tsx`
-  — observed `2026-12-12`. Backs the current **Sign-in > Credentials** and
-  **General > Availability** recovery paths.
+- `speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx`
+  and `AddCredentialSheet.tsx` — observed `2026-12-12`. Back checking existing
+  credentials first and, when needed, **Add credential** > **Each person's own
+  account**.
+- `speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/VisibilitySection.tsx`
+  — observed `2026-12-12`. Backs **General > Availability** > **Enabled**,
+  **Save**, and the **Continue** confirmation.
 
 - `https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/`
   ("Get started with the Atlassian MCP server") — observed
@@ -360,6 +368,6 @@ Sources drawn from:
   `2026-12-09`. Backs the base issuer: CIMD advertised, no registration
   endpoint. Not the issuer the PRM names.
 - `doctrine/speakeasy-setup.md` (`main` `0b2a462`) — observed `2026-12-12`.
-  Backs the transcluded Speakeasy flow, fixed anchors, **Auto-Configure**, the
-  custom-remote flow, and closing-pointer form. Its settings paths lag current
+  Backs the transcluded Speakeasy flow, fixed anchors, the custom-remote flow,
+  and closing-pointer form. Its credential and availability steps lag current
   AICP `main`, so the dashboard source above governs the recovery paths.

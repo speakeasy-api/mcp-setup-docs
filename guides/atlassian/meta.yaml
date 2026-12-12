@@ -54,11 +54,23 @@ provenance:
     status: bundled version advertises v1 remotes; guide uses the verified v2 custom remote
     observed_at: "2026-12-12T00:30:25Z"
   - source: repository-observation
-    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/SettingsTab.test.tsx
-    name: Speakeasy MCP server settings layout
+    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx
+    name: Speakeasy MCP server Credentials section
     classification: official
-    status: Sign-in contains Credentials; General contains Availability
-    observed_at: "2026-12-12T00:30:25Z"
+    status: lists existing credentials and opens Add credential
+    observed_at: "2026-12-12T00:47:44Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/AddCredentialSheet.tsx
+    name: Speakeasy Add a credential sheet
+    classification: official
+    status: offers Each person's own account and Add credential
+    observed_at: "2026-12-12T00:47:44Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/VisibilitySection.tsx
+    name: Speakeasy MCP server Availability section
+    classification: official
+    status: offers Enabled and confirms Save with Continue
+    observed_at: "2026-12-12T00:47:44Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/
     name: Get started with the Atlassian MCP server
