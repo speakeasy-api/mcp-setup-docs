@@ -8,7 +8,7 @@ A Clay administrator must allow dynamically registered MCP clients before you ad
 
 ### Allow the Speakeasy client {#allow-speakeasy-client}
 
-1. From the Clay workspace homepage sidebar, select **Agent users**.
+1. Open [Clay](https://app.clay.com). From the workspace homepage sidebar, select **Agent users**.
 2. Open **Allowed MCP clients**.
 3. Find **Unknown** with the description **Use this for any other MCP client not listed above**.
 4. Enable **Unknown**.

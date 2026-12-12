@@ -1,46 +1,62 @@
 # Speakeasy setup
 
+## Guided setup (recommended) {#guided-setup}
+
+In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**. Select **Add new**, choose **From the catalog**, find **Clay** in the **MCP Catalog**, and select **Add**. Keep **User Identity** selected. Select **Add to Project**; if the button reads **Continue**, select it, then select **Skip** on the **Guardrails** step. The catalogue setup wizard then walks you through the connection:
+
+1. Review the setup plan. You need a Clay workspace administrator, or a teammate who can check the workspace setting, and each person who connects needs their own Clay account.
+2. On **Allow MCP clients**, select **Open Clay**. From the Clay homepage sidebar, open **Agent users**, then **Allowed MCP clients**. Find **Unknown** and turn it on. This policy permits clients created through dynamic client registration. Keep it on: disabling it blocks both new sign-ins and token refreshes for dynamically registered clients.
+3. Return to the wizard. The catalogue install automatically registers a client for the `mcp` scope, or reuses a matching enabled credential for this endpoint. It does not reuse a disabled credential or one for another endpoint. If automatic registration is not ready, select **Open identity settings**, follow [Connect your credentials](#connect-speakeasy-credentials), then return to **Setup**.
+4. Under **Clay sign-in**, select **Sign in** to open Clay in your browser. Sign in with a Clay account that belongs to the workspace and complete the authorization prompts.
+5. Under **Connection test**, select **Test connection**. The test initializes the connection and lists the available tools without calling any tool.
+
+## Manual setup in Speakeasy
+
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Select **Add new** to open **Add MCP server**.
 
-Use the catalog path first:
+Use the catalogue path first:
 
 1. Choose **From the catalog**.
 2. On the **MCP Catalog** page, enter `Clay` in **Search MCP servers...**.
-3. Open the **Clay** entry.
-4. Select **Add**.
-5. In the **Add to Project** dialog, under **Identity**, keep **User Identity** selected.
-6. Select **Add to Project**. If the button reads **Continue**, select it, then select **Skip** on the **Guardrails** step.
-7. After **Server added successfully** appears, select **Configure MCP settings**. If identity setup did not finish, select **Finish setup** instead.
+3. Open the **Clay** entry and select **Add**.
+4. In the **Add to Project** dialog, under **Identity**, keep **User Identity** selected.
+5. Select **Add to Project**. If the button reads **Continue**, select it, then select **Skip** on the **Guardrails** step.
+6. When **Added to your project** appears, select **View server**.
 
-If the **Clay** catalog entry is not listed, use the hosted-remote path:
+If the **Clay** catalogue entry is not listed, use the hosted-remote path:
 
 1. Return to **Add MCP server** and choose **Hosted remotely**.
-2. On **New remote MCP server**, paste this value into **MCP server URL**:
+2. On **New remote MCP server**, enter **Display name (optional)** if you want a custom name.
+3. Paste this value into **MCP server URL**:
 
    ```
    https://api.clay.com/v3/mcp
    ```
 
-3. Leave **User session issuer** at its default, then select **Verify connectivity**.
-4. Under **Identity**, keep **User Identity** selected.
-5. Leave **Guardrails** off, then select **Save** to open the server's **Overview** page.
+4. Select **Verify connectivity**.
+5. After verification, under **Identity**, keep **User Identity** selected.
+6. Leave **Guardrails** off, then select **Save** to open the server's **Overview** page.
 
-Speakeasy discovers Clay's authorization server and registers a client automatically. Clay does not require prior approval, and there is no **Client ID** or secret to paste.
+Speakeasy discovers Clay's authorization server and registers a client automatically for the `mcp` scope. Clay does not require prior approval, and there is no **Client ID** or secret to paste.
 
 <!-- screenshot: Clay catalog entry in Add to Project with User Identity selected, or New remote MCP server with the Clay URL -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings**, select **Sign-in**, and find **Credentials**. If a matching Clay credential already appears and is enabled, leave it in place and continue to step 4. Reusing it also reuses the registered client instead of registering again.
+Open the server's **Settings**, select **Sign-in**, and find **Credentials**. If a matching Clay credential already appears and is enabled, leave it in place. Reusing it also reuses the registered client instead of registering again.
 
-1. If no matching enabled Clay credential appears, select **Add credential**.
+If no matching enabled credential appears:
+
+1. Select **Add credential**.
 2. Choose **Each person's own account**.
-3. Confirm that the sign-in uses the detected `api.clay.com` authorization server, then select **Add credential**.
-4. If the server shows **Disabled**, open **Settings > General > Availability**.
-5. Select **Enabled**, then select **Save**. Select **Continue** if a confirmation appears.
+3. Enter a recognizable **Name**.
+4. If a matching credential from an earlier Clay sign-in is available, choose **New from existing** and select it. Otherwise, choose **New from scratch**. Speakeasy discovers Clay's authorization server and completes dynamic client registration automatically.
+5. Select **Add credential**.
+
+If the server shows **Disabled**, open **Settings > General > Availability**, select **Enabled**, and select **Save**. Select **Continue** if a confirmation appears.
 
 Clay limits client registration per source IP to a burst of four requests, with ten requests refilling per hour. If registration returns `429`, wait for the duration in `Retry-After`, then retry with the same server and credential setup. Do not remove an existing Clay credential or recreate the server to retry.
 

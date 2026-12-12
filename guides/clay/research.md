@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: clay
-researched_at: "2026-12-12T01:47:56Z"
+researched_at: "2026-12-12T02:31:46Z"
 ---
 
 # Clay — Research Dossier
@@ -10,7 +10,7 @@ researched_at: "2026-12-12T01:47:56Z"
 
 Clay's official [Connect to Clay MCP](https://university.clay.com/docs/connect-to-clay-mcp) guide is the primary setup source. It establishes the hosted endpoint, open dynamic client registration, registration limits, credential reuse, account requirements, and the Clay administrator policy that permits unlisted clients. Live observations of Clay's protected-resource and authorization-server metadata establish the OAuth endpoints, scope, and PKCE support.
 
-The paired Speakeasy catalog entry establishes the catalog-first install path. `doctrine/speakeasy-setup.md` establishes the Speakeasy-side flow and fixed anchors.
+The paired Speakeasy catalogue entry establishes the catalogue-first install path. The uncommitted Clay catalogue wizard in the sibling `aicp` repository establishes the guided path and its automatic registration, enabled-credential reuse, browser sign-in, and connection-test behavior. `doctrine/speakeasy-setup.md` establishes the Speakeasy-side flow and fixed anchors.
 
 ## Server facts
 
@@ -24,7 +24,7 @@ The paired Speakeasy catalog entry establishes the catalog-first install path. `
 
 ### Allow the Speakeasy client {#allow-speakeasy-client}
 
-1. A Clay administrator opens the workspace homepage sidebar and selects **Agent users**.
+1. A Clay administrator opens `https://app.clay.com`, then from the workspace homepage sidebar selects **Agent users**.
 2. The administrator opens **Allowed MCP clients** and enables **Unknown** (`Use this for any other MCP client not listed above`). This policy allows dynamically registered clients.
 3. Speakeasy discovers Clay's OAuth metadata and dynamically registers one client for the installation with scope `mcp`.
 4. Speakeasy retains and reuses that client. An existing Clay credential or registered client must be reused when reconnecting rather than triggering another registration.
@@ -34,17 +34,19 @@ Clay checks the **Unknown** policy on every token issuance. Turning it off block
 
 ## Speakeasy path
 
-- Use **From the catalog** when the paired Clay catalog entry is available. Until that entry is published, use **Hosted remotely** with the same fixed endpoint. Both routes use the standard Add flow; there is no guided setup wizard. When Guardrails is offered on the catalog path, the configuration button is **Continue**; select it, then select **Skip** on the Guardrails step. [Paired catalog entry; AICP dashboard source]
+- `speakeasy_add_server: catalog` selects the paired Clay catalogue entry. Start with **From the catalog** and retain **Hosted remotely** as a fallback while the paired entry is unavailable. The standard catalogue flow uses **Continue**, then **Skip** on **Guardrails**; its result is **Added to your project** followed by **View server**. [Paired catalogue entry; AICP dashboard repository observation]
+- The Clay catalogue wizard is the recommended path. It checks the Clay administrator policy at homepage sidebar **Agent users** > **Allowed MCP clients** > **Unknown**, explains that this policy permits dynamically registered clients and that disabling it blocks sign-in and token refresh, then reports automatic registration for scope `mcp` or reuse of a matching enabled credential for the endpoint. A disabled credential or one for another endpoint is not reused. If automatic registration is missing, the wizard links to identity settings so the operator can add or enable a Clay credential with **Auto-Configure**, then return to **Setup**. It opens browser sign-in and tests the connection by initializing it and listing tools without calling any tool. [AICP Clay wizard repository observation; Clay integration guide]
 - Select **User Identity** because each person authorizes with their own Clay account. [Clay integration guide; Speakeasy doctrine]
-- In **Settings > Sign-in > Credentials**, keep a matching Clay credential when it is already enabled. Reusing that credential also reuses its registered client and prevents another dynamic registration. Only use **Add credential** when no matching enabled credential exists. [Clay integration guide; AICP dashboard source]
+- The **Hosted remotely** fallback accepts **Display name (optional)** and **MCP server URL**. Select **Verify connectivity** before **User Identity** appears, leave **Guardrails** off, then select **Save**. [AICP dashboard repository observation]
+- In **Settings > Sign-in > Credentials**, first keep a matching Clay credential when it is already enabled. Otherwise select **Add credential** > **Each person's own account**, enter the required credential **Name**, then choose **New from existing** when a matching credential from an earlier Clay sign-in is available or **New from scratch** otherwise; dynamic client registration is automatic. [Clay integration guide; AICP dashboard repository observation]
 - If registration returns `429`, wait for the duration in the `Retry-After` response before retrying. Do not repeatedly remove and recreate the credential. [Clay integration guide]
-- If incomplete identity setup leaves the server disabled, recover it at **Settings > General > Availability**: select **Enabled**, select **Save**, then select **Continue** if the confirmation appears. [AICP dashboard source]
+- If incomplete identity setup leaves the server disabled, recover it at **Settings > General > Availability**: select **Enabled**, select **Save**, then select **Continue** if the confirmation appears. [AICP dashboard repository observation]
 
 ## Rendered-fact provenance
 
-- `external.md` administrator policy, workspace membership, no upstream client creation, and the effect of disabling **Unknown**: Clay integration guide.
+- `external.md` Clay entry URL, administrator policy, workspace membership, no upstream client creation, and the effect of disabling **Unknown**: Clay integration guide and AICP Clay wizard repository observation.
 - `speakeasy.md` endpoint, automatic registration, credential reuse, per-IP registration limit, `Retry-After`, individual sign-in, and workspace membership: Clay integration guide and OAuth metadata.
-- `speakeasy.md` catalog-first and hosted-remote fallback flows, Guardrails controls, enabled-credential reuse, and disabled-state recovery: paired catalog entry and AICP dashboard source.
+- `speakeasy.md` guided setup, catalogue-first and hosted-remote fallback flows, catalogue success and Guardrails controls, automatic registration, enabled-credential reuse, browser sign-in, connection testing, credential recovery, and disabled-state recovery: paired catalogue entry and AICP dashboard repository observations.
 
 ## Open questions
 
@@ -56,6 +58,8 @@ None for first connection.
 - `https://api.clay.com/v3/mcp` — observed `2026-12-12T01:47:56Z`; hosted Streamable HTTP MCP endpoint.
 - `https://api.clay.com/.well-known/oauth-protected-resource/v3/mcp` — observed `2026-12-12T01:47:56Z`; resource identifier, authorization server, and supported `mcp` scope.
 - `https://api.clay.com/.well-known/oauth-authorization-server` — observed `2026-12-12T01:47:56Z`; issuer, authorization endpoint, token endpoint, dynamic registration endpoint, and PKCE `S256` support.
-- Paired Speakeasy Clay catalog entry — observed `2026-12-12T01:47:56Z`; catalog presence and catalog-first Add path.
-- AICP dashboard source at `client/dashboard/src/pages/catalog/AddServerDialog.tsx`, `CatalogGuardrailsPhase.tsx`, and `client/dashboard/src/pages/mcp/x/tabs/settings/sections/VisibilitySection.tsx` — observed `2026-12-12T02:05:00Z`; catalog Guardrails controls and **Settings > General > Availability** recovery. `CredentialsSection.tsx` establishes matching enabled credential reuse under **Settings > Sign-in > Credentials**.
+- Paired Speakeasy Clay catalogue entry — observed `2026-12-12T01:47:56Z`; catalogue presence and catalogue-first Add path.
+- AICP repository observation at `client/dashboard/src/pages/catalog/provider-setup/provider-data.ts`, `ProviderTasks.tsx`, `ConnectionTask.tsx`, and `state.ts` — observed `2026-12-12T02:31:46Z`; Clay guided setup sequence, `https://app.clay.com` entry action, administrator policy copy, automatic registration and matching-enabled-credential reuse, browser sign-in, and connection testing.
+- AICP repository observation at `client/dashboard/src/pages/mcp/x/setup/provider-setup.ts` and `useProviderConnection.ts` — observed `2026-12-12T02:31:46Z`; Clay catalogue identity, fixed endpoint, standard DCR ownership, sign-in, and tool-list connection test.
+- AICP dashboard repository observation at `client/dashboard/src/pages/catalog/AddServerDialog.tsx`, `CatalogGuardrailsPhase.tsx`, `client/dashboard/src/pages/sources/remote-mcp/CreateRemoteMcp.tsx`, `client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx`, and `client/dashboard/src/pages/mcp/x/tabs/settings/sections/VisibilitySection.tsx` — observed `2026-12-12T02:31:46Z`; standard catalogue success, Guardrails controls, hosted-remote form, credential choices, matching enabled credential reuse, and **Settings > General > Availability** recovery.
 - `doctrine/speakeasy-setup.md` — observed `2026-12-12T01:47:56Z`; fixed setup anchors and identity mode.
