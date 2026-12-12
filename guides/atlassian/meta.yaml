@@ -42,11 +42,23 @@ remotes:
         observed_at: "2026-12-09T02:46:54Z"
 provenance:
   - source: repository-observation
-    locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/versions/1.0.0.json
-    name: Speakeasy MCP Catalog Atlassian entry
+    locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/entry.json
+    name: Speakeasy MCP Catalog Atlassian entry publication status
     classification: official
-    status: published entry advertises v1 remotes; guide uses the verified v2 custom remote
-    observed_at: "2026-12-09T02:46:54Z"
+    status: first-party entry is unpublished
+    observed_at: "2026-12-12T00:30:25Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/versions/1.0.0.json
+    name: Speakeasy MCP Catalog Atlassian bundled version
+    classification: official
+    status: bundled version advertises v1 remotes; guide uses the verified v2 custom remote
+    observed_at: "2026-12-12T00:30:25Z"
+  - source: repository-observation
+    locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/SettingsTab.test.tsx
+    name: Speakeasy MCP server settings layout
+    classification: official
+    status: Sign-in contains Credentials; General contains Availability
+    observed_at: "2026-12-12T00:30:25Z"
   - source: provider-documentation
     locator: https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/
     name: Get started with the Atlassian MCP server
