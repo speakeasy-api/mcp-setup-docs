@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: excalidraw
+title: Excalidraw
+summary: Connect Excalidraw's public MCP App for creating and editing hand-drawn diagrams.
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: public
+      kind: open
+      upstream_setup: none
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.excalidraw.com/mcp
+    transport: streamable-http
+    authentication:
+      - public
+    provenance:
+      - source: provider-runtime
+        locator: https://mcp.excalidraw.com/mcp
+        name: Excalidraw hosted MCP App
+        classification: official
+        version: 1.0.0
+        status: reachable-without-authentication
+        observed_at: "2026-12-12T05:55:10Z"
+provenance:
+  - source: provider-runtime
+    locator: https://mcp.excalidraw.com/mcp
+    name: Excalidraw hosted MCP App
+    classification: official
+    version: 1.0.0
+    status: reachable-without-authentication
+    observed_at: "2026-12-12T05:55:10Z"
+  - source: provider-documentation
+    locator: https://github.com/excalidraw/excalidraw-mcp/blob/main/README.md
+    name: Excalidraw MCP App README
+    classification: official
+    observed_at: "2026-12-12T05:55:10Z"
+  - source: provider-documentation
+    locator: https://github.com/excalidraw/excalidraw-mcp/blob/main/vercel.json
+    name: Excalidraw hosted routing
+    classification: official
+    observed_at: "2026-12-12T05:55:10Z"
+  - source: provider-documentation
+    locator: https://github.com/excalidraw/excalidraw-mcp/blob/main/src/main.ts
+    name: Excalidraw Streamable HTTP implementation
+    classification: official
+    observed_at: "2026-12-12T05:55:10Z"
+  - source: speakeasy-product-documentation
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-12T05:55:10Z"
