@@ -43,8 +43,14 @@ After the Speakeasy administrator finishes [Speakeasy setup](speakeasy.md), each
 1. When first prompted by the connected server, start BambooHR sign-in.
 2. Sign in on BambooHR's page.
 3. Review the requested access and approve it.
-4. In guided setup, select **Test connection**. The test initializes the connection and lists available tools without calling a tool.
 
-If your organization requires an additional non-mutating check, use BambooHR's `calculate_date` utility, which does not access BambooHR data. The `list_fields` tool is a read-only alternative when the approved scopes make it available.
+For guided setup, the administrator selects **Test connection** once in the setup wizard. The test initializes the connection and lists available tools without calling a tool. Ordinary users sign in when prompted; they do not go through **Setup** or repeat the wizard test.
+
+For manual setup, verify the connection from the server's **Inspect** tab:
+
+1. Select **Connect account** if prompted, then finish BambooHR sign-in.
+2. Find `calculate_date` and select **Run**.
+3. Enter a harmless date-calculation request using the inputs shown by the tool, then select **Execute tool**.
+4. Confirm that the tool returns a structured date result. `calculate_date` is a utility that does not access BambooHR data.
 
 <!-- screenshot: successful BambooHR connection test with credential values and organization details obscured -->

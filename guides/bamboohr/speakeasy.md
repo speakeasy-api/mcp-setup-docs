@@ -4,7 +4,7 @@
 
 Speakeasy guides you through entering your BambooHR subdomain, registering the exact redirect URI, adding the OAuth application credentials, signing in, and testing the connection.
 
-In the MCP Catalog, find **BambooHR** and select **Add**. Select **User Identity** to start guided setup. Keep your BambooHR subdomain, **Client ID**, and client secret available.
+In the MCP Catalog, find **BambooHR** and select **Add**. Select **User Identity**, then select **Add to Project**. If your project uses Guardrails, select **Continue** through that step. In the wizard, open **Create OAuth app** and copy the exact **Redirect URI** it provides before creating or configuring the application in BambooHR. After BambooHR issues the **Client ID** and client secret, return to the wizard to enter them and finish setup.
 
 ## Manual setup in Speakeasy
 
