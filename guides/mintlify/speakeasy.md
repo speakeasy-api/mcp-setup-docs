@@ -9,7 +9,9 @@
 5. Open the Mintlify entry and click **Add**. This opens the **Add to Project** dialog.
 6. Under **Identity**, select **User identity**.
 7. Click **Add to Project**. If the button reads **Continue** instead, click it to open the **Guardrails** step, then click **Skip**, or configure the guardrail and click **Add to Project**.
-8. When the dialog shows **Added to your project**, click **View server** to open the server.
+8. After installation:
+   - If the dialog shows **Added to your project**, click **View server** to open the server.
+   - If the row says **Added, but disabled until identity is set up**, click **Finish setup**. This opens the server's settings; continue to [Connect your credentials](#connect-speakeasy-credentials).
 
 Speakeasy discovers Mintlify's Authorization Server and registers an OAuth client automatically. There is no client ID or secret to paste. If registration does not complete, Speakeasy keeps the server **Disabled** until you finish setup under **Settings > Sign-in > Credentials**.
 
