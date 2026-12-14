@@ -44,10 +44,10 @@ If Airtable is not in the catalog, use its hosted remote:
 
 Open the server's **Settings**, then select **Sign-in > Credentials**.
 
-- If a matching Airtable credential exists, keep it. If it is disabled, enable it.
-- If no matching credential exists, select **Add credential > Each person’s own account > New from scratch > Dynamic Client Registration (DCR)**. Alternatively, reuse a compatible existing Airtable registration. There is no client secret to paste for DCR.
+- If a matching enabled Airtable DCR credential exists, keep it. If Setup flags an older CIMD credential, turn that credential off, then enable a matching DCR credential.
+- If no matching DCR credential exists, select **Add credential > Each person’s own account > New from scratch > Dynamic Client Registration (DCR)**. Alternatively, reuse a compatible existing Airtable DCR registration. There is no client secret to paste for DCR.
 
-If the server is unavailable, open **Settings > General**. Under **Availability**, select **Enabled**, then select **Save and Continue** if prompted. Return to **Setup** to finish sign-in and test the connection.
+If the server is unavailable, open **Settings > General**. Under **Availability**, select **Enabled**, then select **Save**. Select **Continue** if prompted. Return to **Setup** to finish sign-in and test the connection.
 
 The first time each person uses the server, Airtable opens in their browser. They must sign in, approve the individual connection, and choose the bases, apps, and workspaces to connect. Their existing Airtable permissions still limit every action.
 
