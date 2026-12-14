@@ -14,7 +14,7 @@ Every client needs an approved redirect URL before anyone in the organization ca
 2. Open the **Clients** tab.
 3. Select **Add client**.
 4. Enter `Speakeasy AI Control Plane` as the client name. The description is optional.
-5. Paste the callback copied from the Greenhouse setup wizard into the redirect URL pattern field. If you are following the manual path, use this callback:
+5. Paste the entire **Redirect URL pattern** copied from **Add MCP client** into the redirect URL pattern field. If you are following the manual path, use this callback as the pattern:
 
    ```text
    {{ gram.oauth.callback_url }}

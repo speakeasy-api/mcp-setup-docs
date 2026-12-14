@@ -2,13 +2,13 @@
 
 ## Guided setup (recommended) {#guided-setup}
 
-Use Greenhouse's guided setup to register the OAuth client, approve its redirect URL pattern, sign in, and verify the connection without invoking a Greenhouse tool.
+Use Greenhouse's guided setup to approve the client redirect URL pattern, finish automatic client setup, sign in, and verify the connection without invoking a Greenhouse tool.
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**. Select **Add new**, choose **From the catalog**, find **Greenhouse** in the **MCP Catalog**, and select **Add**. Keep **User identity** selected. Select **Add to Project**; if the button reads **Continue**, select it, then select **Skip** on the **Guardrails** step. In the Greenhouse-specific **Setup** wizard:
 
 1. Review the prerequisites. The organization must use Greenhouse Recruiting Core, Plus, or Pro, and a Greenhouse Site Admin must complete the organization steps.
-2. Under **Approve redirect URL**, copy the callback shown by the wizard. Select **Open Greenhouse**, then follow [Approve the Speakeasy client](external.md#approve-speakeasy-client) and [Review MCP scopes](external.md#review-mcp-scopes).
-3. Return to the wizard. Speakeasy discovers Greenhouse OAuth and registers a public client automatically through Dynamic Client Registration. Greenhouse does not issue a client secret.
+2. Under **Add MCP client**, copy the entire **Redirect URL pattern** shown by the wizard. Select **Open Greenhouse setup instructions**, then follow [Approve the Speakeasy client](external.md#approve-speakeasy-client) and [Review MCP scopes](external.md#review-mcp-scopes).
+3. Return to the wizard. Speakeasy finishes automatic client setup or reuses the matching enabled credential. There is no client ID or client secret to paste.
 4. Under **Greenhouse sign-in**, select **Sign in**. Use the email address tied to your Greenhouse Recruiting account, review the requested access, and authorize the connection.
 5. Under **Connection test**, select **Test connection**. The test initializes the MCP session and lists available tools without calling a tool. A successful result includes the number of tools allowed by the organization's scopes and your Greenhouse permissions.
 

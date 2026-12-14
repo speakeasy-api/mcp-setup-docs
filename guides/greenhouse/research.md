@@ -51,7 +51,7 @@ The Site Admin reviews the scopes in **Dev Center > MCP Access**. Leaving the pa
 
 ### Guided setup {#guided-setup}
 
-The catalogue wizard shows the callback, links to Greenhouse's client and scope settings, registers through DCR, signs the current user in, and runs the connection test.
+The catalogue wizard shows a generated **Redirect URL pattern**, links to Greenhouse's setup instructions, finishes automatic client setup or reuses a matching enabled credential, signs the current user in, and runs the connection test.
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
@@ -68,8 +68,8 @@ Render the canonical `doctrine/speakeasy-setup.md` catalogue path with these val
 - Add-server path: find **Greenhouse** in the MCP Catalog (`speakeasy_add_server: catalog`).
 - Remote URL: `https://mcp.greenhouse.io/mcp` over Streamable HTTP.
 - Identity mode: **User identity** with **Each person's own account**.
-- OAuth probe: `401` with a protected-resource metadata challenge; issuer `https://auth.greenhouse.io`; DCR and CIMD are advertised; use **Dynamic Client Registration (DCR)** because Greenhouse documents it for compatible clients and live registration validation succeeds without creating a client.
-- Client fields: no client ID or client secret is entered manually. Greenhouse registers public clients with PKCE and no secret.
+- OAuth probe: `401` with a protected-resource metadata challenge; issuer `https://auth.greenhouse.io`; DCR and CIMD are advertised. Greenhouse documents DCR for compatible clients, while the Control Plane's automatic setup may prefer CIMD when both are available.
+- Client fields: no client ID or client secret is entered manually. Automatic setup creates or reuses a public PKCE client without a secret.
 - Scope: `greenhouse:mcp_client` from protected-resource and MCP-host authorization metadata. Effective tool access is constrained by organization scopes and the user's permissions.
 - Redirect approval: a Site Admin registers a pattern matching `{{ gram.oauth.callback_url }}` before sign-in.
 - First-use behavior: each person signs in with the email address tied to their Greenhouse Recruiting account and authorizes the requested access.
