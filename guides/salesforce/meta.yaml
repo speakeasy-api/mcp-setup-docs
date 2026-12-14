@@ -26,7 +26,7 @@ credential_setup:
 documentation:
   external: external.md
   speakeasy: speakeasy.md
-speakeasy_add_server: custom-remote
+speakeasy_add_server: catalog
 remotes:
   - id: sobject-reads-production
     url: https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads
@@ -113,6 +113,11 @@ remotes:
       - oauth-client
       - speakeasy-application
 provenance:
+  - source: speakeasy-catalogue
+    locator: https://github.com/speakeasy-api/aicp/tree/main/server/internal/mcpregistry/catalogue/entries/com.salesforce/hosted-mcp
+    name: Salesforce hosted MCP catalogue entry
+    classification: official
+    observed_at: "2026-12-14T05:52:20Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html
     name: Salesforce Hosted MCP Servers

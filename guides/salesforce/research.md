@@ -337,11 +337,12 @@ skeleton (doctrine pinned to gram `main` `68b3f78`, observed 2026-09-30):
 - Remote URL: the production or sandbox URL selected in
   {#enable-sobject-server} from {#endpoint-reference}; all fourteen
   cataloged choices are in Metadata.
-- Add-server path: **Custom remote path** only (**Hosted remotely**). The
-  operator forced `speakeasy_add_server: custom-remote` because a catalog
-  entry cannot carry this Guide's selection among distinct production and
-  sandbox URLs. Do not render a catalog path or a catalog-presence open
-  question.
+- Add-server path: **Catalog path** only (**From the catalog**). The published
+  `com.salesforce/hosted-mcp` entry carries all fourteen production and
+  sandbox URLs, and the catalog flow lets the administrator select only the
+  endpoint recorded in {#enable-sobject-server}. Set
+  `speakeasy_add_server: catalog`; do not render a catalog-presence open
+  question. Catalogue entry observed 2026-12-14.
 - Authentication Option: OAuth with a manually registered External Client
   App → **User Identity**.
 - Probe outcome (2026-09-30, JSON-RPC `initialize` POST with
@@ -399,17 +400,16 @@ skeleton (doctrine pinned to gram `main` `68b3f78`, observed 2026-09-30):
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
-**MCP**, then click **Add new** to open **Add MCP server**. Choose **Hosted
-remotely**. On **New remote MCP server**, paste the selected URL into **MCP
-server URL**, leave **User session issuer** at its default, and click
-**Verify connectivity**. Under **Identity**, change the preselected **No
-Identity** to **User Identity**, then click **Save**. Automatic
-registration fails for Salesforce, so the server is kept **Disabled** and
-the result says to finish setup in **Settings > Identity**; this is
-expected.
+**MCP**, then click **Add new** to open **Add MCP server**. Choose **From the
+catalog**, find and open **Salesforce**, and under **Select endpoints to
+include** select only the URL recorded in {#enable-sobject-server}. Continue
+to **Add to Project**, select **User Identity**, and add the server. If a
+**Guardrails** step appears, finish it or skip it for now. Automatic
+registration may leave the server **Disabled** and ask the administrator to
+finish setup in **Settings > Identity**; this is expected.
 
-Screenshot note: **New remote MCP server** after **Verify connectivity**,
-with **User Identity** selected.
+Screenshot note: the Salesforce catalog endpoint selector with only the
+chosen production or sandbox URL selected.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
@@ -593,8 +593,7 @@ observations are historical, not tests rerun in September.
 - `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`) — observed
   `2026-09-30T21:25:35Z`; backs the fixed Speakeasy-side anchors, Identity
   section labels, Manual registration flow, Server Availability step,
-  callback template semantics, forced Custom remote path behavior, and
-  closing pointer.
+  callback template semantics, and closing pointer.
 - Endpoint observations `2026-09-30`: JSON-RPC `initialize` POST to all
   fourteen remotes (401, no `WWW-Authenticate`); path-style PRM for each
   remote; `https://api.salesforce.com/.well-known/oauth-protected-resource`
@@ -603,10 +602,9 @@ observations are historical, not tests rerun in September.
   (registration endpoint, no CIMD); anonymous POST to
   `https://login.salesforce.com/services/oauth2/register` (401
   `invalid_client`).
-- Operator note `Speakeasy MCP Catalog: overridden-custom-remote` with query
-  `salesforce` — observed `2026-08-06T23:23:14Z`; backs the decision not to
-  render or investigate a catalog path because the Guide-level
-  `speakeasy_add_server: custom-remote` override controls path selection.
+- `https://github.com/speakeasy-api/aicp/tree/main/server/internal/mcpregistry/catalogue/entries/com.salesforce/hosted-mcp` — observed
+  `2026-12-14T05:52:20Z`; backs the published Salesforce catalogue entry and
+  its fourteen selectable fixed endpoints.
 
 ### Refresh provenance
 
