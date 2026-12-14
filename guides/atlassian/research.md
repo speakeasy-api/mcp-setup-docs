@@ -38,7 +38,10 @@ supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration
   Atlassian MCP, rather than utilising the discovery and execute methods",
   using `https://mcp.atlassian.com/v2/mcp?tools=all`. Whether the Speakeasy
   AI Control Plane should use this override is an open question; the Guide
-  renders the base URL.
+  renders the base URL. Because the base endpoint groups operations behind
+  discovery and execute tools, an administrator must review toolsets and tool
+  policies against the v2 tool list before cutover; a successful sign-in alone
+  does not show that policies still restrict the intended individual actions.
 - **Transport:** `streamable-http`. Atlassian's current examples configure the
   URL with HTTP transport. The older SSE endpoint
   `https://mcp.atlassian.com/v1/sse` is unsupported after June 30, 2026.
@@ -257,9 +260,12 @@ Version 1.0.0 remains available, so existing installations are unchanged until
 an administrator acts. Version 2.0.0 changes both the URL and discovered
 sign-in metadata, so the Control Plane directs tracked installations to
 reinstall from the catalogue rather than offering an in-place upgrade. Keep v1
-running while adding v2, validate sign-in and expected tools, move clients and
-toolsets, and only then remove v1. This preserves a working connection while
-creating fresh v2 OAuth state.
+running while adding v2, validate sign-in and expected tools, and review
+toolsets and tool policies against the v2 tool list. Atlassian's base v2
+endpoint groups some operations behind discovery and execute tools, so confirm
+that policies still restrict the intended actions before moving clients. Only
+then remove v1. This preserves a working connection while creating fresh v2
+OAuth state.
 
 Closing pointer: "This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see Atlassian's MCP documentation at

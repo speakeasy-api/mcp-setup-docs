@@ -47,7 +47,8 @@ The catalogue update keeps version 1.0.0 available, so it does not change an exi
 1. Keep the v1 installation in place. If its **Overview** page shows an **Upgrade available** banner, use **Open the catalog** to find version 2.0.0.
 2. Add Atlassian v2 from the catalog using [Add the server in Speakeasy](#add-server-in-speakeasy).
 3. Ask each person to sign in to the new installation and confirm that they can use the expected tools.
-4. Move clients and toolsets to v2, then remove the v1 installation only after the new connection works.
+4. Review toolsets and tool policies against the v2 tool list. Atlassian's base v2 endpoint groups some operations behind shared discovery and execute tools, so confirm that existing policies still restrict the intended actions.
+5. Move clients and toolsets to v2, then remove the v1 installation only after the new connection and policies work as intended.
 
 Atlassian says incompatible clients may need to clear cached client IDs or OAuth discovery credentials when v1 begins exposing v2 tools on March 1, 2027. Adding a new catalog installation creates fresh v2 OAuth state instead.
 
