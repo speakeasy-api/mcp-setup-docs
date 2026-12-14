@@ -22,7 +22,7 @@ Follow these steps after [creating your own Salesforce app](external.md#create-y
 8. In **Add to Project**, select **User Identity**.
 9. Click **Add to Project**.
 10. If a **Guardrails** step appears, finish it or click **Skip for now**.
-11. When the server is added, click **Configure MCP settings**. If the result reads **Added, but disabled until identity is set up.**, click **Finish setup** instead.
+11. When the server is added, click **View server**. If the result reads **Added, but disabled until identity is set up.**, click **Finish setup** instead.
 
 Automatic registration may leave the server **Disabled** until you finish setup in **Settings > Identity**. This is expected.
 
