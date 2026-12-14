@@ -29,7 +29,7 @@ The Speakeasy catalogue entry `ai.granola/mcp` establishes catalogue identity an
 
 - Protected-resource metadata names `https://mcp-auth.granola.ai` as the authorization server, advertises the `mcp` scope, and supports bearer tokens in the request header. [Protected-resource metadata]
 - Authorization-server metadata publishes authorization, token, registration, revocation, introspection, device authorization, and JWKS endpoints. It supports authorization code and refresh token grants, requires PKCE `S256`, and advertises `client_id_metadata_document_supported: true`. [Authorization-server metadata]
-- Registration choice: **Auto-Configure**. Granola documents DCR for standard OAuth connections, while its authorization-server metadata advertises both DCR and CIMD. Speakeasy can use the server's advertised automatic registration capabilities, so the operator does not supply a client ID or secret. The metadata represents this as dynamic client registration. [Provider documentation; authorization-server metadata; Speakeasy doctrine]
+- Registration choice: **Dynamic Client Registration (DCR)**. Granola documents DCR for standard OAuth connections, and its authorization-server metadata advertises a registration endpoint. Speakeasy can register the Client automatically, so the operator does not supply a client ID or secret. [Provider documentation; authorization-server metadata; Speakeasy doctrine]
 
 ### Speakeasy path
 
@@ -41,13 +41,13 @@ The selected path follows the current `doctrine/speakeasy-setup.md` skeleton:
 2. Search for **Granola**, open the entry for `https://mcp.granola.ai/mcp`, and select **Add**.
 3. If an endpoint chooser appears, keep the documented hosted endpoint, then continue.
 4. Keep **User identity** selected and add the server to the project. If the button says **Continue**, continue and then choose **Skip** on **Guardrails**.
-5. After **Added to your project**, open **View server**.
+5. If the server is added but disabled because identity setup did not finish, select **Finish setup** to open the credential settings below. Otherwise, after **Added to your project**, open **View server**.
 
 The native catalogue includes the published `ai.granola/mcp` entry with the fixed hosted endpoint. **User identity** is required because each person signs in to their own Granola account. [Catalogue; provider documentation; Speakeasy doctrine]
 
 #### Connect your credentials {#connect-speakeasy-credentials}
 
-Automatic setup discovers authorization server `https://mcp-auth.granola.ai`, **Auto-Configure** registration, and the `mcp` resource scope; there is no client ID or secret to enter. If recovery is needed, use **Settings > Sign-in > Credentials**, match the Granola server, issuer, and **Auto-Configure** registration method, and keep or turn on the matching credential. A new credential uses **Each person's own account**, **Auto-Configure**, the documented issuer, and scope `mcp`. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [Protected-resource metadata; authorization-server metadata; Speakeasy doctrine]
+Automatic setup discovers authorization server `https://mcp-auth.granola.ai`, **Dynamic Client Registration (DCR)**, and the `mcp` resource scope; there is no client ID or secret to enter. If recovery is needed, use **Settings > Sign-in > Credentials**, match the Granola server, issuer, and **Dynamic Client Registration (DCR)** method, and keep or turn on the matching credential. A new credential uses **Each person's own account**, **Dynamic Client Registration (DCR)**, the documented issuer, and scope `mcp`. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [Protected-resource metadata; authorization-server metadata; Speakeasy doctrine]
 
 The closing pointer sends readers to [Granola's MCP documentation](https://docs.granola.ai/help-center/sharing/integrations/mcp) for anything beyond setup, including billing, tool behavior, and limits. [Provider documentation; Speakeasy doctrine]
 
