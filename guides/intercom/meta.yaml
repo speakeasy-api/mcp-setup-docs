@@ -5,6 +5,7 @@ title: Intercom
 summary: Connect a US- or EU-hosted Intercom workspace through Intercom's hosted MCP server using a manually registered OAuth app.
 aliases:
   - com.pulsemcp.mirror/intercom
+speakeasy_add_server: custom-remote
 credential_setup:
   options:
     - id: oauth-manual
@@ -32,7 +33,7 @@ remotes:
   - id: us
     url: https://mcp.intercom.com/mcp
     transport: streamable-http
-    tenanted: true
+    tenanted: false
     authentication:
       - oauth-manual
     provenance:
@@ -48,7 +49,7 @@ remotes:
   - id: eu
     url: https://mcp.eu.intercom.com/mcp
     transport: streamable-http
-    tenanted: true
+    tenanted: false
     authentication:
       - oauth-manual
     provenance:

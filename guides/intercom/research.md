@@ -1,22 +1,22 @@
 ---
 research_version: 1
 slug: intercom
-researched_at: 2026-07-29T15:06:51Z
+researched_at: 2026-12-14T05:40:50Z
 ---
 
 # Intercom — Research Dossier
 
-Source ruling for this revision: Intercom's public MCP guide remains
-authoritative for regional server URLs, transport, and server availability.
-Intercom's current Developer Hub guides are authoritative for creating an app,
-enabling OAuth, exact permission labels, callback requirements, and the
-authorization and token endpoints. The operator's current connection
-validation overrides the prior DCR recommendation: DCR fails when Intercom has
-not allowlisted the Speakeasy callback, so this Guide documents a manually
-registered Intercom OAuth app as the recommended, deterministic path. The
-operator's Speakeasy MCP Catalog result is `overridden-tenanted`; because the
-reader chooses a region-specific remote URL, only the Custom remote server path
-is rendered.
+Source ruling for this revision: Intercom's public MCP guide is authoritative
+for regional server URLs, transport, server availability, and advertised
+Dynamic Client Registration (DCR). Intercom's current Developer Hub guides are
+authoritative for creating an app, enabling OAuth, exact permission labels,
+callback requirements, and the authorization and token endpoints. The manual
+Developer Hub app remains the primary setup path because it was operator-validated
+and does not depend on Intercom allowlisting Speakeasy's shared callback. DCR
+remains research-only until Speakeasy confirms that shared callback is
+allowlisted and verifies the flow end to end. Because the reader chooses between
+two fixed regional remote URLs, `speakeasy_add_server: custom-remote` selects
+the Custom remote server path without misclassifying either URL as tenanted.
 
 ## Server facts
 
@@ -30,7 +30,7 @@ is rendered.
   Requests to the EU endpoint are processed within the EU.
 - **Transport:** `streamable-http`, called **Streamable HTTP** by Intercom and
   recommended over its deprecated SSE URLs.
-- **Authentication Option documented by this Guide:** OAuth with a
+- **Primary Authentication Option documented by this Guide:** OAuth with a
   pre-registered Intercom Developer Hub app. The Speakeasy AI Control Plane
   receives the app's **Client ID** and **Client secret** and uses:
   - Issuer URL: US `https://mcp.intercom.com`; EU `https://mcp.eu.intercom.com`
@@ -42,13 +42,14 @@ is rendered.
   issuer metadata (2026-09-30) and are not operator-validated. Intercom's OAuth guide independently documents the
   US authorization endpoint and Eagle token endpoint.
 - **Why manual registration is recommended:** Intercom's live MCP
-  authorization-server metadata advertises a DCR endpoint, but the operator
-  observed that registration fails unless Intercom has allowlisted the
-  callback `https://app.getgram.ai/mcp/remote_login_callback`. Manually
-  registering the callback in the Developer Hub avoids that dependency.
-  Organizations that prefer DCR can ask Intercom to allowlist the callback;
-  Intercom does not publish a self-service allowlisting procedure or
-  turnaround time.
+  authorization-server metadata and current MCP guide advertise DCR, and
+  `mise run catalogue:discover https://mcp.intercom.com/mcp` returns
+  `authSetup: dcr` and `supportsDcr: true`. Intercom also requires every
+  non-local callback to be allowlisted. Speakeasy's default callback is shared
+  by customers, so allowlisting it is a one-time coordination task for
+  Speakeasy rather than a per-workspace administrator step. The manual app flow
+  is the validated path until that shared callback has been allowlisted and DCR
+  has been verified end to end. Intercom publishes no allowlist turnaround time.
 - **OAuth redirect requirement:** Intercom requires HTTPS redirect URLs and
   allows more than one through **Add redirect URL**. Register
   `{{ gram.oauth.callback_url }}`; operator validation confirms that it
@@ -309,10 +310,10 @@ Source inventory from the sweep:
 Sources drawn from:
 
 - `https://developers.intercom.com/docs/guides/mcp` ("Model Context Protocol
-  (MCP)") — observed `2026-07-29T15:06:51Z`. Backs US/EU URLs and availability,
-  Australian exclusion, Streamable HTTP, OAuth and Bearer alternatives, the
-  browser authorization behavior, and the public MCP page's broader
-  **Read and write articles** recommendation. Re-read `2026-09-30`.
+  (MCP)") — observed `2026-12-14T05:40:50Z`. Backs US/EU URLs and availability,
+  Australian exclusion, Streamable HTTP, OAuth and Bearer alternatives, DCR,
+  the shared redirect allowlist behavior, the browser authorization behavior,
+  and the public MCP page's broader **Read and write articles** recommendation.
 - `https://developers.intercom.com/docs/build-an-integration/getting-started`
   and its `.md` representation — observed `2026-07-29T15:06:51Z`. Back the
   Developer Hub URL and **Your Apps**, **New App**, **Create app**, app-name,
@@ -337,11 +338,12 @@ Sources drawn from:
   `2026-07-29T15:06:51Z`. Backs the current region-selector labels.
 - `https://mcp.intercom.com/.well-known/oauth-authorization-server` and
   `https://mcp.eu.intercom.com/.well-known/oauth-authorization-server` —
-  observed `2026-09-30`. Confirm that each regional MCP issuer advertises DCR
-  and separate `/authorize` and `/token` endpoints, and no CIMD.
+  observed `2026-12-14T05:40:50Z`. Confirm that each regional MCP issuer
+  advertises DCR and separate `/authorize` and `/token` endpoints, and no CIMD.
 - `https://mcp.intercom.com/mcp` and `https://mcp.eu.intercom.com/mcp` probes
-  and their `/.well-known/oauth-protected-resource` — observed `2026-09-30`.
-  401 without `resource_metadata`; PRM 404.
+  and their path-specific protected-resource metadata — observed
+  `2026-12-14T05:40:50Z`. Both return 401 with a `resource_metadata` challenge;
+  the metadata names the matching regional issuer and `mcp operator` scopes.
 - Operator validation recorded for this run — observed
   `2026-07-29T15:06:51Z`. Backs DCR callback-allowlist failure, the recommended
   manual OAuth path, callback URL, validated issuer/authorization/token values,
