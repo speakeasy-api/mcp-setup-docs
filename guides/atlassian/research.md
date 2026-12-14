@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: atlassian
-researched_at: "2026-12-09T02:46:54Z"
+researched_at: "2026-12-14T02:53:01Z"
 ---
 
 # Atlassian — Research Dossier
@@ -10,12 +10,13 @@ Source ruling for this Guide: the Atlassian Support collection for the
 Atlassian MCP server (now under `support.atlassian.com/atlassian-ai-gateway/`;
 the old `atlassian-rovo-mcp-server` paths redirect there) is the primary setup
 source. Its current getting started page specifies the v2 endpoint
-`https://mcp.atlassian.com/v2/mcp`. The security and access policies
+`https://mcp.atlassian.com/v2/mcp` and the March 1, 2027 transition for
+existing v1 use. The security and access policies
 collection supplies organization-admin controls. Live endpoint and OAuth
 metadata corroborate the endpoint and establish that the discovered issuer
 supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration
 (DCR). The marketing site is corroborative only. Re-verified
-`2026-12-09`.
+`2026-12-14`.
 
 ## Server facts
 
@@ -25,9 +26,13 @@ supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration
   endpoint is v1; Atlassian says: "On March 1, 2027 any existing utilization
   of v1 will automatically start to expose and utilize v2 tools. Any
   incompatible clients will need to clear cached clientIds or .well-known
-  credentials to support continued authentication." Servers added from the
-  earlier version of this Guide on v1 may need their identity re-created
-  after that date.
+  credentials to support continued authentication." The catalogue retains
+  version 1.0.0, so existing Speakeasy installations are not changed
+  automatically by this update. Because version 2.0.0 adds discovered sign-in
+  metadata as well as a new URL, the Control Plane does not move v1 installs
+  in place. An administrator should keep v1 running while adding and validating
+  a new v2 installation, move clients and toolsets, and remove v1 only after
+  the new connection works.
 - **Gateway override (not rendered):** the same page says "If you're
   utilising an MCP gateway, you may want to expose all tools available in
   Atlassian MCP, rather than utilising the discovery and execute methods",
@@ -45,17 +50,17 @@ supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration
   primary and recommended mechanism for an interactive user-driven connection.
   No Client ID or Client Secret is created in Atlassian Administration for this
   option.
-- **OAuth discovery (probed 2026-12-09):** an unauthenticated JSON-RPC
+- **OAuth discovery (probed 2026-12-14):** an unauthenticated JSON-RPC
   `initialize` POST to `https://mcp.atlassian.com/v2/mcp` returns HTTP 401
   with `WWW-Authenticate: Bearer
   resource_metadata="https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp"`.
   That PRM names resource `https://mcp.atlassian.com/v2/mcp` and one
   authorization server, the path issuer
   `https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3`. Its
-  `scopes_supported` lists 38 scopes (`read:me`, `read:account`,
+  `scopes_supported` lists 42 granular scopes (`read:me`, `read:account`,
   `offline_access`, `email`, and `*:agent-interface` / `*:twg` scopes across
   Jira, Confluence, Rovo, code, Goals, Projects, Bitbucket, Loom, Talent,
-  Jira Align, Teams, artifacts, capacity planning, Focus, and Assets). The
+  Jira Align, Teams, artifacts, capacity planning, Focus, Assets, and Trello). The
   path issuer's metadata
   (`https://auth.atlassian.com/.well-known/oauth-authorization-server/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3`)
   advertises `client_id_metadata_document_supported: true`, registration
@@ -93,11 +98,10 @@ supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration
   or machine-to-machine use and can expose fewer tools. It is excluded because
   the assigned interactive Speakeasy setup is directly supported by OAuth 2.1
   DCR and Atlassian recommends OAuth for that scenario.
-- **Speakeasy MCP Catalog:** the first-party `com.atlassian/mcp` entry was
-  inspected on `2026-12-12` and is unpublished. Its bundled version advertises
-  v1 remotes, while Atlassian's current documentation and live discovery use
-  the v2 endpoint above. The Guide therefore forces **Hosted remotely** with
-  the verified v2 URL.
+- **Speakeasy MCP Catalog:** the paired `com.atlassian/mcp` update publishes
+  version 2.0.0 with the verified v2 endpoint and discovered OAuth fields. It
+  retains version 1.0.0 so existing installations keep their current version
+  until an administrator chooses to upgrade.
 
 ## Credential flow
 
@@ -180,11 +184,11 @@ Canonical source: `doctrine/speakeasy-setup.md` (gram `main`
 
 Per-guide values:
 
+- Install path: the published **Atlassian** entry in the MCP Catalog; the
+  paired catalogue PR makes version 2.0.0 the default
 - Remote URL: `https://mcp.atlassian.com/v2/mcp` (shared public URL, not
   tenanted)
-- `speakeasy_add_server`: `custom-remote`; the first-party catalog entry is
-  unpublished and its bundled version advertises v1 remotes, so the Guide uses
-  the verified v2 URL directly
+- `speakeasy_add_server`: `catalog`
 - Authentication Option: OAuth, no provider credentials. Identity mode:
   **User Identity**
 - Probe outcome: 401 with a `resource_metadata` challenge, so **Hosted
@@ -201,7 +205,7 @@ Per-guide values:
   credential** > **Each person's own account**, keep the detected Atlassian
   sign-in settings, and click **Add credential**
 - Scope: none entered. The default detected-sign-in path needs no scope input;
-  the PRM advertises 38 scopes and Atlassian's consent screen determines the
+  the PRM advertises 42 granular scopes and Atlassian's consent screen determines the
   granted apps
 - External credential fields: none. External governance step when required:
   {#allow-speakeasy-domain}
@@ -214,19 +218,17 @@ Per-guide values:
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
-**MCP**, then click **Add new** to open **Add MCP server**.
+**MCP**, click **Add new**, and choose **From the catalog**. Find and open
+**Atlassian**, then click **Add**. In **Add to Project**, select **User
+identity** and click **Add to Project**. If a **Guardrails** step appears,
+skip it or configure a guardrail before adding the server.
 
-- Choose **Hosted remotely** and use the verified v2 URL. On **New remote MCP
-  server**,
-  paste `https://mcp.atlassian.com/v2/mcp` into **MCP server URL**, click
-  **Verify connectivity**, keep **User Identity** selected, and click **Save**.
-
-On save, Speakeasy configures the Authorization Server and registers a client
+Speakeasy configures the Authorization Server and registers a client
 automatically. When that cannot complete, the server is kept **Disabled**
 and the result says to finish setup in **Settings > Sign-in > Credentials**.
 
-Screenshot note: **New remote MCP server** after **Verify connectivity**, with
-the v2 Atlassian URL and **User Identity** selected.
+Screenshot note: the **Atlassian** catalogue entry in **Add to Project**, with
+**User identity** selected.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
@@ -248,6 +250,16 @@ Atlassian apps. If the flow is rejected by organization policy, complete
 Screenshot note: **Settings > Sign-in > Credentials** showing an existing
 **Each person's own account** credential, or **Add a credential** with **Each
 person's own account** selected; values redacted.
+
+### Upgrade an existing v1 installation {#upgrade-existing-v1-installation}
+
+Version 1.0.0 remains available, so existing installations are unchanged until
+an administrator acts. Version 2.0.0 changes both the URL and discovered
+sign-in metadata, so the Control Plane directs tracked installations to
+reinstall from the catalogue rather than offering an in-place upgrade. Keep v1
+running while adding v2, validate sign-in and expected tools, move clients and
+toolsets, and only then remove v1. This preserves a working connection while
+creating fresh v2 OAuth state.
 
 Closing pointer: "This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see Atlassian's MCP documentation at
@@ -283,20 +295,19 @@ Source inventory from the sweep:
   but does not add setup details.
 - **Live service metadata — `mcp.atlassian.com` and `auth.atlassian.com`:** used
   to validate the endpoint, OAuth resource discovery, and CIMD/DCR support.
-- **Repository observations:** the current AICP `main` branch backs the
-  catalogue publication status and the **Sign-in > Credentials** and **General
+- **Repository observations:** the paired AICP catalogue update backs the
+  catalogue publication state, version preservation, and the **Sign-in > Credentials** and **General
   > Availability** recovery paths. Speakeasy doctrine backs the hosted callback
   variable and the rest of the setup skeleton. Exact hosted outbound IP ranges
   remain unknown.
 
 Sources drawn from:
 
-- `speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/entry.json`
-  and `versions/1.0.0.json` — observed `2026-12-12`. The first-party entry is
-  unpublished, and its bundled version advertises v1 remotes. These facts back
-  the decision to add Atlassian's verified v2 endpoint directly. The prior
-  Pulse mirror lookup is retired because the first-party entry itself was
-  inspected.
+- `speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/entry.json`,
+  `versions/1.0.0.json`, and `versions/2.0.0.json` — observed `2026-12-14`.
+  The paired update publishes v2 as the default while retaining v1 for existing
+  installations. The prior Pulse mirror lookup is retired because the
+  first-party entry itself was inspected.
 - `speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx`
   and `AddCredentialSheet.tsx` — observed `2026-12-12`. Back checking existing
   credentials first and, when needed, **Add credential** > **Each person's own
@@ -352,22 +363,22 @@ Sources drawn from:
   `2026-09-30`. Corroborates that Atlassian operates the Rovo MCP
   Server for external AI clients.
 - `https://mcp.atlassian.com/v2/mcp` — direct unauthenticated JSON-RPC
-  `initialize` POST at `2026-12-09`. Returned HTTP 401 with a Bearer
+  `initialize` POST at `2026-12-14`. Returned HTTP 401 with a Bearer
   challenge naming the protected-resource metadata URL. (The v1
   `https://mcp.atlassian.com/v1/mcp/authv2` still returns 401 with its own
   PRM; not used.)
 - `https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp`
-  — observed `2026-12-09`. Backs exact resource URL, the path authorization
-  issuer, the 38 advertised scopes, bearer header method, and resource
+  — observed `2026-12-14`. Backs exact resource URL, the path authorization
+  issuer, the 42 advertised granular scopes, bearer header method, and resource
   documentation URL.
 - `https://auth.atlassian.com/.well-known/oauth-authorization-server/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3`
-  — observed `2026-12-09`. Backs the path issuer, CIMD support, the
+  — observed `2026-12-14`. Backs the path issuer, CIMD support, the
   registration endpoint, authorization and token endpoints, and token
   endpoint auth methods. The earlier anonymous DCR result was not repeated.
 - `https://auth.atlassian.com/.well-known/oauth-authorization-server` — observed
   `2026-12-09`. Backs the base issuer: CIMD advertised, no registration
   endpoint. Not the issuer the PRM names.
 - `doctrine/speakeasy-setup.md` (`main` `0b2a462`) — observed `2026-12-12`.
-  Backs the transcluded Speakeasy flow, fixed anchors, the custom-remote flow,
-  and closing-pointer form. Its credential and availability steps lag current
+  Backs the transcluded Speakeasy flow, fixed anchors, the catalogue flow, and
+  closing-pointer form. Its credential and availability steps lag current
   AICP `main`, so the dashboard source above governs the recovery paths.

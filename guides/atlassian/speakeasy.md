@@ -4,22 +4,18 @@
 
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Click **Add new** to open **Add MCP server**.
+3. Choose **From the catalog**.
+4. On the **MCP Catalog** page, find **Atlassian** using **Search MCP servers...**.
+5. Open the Atlassian entry and click **Add**. This opens the **Add to Project** dialog.
+6. Under **Identity**, select **User identity**.
+7. Click **Add to Project**. If the button reads **Continue** instead, click it to open the **Guardrails** step, then click **Skip**, or configure the guardrail and click **Add to Project**.
+8. After installation:
+   - If the dialog shows **Added to your project**, click **View server** to open the server.
+   - If the row says **Added, but disabled until identity is set up**, click **Finish setup**. This opens the server's settings; continue to [Connect your credentials](#connect-speakeasy-credentials).
 
-Choose **Hosted remotely** and use the verified v2 URL below.
+After you add the server, Speakeasy discovers Atlassian's Authorization Server and registers a client automatically. When that works, the server is ready. When it cannot, the server is kept **Disabled** and the result says to finish setup in **Settings > Sign-in > Credentials**.
 
-1. On **New remote MCP server**, paste this value into **MCP server URL**:
-
-   ```
-   https://mcp.atlassian.com/v2/mcp
-   ```
-
-2. Click **Verify connectivity**.
-3. Under **Identity**, keep **User Identity** selected.
-4. Click **Save**.
-
-On save, Speakeasy discovers Atlassian's Authorization Server and registers a client automatically. When that works, the server is ready. When it cannot, the server is kept **Disabled** and the result says to finish setup in **Settings > Sign-in > Credentials**.
-
-<!-- screenshot: New remote MCP server after Verify connectivity, with the v2 Atlassian URL and User Identity selected -->
+<!-- screenshot: Atlassian's catalog entry in Add to Project with User identity selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
@@ -43,5 +39,16 @@ When a person first uses the server, Atlassian prompts them in the browser:
 If organization policy rejects the flow, complete [Allow the Speakeasy OAuth domain](external.md#allow-speakeasy-domain), then retry the connection.
 
 <!-- screenshot: Settings > Sign-in > Credentials showing an existing Each person's own account credential, or Add a credential with Each person's own account selected -->
+
+### Upgrade an existing v1 installation {#upgrade-existing-v1-installation}
+
+The catalogue update keeps version 1.0.0 available, so it does not change an existing v1 installation automatically. Because v2 advertises new sign-in metadata as well as a new URL, the Control Plane does not upgrade it in place. To migrate:
+
+1. Keep the v1 installation in place. If its **Overview** page shows an **Upgrade available** banner, use **Open the catalog** to find version 2.0.0.
+2. Add Atlassian v2 from the catalog using [Add the server in Speakeasy](#add-server-in-speakeasy).
+3. Ask each person to sign in to the new installation and confirm that they can use the expected tools.
+4. Move clients and toolsets to v2, then remove the v1 installation only after the new connection works.
+
+Atlassian says incompatible clients may need to clear cached client IDs or OAuth discovery credentials when v1 begins exposing v2 tools on March 1, 2027. Adding a new catalog installation creates fresh v2 OAuth state instead.
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Atlassian's MCP documentation](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/).
