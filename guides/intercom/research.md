@@ -12,8 +12,8 @@ Dynamic Client Registration (DCR). Intercom's current Developer Hub guides are
 authoritative for creating an app, enabling OAuth, exact permission labels,
 callback requirements, and the authorization and token endpoints. The manual
 Developer Hub app remains the primary setup path because it was operator-validated
-and does not depend on Intercom allowlisting Speakeasy's shared callback. DCR is
-documented as an option only after Speakeasy confirms that shared callback is
+and does not depend on Intercom allowlisting Speakeasy's shared callback. DCR
+remains research-only until Speakeasy confirms that shared callback is
 allowlisted and verifies the flow end to end. Because the reader chooses between
 two fixed regional remote URLs, `speakeasy_add_server: custom-remote` selects
 the Custom remote server path without misclassifying either URL as tenanted.
@@ -341,8 +341,9 @@ Sources drawn from:
   observed `2026-12-14T05:40:50Z`. Confirm that each regional MCP issuer
   advertises DCR and separate `/authorize` and `/token` endpoints, and no CIMD.
 - `https://mcp.intercom.com/mcp` and `https://mcp.eu.intercom.com/mcp` probes
-  and their `/.well-known/oauth-protected-resource` — observed `2026-09-30`.
-  401 without `resource_metadata`; PRM 404.
+  and their path-specific protected-resource metadata — observed
+  `2026-12-14T05:40:50Z`. Both return 401 with a `resource_metadata` challenge;
+  the metadata names the matching regional issuer and `mcp operator` scopes.
 - Operator validation recorded for this run — observed
   `2026-07-29T15:06:51Z`. Backs DCR callback-allowlist failure, the recommended
   manual OAuth path, callback URL, validated issuer/authorization/token values,

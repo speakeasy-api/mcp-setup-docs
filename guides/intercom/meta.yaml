@@ -21,10 +21,6 @@ credential_setup:
           label: Client Secret (optional)
           setup:
             - external.md#copy-client-credentials
-    - id: oauth-dcr
-      kind: oauth
-      client_registration: dynamic
-      upstream_setup: none
   requirements:
     - id: supported-intercom-workspace
       description: An Intercom workspace hosted in the US or EU
@@ -40,7 +36,6 @@ remotes:
     tenanted: false
     authentication:
       - oauth-manual
-      - oauth-dcr
     provenance:
       - source: provider-documentation
         locator: https://developers.intercom.com/docs/guides/mcp
@@ -57,7 +52,6 @@ remotes:
     tenanted: false
     authentication:
       - oauth-manual
-      - oauth-dcr
     provenance:
       - source: provider-documentation
         locator: https://developers.intercom.com/docs/guides/mcp
