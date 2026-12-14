@@ -2,7 +2,9 @@
 schema_version: 1
 slug: modernloop
 title: ModernLoop
-summary: Connect ModernLoop's read-only hosted MCP server so users can access recruiting data without granting write-capable scopes.
+summary: Connect ModernLoop's hosted MCP server with read-only access or approved read and write access to recruiting data.
+aliases:
+  - io.modernloop/mcp
 speakeasy_add_server: catalog
 credential_setup:
   options:
@@ -12,7 +14,7 @@ credential_setup:
       upstream_setup: none
   requirements:
     - id: modernloop-account
-      description: ModernLoop account with access to the recruiting data the user needs
+      description: ModernLoop account with access to the recruiting data and actions the user needs
 remotes:
   - id: hosted-readonly
     url: https://api.modernloop.io/mcp/readonly
@@ -20,25 +22,58 @@ remotes:
     authentication:
       - oauth-dcr
     provenance:
+      - source: provider-documentation
+        locator: https://docs.modernloop.io/mcp/setup
+        name: ModernLoop MCP
+        classification: official
+        observed_at: "2026-12-14T02:48:45Z"
+      - source: provider-documentation
+        locator: https://docs.modernloop.io/mcp/toolsets
+        name: MCP Toolsets
+        classification: official
+        observed_at: "2026-12-14T02:48:45Z"
       - source: endpoint-observation
         locator: https://api.modernloop.io/.well-known/oauth-protected-resource/mcp/readonly
         classification: official
         observed_at: "2026-12-14T02:48:45Z"
+  - id: hosted-write-capable
+    url: https://api.modernloop.io/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://docs.modernloop.io/mcp/setup
+        name: ModernLoop MCP
+        classification: official
+        observed_at: "2026-12-14T02:48:45Z"
+      - source: provider-documentation
+        locator: https://docs.modernloop.io/mcp/toolsets
+        name: MCP Toolsets
+        classification: official
+        observed_at: "2026-12-14T02:48:45Z"
       - source: endpoint-observation
-        locator: https://api.modernloop.io/.well-known/oauth-authorization-server
+        locator: https://api.modernloop.io/.well-known/oauth-protected-resource/mcp
         classification: official
         observed_at: "2026-12-14T02:48:45Z"
 documentation:
   external: external.md
   speakeasy: speakeasy.md
 provenance:
+  - source: speakeasy-native-catalog
+    locator: io.modernloop/mcp
+    name: ModernLoop
+    classification: official
+    status: paired entry exposes Read-only and Write-capable remotes; listing depends on catalogue deployment
+    observed_at: "2026-12-14T02:48:45Z"
   - source: provider-documentation
-    locator: https://api.modernloop.io/openapi.json
-    name: ModernLoop Platform API OpenAPI description
+    locator: https://docs.modernloop.io/mcp/setup
+    name: ModernLoop MCP
     classification: official
     observed_at: "2026-12-14T02:48:45Z"
-  - source: endpoint-observation
-    locator: https://api.modernloop.io/mcp/readonly
+  - source: provider-documentation
+    locator: https://docs.modernloop.io/mcp/toolsets
+    name: MCP Toolsets
     classification: official
     observed_at: "2026-12-14T02:48:45Z"
   - source: endpoint-observation
