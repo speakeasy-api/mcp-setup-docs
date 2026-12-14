@@ -3,7 +3,7 @@ schema_version: 1
 slug: slack
 title: Slack
 summary: Connect Slack to your agents with guided setup or manual configuration.
-speakeasy_add_server: custom-remote
+speakeasy_add_server: catalog
 credential_setup:
   options:
     - id: internal-app-oauth
@@ -67,13 +67,13 @@ remotes:
       - source: provider-documentation
         locator: https://docs.slack.dev/ai/slack-mcp-server/
         classification: official
-        observed_at: "2026-10-20T07:50:00Z"
+        observed_at: "2026-12-14T05:39:38Z"
 provenance:
   - source: provider-documentation
     locator: https://docs.slack.dev/ai/slack-mcp-server/
     name: Slack MCP server overview
     classification: official
-    observed_at: "2026-10-20T07:50:00Z"
+    observed_at: "2026-12-14T05:39:38Z"
   - source: provider-documentation
     locator: https://docs.slack.dev/ai/slack-mcp-server/developing/
     name: Developing a sample app with the Slack MCP Server
@@ -82,11 +82,11 @@ provenance:
   - source: endpoint-observation
     locator: https://mcp.slack.com/.well-known/oauth-authorization-server
     classification: official
-    observed_at: "2026-10-20T07:50:00Z"
+    observed_at: "2026-12-14T05:39:38Z"
   - source: endpoint-observation
     locator: https://mcp.slack.com/.well-known/oauth-protected-resource
     classification: official
-    observed_at: "2026-10-20T07:50:00Z"
+    observed_at: "2026-12-14T05:39:38Z"
   - source: provider-documentation
     locator: https://docs.slack.dev/reference/app-manifest/
     classification: official
