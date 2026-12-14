@@ -24,10 +24,11 @@ Speakeasy discovers Neon's OAuth server and registers a client automatically. Th
 5. Keep the Neon sign-in detected from this server.
 6. If a matching credential from an earlier Neon connection is available, choose **New from existing** and select it. Otherwise, choose **New from scratch**, then choose **Dynamic Client Registration (DCR)** so Speakeasy can register the client automatically. Select **Add credential**.
 7. If the server is disabled, go to **General > Availability**, select **Enabled**, and select **Save**. If prompted to confirm the change, select **Continue**.
-8. On the server's **Setup** page, select **Sign in ↗**. In the browser, sign in to Neon and check that the return destination belongs to Speakeasy. Choose Neon's read-only scope or equivalent read-only option, then approve access.
+8. Open the server's **Inspect** tab. If **Connect account** appears, select it. In the browser, sign in to Neon and check that the return destination belongs to Speakeasy. Choose Neon's read-only scope or equivalent read-only option, then approve access and return to **Inspect**.
 
 Each person signs in with their own Neon account. Their existing Neon permissions determine which projects they can reach, while the read-only authorization prevents writes.
 
+<!-- screenshot: Inspect showing Connect account before Neon authorization; no account details -->
 <!-- screenshot: Neon browser authorization showing the Speakeasy return destination and read-only access selected; no account details -->
 <!-- screenshot: Settings > Sign-in > Credentials showing an enabled matching Neon credential; values redacted -->
 
