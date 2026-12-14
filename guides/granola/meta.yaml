@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: granola
+title: Granola
+summary: Connect Granola so users can search and work with their meeting notes through Granola's hosted MCP server.
+aliases:
+  - ai.granola/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: granola-account
+      description: Granola account with meeting notes the user needs to access
+    - id: mcp-access
+      description: Granola plan and workspace permissions that allow the user to access the intended notes and MCP tools
+    - id: user-access
+      description: Each connecting user signs in with their own Granola account
+
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.granola.ai/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://docs.granola.ai/help-center/sharing/integrations/mcp
+        name: Granola MCP
+        classification: official
+        observed_at: "2026-12-14T04:11:57Z"
+      - source: endpoint-observation
+        locator: https://mcp.granola.ai/mcp
+        classification: official
+        observed_at: "2026-12-14T04:11:57Z"
+      - source: endpoint-observation
+        locator: https://mcp.granola.ai/.well-known/oauth-protected-resource
+        classification: official
+        observed_at: "2026-12-14T04:11:57Z"
+      - source: endpoint-observation
+        locator: https://mcp-auth.granola.ai/.well-known/oauth-authorization-server
+        classification: official
+        observed_at: "2026-12-14T04:11:57Z"
+provenance:
+  - source: speakeasy-native-catalog
+    locator: ai.granola/mcp
+    name: Granola
+    classification: official
+    status: published entry with remote https://mcp.granola.ai/mcp
+    observed_at: "2026-12-14T04:11:57Z"
+  - source: provider-documentation
+    locator: https://docs.granola.ai/help-center/sharing/integrations/mcp
+    name: Granola MCP
+    classification: official
+    observed_at: "2026-12-14T04:11:57Z"
+  - source: provider-documentation
+    locator: https://www.granola.ai/mcp
+    name: Granola MCP overview
+    classification: official
+    observed_at: "2026-12-14T04:11:57Z"
+  - source: endpoint-observation
+    locator: https://mcp.granola.ai/mcp
+    classification: official
+    observed_at: "2026-12-14T04:11:57Z"
+  - source: endpoint-observation
+    locator: https://mcp.granola.ai/.well-known/oauth-protected-resource
+    classification: official
+    observed_at: "2026-12-14T04:11:57Z"
+  - source: endpoint-observation
+    locator: https://mcp-auth.granola.ai/.well-known/oauth-authorization-server
+    classification: official
+    observed_at: "2026-12-14T04:11:57Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-14T04:11:57Z"
