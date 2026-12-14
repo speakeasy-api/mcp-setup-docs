@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: mintlify
-researched_at: 2026-11-19T18:25:00Z
+researched_at: 2026-12-14T01:03:19Z
 ---
 
 # Mintlify — Research Dossier
@@ -44,11 +44,11 @@ In the Mintlify dashboard, open [MCP settings](https://app.mintlify.com/products
 
 ## Speakeasy setup
 
-- Add-server path: **Hosted remotely** (`speakeasy_add_server: custom-remote`; no Pulse catalog lookup was available for this run).
-- `<remote URL>`: `https://mcp.mintlify.com`.
-- Identity: **User Identity** (OAuth). Probe outcome: 401 with a `resource_metadata` challenge, so **User Identity** is preselected.
-- Identity provider: discovered issuer `https://mcp.mintlify.com`.
-- Registration: **Auto-Configure** (DCR; CIMD not advertised). No client ID or secret.
+- Add-server path: find **Mintlify** in the **MCP Catalog** (`speakeasy_add_server: catalog`). The Speakeasy catalogue entry is `com.mintlify/mcp`; this is distinct from the public MCP Registry alias `com.mintlify/adminmcp`. Both identify the hosted admin MCP at `https://mcp.mintlify.com`. [Speakeasy catalogue entry][speakeasy-catalog] · [Registry][registry]
+- In **Add to Project**, select **User identity**. Speakeasy discovers the Mintlify Authorization Server and registers the OAuth client automatically by DCR; no client ID or secret is required.
+- Identity: **User identity** (OAuth). Probe outcome: 401 with a `resource_metadata` challenge, so **User identity** is preselected.
+- Authorization Server: discovered issuer `https://mcp.mintlify.com`.
+- Registration: **Dynamic Client Registration (DCR)**; CIMD is not advertised. No client ID or secret.
 - Scope: default; PRM and issuer advertise the same list.
 - Further reading: [Admin Model Context Protocol (MCP) server][admin].
 
@@ -56,7 +56,7 @@ This follows the [Speakeasy setup doctrine](../../doctrine/speakeasy-setup.md) a
 
 ## Research limitations
 
-Public discovery and anonymous dynamic registration were verified. Authenticated MCP initialization and end-to-end sign-in through Speakeasy were not tested against a Mintlify organization. Mintlify does not document which dashboard role can edit MCP **Configure** settings, so the guide says to use an account that can open them. The guide does not cover the search MCP, Mintlify MCP Credentials, the `x-mintlify-toolset: knowledge` read-only header, or client-specific connectors.
+Live OAuth discovery and dynamic client registration metadata were verified with `mise run catalogue:discover https://mcp.mintlify.com`, which reported complete discovery, DCR setup, and `supportsDcr: true`. The published Speakeasy catalogue source confirms the Mintlify entry and endpoint. The rendered **Add** and **Add to Project** flow could not be tested because the local dashboard did not finish starting. Changing Mintlify's **Allowed domains**, completing the first user sign-in, and authenticated MCP initialization were not tested because no Mintlify organization or user account was available. Mintlify does not document which dashboard role can edit MCP **Configure** settings, so the guide says to use an account that can open them. The guide does not cover the search MCP, Mintlify MCP Credentials, the `x-mintlify-toolset: knowledge` read-only header, or client-specific connectors.
 
 ## Operator decisions
 
@@ -64,7 +64,7 @@ None.
 
 ## Provenance
 
-Observed 2026-11-19: Mintlify admin MCP, search MCP, admin MCP tools, roles, and CLI command reference pages; Mintlify's protected resource and authorization server metadata; an anonymous registration request to the registration endpoint; and the [public MCP Registry search][registry].
+Observed 2026-11-19: Mintlify admin MCP, search MCP, admin MCP tools, roles, and CLI command reference pages; Mintlify's protected resource and authorization server metadata; an anonymous registration request to the registration endpoint; and the [public MCP Registry search][registry]. Rechecked 2026-12-14: Mintlify's admin MCP instructions, live OAuth discovery with `catalogue:discover`, and the published [Speakeasy catalogue entry][speakeasy-catalog].
 
 [admin]: https://www.mintlify.com/docs/ai/mintlify-mcp
 [admin-redirect]: https://www.mintlify.com/docs/ai/mintlify-mcp#redirect-uris
@@ -75,3 +75,4 @@ Observed 2026-11-19: Mintlify admin MCP, search MCP, admin MCP tools, roles, and
 [resource]: https://mcp.mintlify.com/.well-known/oauth-protected-resource
 [issuer]: https://mcp.mintlify.com/.well-known/oauth-authorization-server
 [registry]: https://registry.modelcontextprotocol.io/v0.1/servers?search=mintlify&version=latest
+[speakeasy-catalog]: https://github.com/speakeasy-api/aicp/tree/main/server/internal/mcpregistry/catalogue/entries/com.mintlify/mcp
