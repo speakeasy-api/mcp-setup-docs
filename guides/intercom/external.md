@@ -2,9 +2,11 @@
 setup_version: 1
 ---
 
-# Set up Intercom
+# Connect Intercom to the Speakeasy AI Control Plane
 
-You need an Intercom workspace hosted in the US or EU, the workspace ID, access to Intercom Customer Support, and an Intercom account that can authorize access to the intended workspace. Intercom registers the Speakeasy OAuth Client automatically, so you do not create a Developer Hub app or copy a Client ID or secret.
+You need an Intercom workspace hosted in the US or EU. You also need access to the Intercom Developer Hub and permission to create and configure an OAuth app for that workspace. Intercom does not name a required plan or administrator role.
+
+Sign in to the intended workspace. The app setup starts in the [Intercom Developer Hub](https://app.intercom.com/a/apps/_/developer-hub).
 
 ### Identify the workspace region {#identify-workspace-region}
 
@@ -23,25 +25,43 @@ If Intercom cannot find the workspace:
 
 <!-- screenshot: the intended workspace URL with tenant-identifying path details obscured, or the sign-in page with Your account region expanded -->
 
-### Allow the Speakeasy callback {#allow-speakeasy-callback}
+### Create the OAuth app {#create-oauth-app}
 
-Intercom supports Dynamic Client Registration, but it accepts non-local OAuth callbacks only after adding them to its allowlist.
+1. Open the [Intercom Developer Hub](https://app.intercom.com/a/apps/_/developer-hub). This opens **Your Apps**.
+2. Select **New App**.
+3. In the modal, enter an organization-approved app name.
+4. Select the workspace this connection will access.
+5. Select **Create app**.
 
-1. Copy the complete Speakeasy callback URL:
+Intercom creates the app, installs it in the selected workspace, and opens its configuration.
+
+<!-- screenshot: Your Apps with the new-app control and creation modal showing the app-name and workspace choices, with identifying values obscured -->
+
+### Configure OAuth {#configure-oauth}
+
+1. In the created app, open **Authentication**.
+2. Select **Use OAuth**. This reveals **Redirect URLs** and **Permissions**.
+3. Under **Redirect URLs**, select **Add redirect URL**.
+4. Enter this value:
 
    ```
    {{ gram.oauth.callback_url }}
    ```
 
-2. Have the Intercom workspace ID ready.
-3. Contact Intercom Customer Support through the Messenger in the lower-right corner of [Intercom's MCP documentation](https://developers.intercom.com/docs/guides/mcp).
-4. Ask Intercom to allowlist the complete callback URL for a Speakeasy AI Control Plane OAuth Client. Include:
-   - The complete callback URL.
-   - The environment served by the callback URL, such as production or staging.
-   - The Intercom workspace ID.
-   - That the Client connects the workspace's Intercom MCP server to Speakeasy for use by authorized members of your organization.
-5. Wait for Intercom to confirm the allowlist entry before continuing.
+5. Under **Permissions**, select:
+   - **Read and list users and companies**
+   - **Read conversations**
+   - **Read one admin**
+   - **Read and List articles**
+6. If the organization requires article creation or updates through the MCP server, select **Read and Write Articles** instead of **Read and List articles**.
+7. Complete the page's save or confirmation control.
 
-You need only one allowlist request for both the US and EU MCP endpoints. Intercom does not publish a turnaround time.
+<!-- screenshot: Authentication with Use OAuth enabled, Redirect URLs showing the callback, and the four minimum permission checkboxes selected; do not include a token or secret -->
 
-<!-- screenshot: Intercom Messenger with the callback allowlist request drafted; obscure the workspace ID -->
+### Copy the client credentials {#copy-client-credentials}
+
+1. Open the app's **Basic Information** page.
+2. Copy the **Client ID** into a password manager.
+3. Copy the **Client secret** into the password manager.
+
+<!-- screenshot: Basic Information with the Client ID and Client secret locations visible and both values fully redacted -->
