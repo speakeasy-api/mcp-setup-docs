@@ -15,7 +15,7 @@ In the MCP Catalog, find **Slack** and click **Add**. Select **User Identity** t
 3. On the **MCP Catalog** page, search for **Slack**, open the entry, and click **Add**.
 4. In the **Add to Project** dialog, keep **User Identity** selected. Click
    **Add to Project** when shown. If the button says **Continue**, click it, then
-   click **Skip** on the **Guardrails** step.
+   click **Skip for now** on the **Guardrails** step.
 
 The server stays **Disabled** until you finish identity setup. Click
 **Finish setup** to open its settings and configure the app credentials.

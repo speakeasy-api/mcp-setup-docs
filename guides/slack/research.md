@@ -183,7 +183,7 @@ the website's concatenated guide clearly separates app setup from connection.
 - `{#add-server-in-speakeasy}`: **MCP Gateway** → **MCP** → **Add new** →
   **From the catalog**; search for **Slack**; open the entry; **Add**;
   **User Identity**. Select **Add to Project** when shown. If the button says
-  **Continue**, select it, then select **Skip** on **Guardrails**. Slack's
+  **Continue**, select it, then select **Skip for now** on **Guardrails**. Slack's
   confidential client setup is still required, so initial creation
   leaves the server **Disabled**; use **Finish setup** to open its settings.
   Screenshot: Slack's catalog entry with User Identity selected.
