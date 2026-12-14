@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: slack
-researched_at: 2026-10-20T07:50:00Z
+researched_at: 2026-12-14T05:39:38Z
 ---
 
 # Slack — Research Dossier
@@ -14,17 +14,17 @@ selected by default, followed by optional permission narrowing. This replaces
 the former four-scope channel-listing default. Full functionality is the
 intentional default; it must not be described as least privilege.
 
-This is a guide-only update. The primary creation link lives in `external.md`
-and uses Slack's documented prefilled manifest flow. It does not depend on a
-new Control Plane setup panel or a client branch. Existing manual identity
-configuration remains necessary after app creation. No authenticated Slack
-creation or consent test was performed.
+The primary creation link lives in `external.md` and uses Slack's documented
+prefilled manifest flow. The current Control Plane recognizes the official
+Slack endpoint and provides a Slack-specific guided setup panel. Manual
+identity configuration remains available as a fallback after app creation. No
+authenticated Slack creation or consent test was performed.
 
 ## Sources
 
 - **Overview:** https://docs.slack.dev/ai/slack-mcp-server/ — hosted endpoint,
   Streamable HTTP, app eligibility, internal app approval, IP restrictions,
-  user OAuth, and tool-to-user-scope table. Rechecked 2026-10-20.
+  user OAuth, and tool-to-user-scope table. Rechecked 2026-12-14.
 - **Developing:** https://docs.slack.dev/ai/slack-mcp-server/developing/ —
   **Agents**, **Slack Model Context Protocol (MCP) Server**, **OAuth &
   Permissions**, **Scopes**, **Redirect URLs**, and **Basic Information**
@@ -40,13 +40,13 @@ creation or consent test was performed.
   and does not require an app configuration token.
 - **Authorization metadata:**
   https://mcp.slack.com/.well-known/oauth-authorization-server — live JSON
-  fetched 2026-10-20; issuer `https://mcp.slack.com`, authorization endpoint
+  fetched 2026-12-14; issuer `https://mcp.slack.com`, authorization endpoint
   `https://slack.com/oauth/v2_user/authorize`, token endpoint
   `https://slack.com/api/oauth.v2.user.access`, `client_secret_post`, S256 PKCE,
   authorization-code and refresh-token grants. No registration endpoint.
 - **Resource metadata:**
   https://mcp.slack.com/.well-known/oauth-protected-resource — live JSON
-  fetched 2026-10-20. Both metadata documents advertise exactly the same 30
+  fetched 2026-12-14. Both metadata documents advertise exactly the same 30
   scopes listed below.
 - **OAuth installation:** https://docs.slack.dev/authentication/installing-with-oauth/
   — app installation, user consent, and approval when permissions change.
@@ -57,8 +57,11 @@ creation or consent test was performed.
   brackets so the raw template's spaces are preserved. No new template keys,
   client code, or runtime APIs are required. The expected deployment callback
   is an HTTPS URL without query parameters or fragments.
-- **Standard Control Plane route:** `doctrine/speakeasy-setup.md` — custom
-  remote creation, fixed anchors, callback template, and server availability.
+- **Guided setup implementation:**
+  `client/dashboard/src/pages/mcp/x/setup/provider-setup.ts` and its tests —
+  recognizes only Slack's official endpoint and opens Slack-specific setup.
+- **Standard Control Plane route:** `doctrine/speakeasy-setup.md` — catalog
+  installation, fixed anchors, callback template, and server availability.
 
 ## Server, authentication, and scope policy
 
@@ -173,14 +176,17 @@ Screenshot: Basic Information credential labels, values redacted.
 The Control Plane instructions have a **Connect in the Control Plane** H2 so
 the website's concatenated guide clearly separates app setup from connection.
 
-- Catalog presence is not established. Preserve `speakeasy_add_server:
-  custom-remote`; do not invent a catalog tile.
+- Slack is published in the Speakeasy MCP Catalog as `com.slack/mcp` at
+  the fixed endpoint `https://mcp.slack.com/mcp`. Use
+  `speakeasy_add_server: catalog`. Live OAuth discovery is partial, so the
+  catalogue entry correctly omits automatic client-registration fields.
 - `{#add-server-in-speakeasy}`: **MCP Gateway** → **MCP** → **Add new** →
-  **Hosted remotely**; enter **MCP server URL**; optional display name;
-  default **User session issuer**; **Verify connectivity**; **User Identity**;
-  leave **Guardrails** off if shown; **Save**. Slack's confidential client
-  setup is still required, so initial creation leaves the server **Disabled**.
-  Screenshot: new remote form with Slack URL and User Identity.
+  **From the catalog**; search for **Slack**; open the entry; **Add**;
+  **User Identity**. Select **Add to Project** when shown. If the button says
+  **Continue**, select it, then select **Skip** on **Guardrails**. Slack's
+  confidential client setup is still required, so initial creation
+  leaves the server **Disabled**; use **Finish setup** to open its settings.
+  Screenshot: Slack's catalog entry with User Identity selected.
 - `{#connect-speakeasy-credentials}`: **Settings > Identity** → **User Identity** → **Choose an identity provider** →
   `https://mcp.slack.com` (badge **Will be created** for a new provider) →
   **Manual**; credentials; **Advanced** → **Scope** multi-select, select the

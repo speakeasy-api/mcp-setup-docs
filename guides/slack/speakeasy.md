@@ -11,21 +11,16 @@ In the MCP Catalog, find **Slack** and click **Add**. Select **User Identity** t
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 1. In the sidebar, under **MCP Gateway**, select **MCP** and click **Add new**.
-2. Choose **Hosted remotely**. In **MCP server URL**, enter:
+2. Choose **From the catalog**.
+3. On the **MCP Catalog** page, search for **Slack**, open the entry, and click **Add**.
+4. In the **Add to Project** dialog, keep **User Identity** selected. Click
+   **Add to Project** when shown. If the button says **Continue**, click it, then
+   click **Skip** on the **Guardrails** step.
 
-   ```text
-   https://mcp.slack.com/mcp
-   ```
+The server stays **Disabled** until you finish identity setup. Click
+**Finish setup** to open its settings and configure the app credentials.
 
-3. Optionally enter a display name. Leave **User session issuer** at its default
-   and click **Verify connectivity**.
-4. Keep **User Identity** selected. If **Guardrails** appears, leave it off.
-   Click **Save**.
-
-The server stays **Disabled** until you finish identity setup. Open its
-**Settings > Identity** to configure the app credentials.
-
-<!-- screenshot: New remote MCP server with Slack's endpoint and User Identity selected -->
+<!-- screenshot: Slack's catalog entry with User Identity selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
