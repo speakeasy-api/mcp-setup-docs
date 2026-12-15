@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: microsoft-mcp-server-for-it-admins
+title: Microsoft MCP Server for IT Admins
+summary: Connect Microsoft's hosted MCP server so IT administrators can manage users, groups, devices, applications, and policies through Microsoft Graph.
+aliases:
+  - com.microsoft/mcp
+  - microsoft-graph-it-admins
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: delegated-oauth
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: Application (client) ID
+          setup:
+            - external.md#register-client-application
+  requirements:
+    - id: work-account
+      description: Each connecting person needs a Microsoft work or school account in the tenant and access to the Microsoft Graph resources their tools will use; personal Microsoft accounts are not supported.
+    - id: entra-administration
+      description: An account with the Cloud Application Administrator or Application Administrator role to register the public client application, add delegated Microsoft Graph permissions, and grant tenant-wide admin consent.
+    - id: speakeasy-permission
+      description: Permission to add an MCP server and configure its identity in the intended Speakeasy project.
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.svc.cloud.microsoft/admin
+    transport: streamable-http
+    authentication:
+      - delegated-oauth
+    tenanted: false
+    provenance:
+      - source: microsoft-public-docs
+        locator: https://learn.microsoft.com/en-us/graph/mcp-server/get-started
+        name: Get started with Microsoft MCP Server for IT Admins
+        classification: official
+        observed_at: "2026-12-15T19:35:53Z"
+      - source: endpoint-probe
+        locator: https://mcp.svc.cloud.microsoft/.well-known/oauth-protected-resource/admin
+        name: OAuth protected resource metadata
+        observed_at: "2026-12-15T19:35:53Z"
+provenance:
+  - source: microsoft-public-docs
+    locator: https://learn.microsoft.com/en-us/graph/mcp-server/get-started
+    name: Get started with Microsoft MCP Server for IT Admins (ms.date 2026-12-09)
+    classification: official
+    observed_at: "2026-12-15T19:35:53Z"
+  - source: microsoft-public-docs
+    locator: https://learn.microsoft.com/en-us/graph/mcp-server/overview
+    name: Microsoft MCP Server for IT Admins overview
+    classification: official
+    observed_at: "2026-12-15T19:35:53Z"
+  - source: provider-metadata
+    locator: https://mcp.svc.cloud.microsoft/.well-known/oauth-protected-resource/admin
+    name: Microsoft MCP protected resource metadata
+    classification: official
+    observed_at: "2026-12-15T19:35:53Z"
+  - source: provider-metadata
+    locator: https://login.microsoftonline.com/organizations/v2.0/.well-known/openid-configuration
+    name: Microsoft identity platform OpenID configuration for organizations
+    classification: official
+    observed_at: "2026-12-15T19:35:53Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    observed_at: "2026-12-15T19:35:53Z"
+  - source: speakeasy-product-source
+    locator: https://github.com/speakeasy-api/aicp/tree/main/client/dashboard
+    name: Speakeasy dashboard catalog and credential setup
+    classification: official
+    observed_at: "2026-12-15T19:35:53Z"
