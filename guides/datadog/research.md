@@ -155,11 +155,10 @@ Organization Settings "is available to Administrators by clicking Organization
 Settings from the account menu in the bottom of the left side navigation".
 Organization Settings has an **MCP Server** section that manages
 organization-wide MCP access, write access, and "redirect URLs for OAuth
-authentication with the MCP Server". On US1 the setup page links this page as
+authentication with the MCP Server". The setup page links this page as
 `https://app.datadoghq.com/organization-settings/mcp` (redirect list anchor
-`#mcp-oauth-redirect-urls`); Datadog's docs site rewrites such links to the
-selected site's host with the same path. **Roles** are also under Organization
-Settings (`/organization-settings/roles`). The sequence is: identify the site →
+`#mcp-oauth-redirect-urls`). **Roles** are also under Organization Settings
+(`/organization-settings/roles`). The sequence is: identify the site →
 Organization Settings → **MCP Server** → **MCP Access** → **MCP OAuth Redirect
 URLs** → (custom roles only) **Roles**.
 
@@ -339,7 +338,6 @@ Source inventory from the sweep:
   Organization Settings, role permissions, and IP allowlist pages.
 - **Code Security docs:** the separate local Code Security MCP Server page,
   used only to scope it out.
-- **Docs site script:** the region selector script loaded by the setup page.
 - **Live endpoints:** all seven supported MCP endpoints, their PRM, and their
   issuer metadata.
 - **Speakeasy product source — `speakeasy-api/gram`:** native catalog seed,
@@ -377,9 +375,6 @@ Sources drawn from:
 - `https://docs.datadoghq.com/security/code_security/dev_tool_int/mcp_server/`
   ("Code Security MCP Server") — observed `2026-11-10T02:22:05Z`. Backs that it
   is a local STDIO server in Preview.
-- `https://docs.datadoghq.com/static/region-redirects.f5bcbb08ba8fb35917c018b3932a5355ae923acd11dd00b14bab1f88d73a9b98afbc137e3aa7c930f04873cbda8e50625e44e287ed20d431f1d64f16b43ee00a.js`
-  — observed `2026-11-10T02:22:05Z`. Backs that docs links to a Datadog app
-  host are rewritten to the selected site's host with the same path.
 - `https://mcp.<site>/v1/mcp` for `datadoghq.com`, `us3.datadoghq.com`,
   `us5.datadoghq.com`, `datadoghq.eu`, `ap1.datadoghq.com`, `ap2.datadoghq.com`,
   and `uk1.datadoghq.com` — unauthenticated JSON-RPC observation at
