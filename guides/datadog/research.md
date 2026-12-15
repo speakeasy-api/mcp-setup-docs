@@ -84,9 +84,10 @@ the endpoints and establish dynamic client registration (DCR). Observed
   respectively. Platform discovery completed for all three with DCR and no
   CIMD. This confirms that site selection is not interchangeable: users must
   select their organization's region and must not fall back to another one.
-  The organization-specific **MCP OAuth Redirect URLs** setting accepts the
-  Speakeasy callback for that site's OAuth flow; this is an administrator
-  allowlist step, not a cross-region callback route.
+  Datadog documents the organization-specific **MCP OAuth Redirect URLs**
+  allowlist, while the operator note asks administrators to add the Speakeasy
+  callback there. The probes did not submit or confirm that callback, so
+  acceptance on US1, US5, and EU1 remains unverified.
 - **Speakeasy client fit:** Datadog accepts only public clients (`none`). The
   Speakeasy AI Control Plane supports public clients, PKCE S256, refresh
   tokens, and DCR (`doctrine/ai-control-plane-oauth.md`). No registration was
@@ -270,13 +271,15 @@ Datadog endpoint entered and **User identity** selected.
 ### Connect your credentials {#connect-speakeasy-credentials}
 
 Setup normally creates and enables the matching credential. For recovery, open
-**Settings > Sign-in > Credentials** and match both the server and the
-region-specific authorization server to the endpoint from
-{#identify-datadog-site}. Keep an enabled match or select **Turn on** for a
-disabled match. If none exists, select **Add credential**, **Each person's own
-account**, then **New from scratch**. Confirm the region-specific authorization
-server. DCR supplies the public client registration; there is no client ID,
-secret, or entered scope.
+**Settings > Sign-in > Credentials**. If the credential setup just created for
+this server is disabled, select **Turn on**. If no credential was created, or
+its region cannot be verified, select **Add credential**, **Each person's own
+account**, then **New from scratch**. In **Authorization Server**, choose the
+row whose displayed issuer URL exactly matches the endpoint from
+{#identify-datadog-site}; the picker shows each authorization server's name and
+issuer URL. DCR supplies the public client registration, so there is no client
+ID, secret, or entered scope. Select **Add credential** at the bottom of the
+form to create it.
 
 If the server remains disabled after the credential is ready, open **Settings >
 General > Availability**, choose **Enabled**, select **Save**, then **Continue**
@@ -296,7 +299,8 @@ https://docs.datadoghq.com/mcp_server/."
 - Datadog's docs do not say whether authorization fails when the Speakeasy
   callback is missing from **MCP OAuth Redirect URLs**; the step is rendered
   because the docs describe allowlisting redirect URLs for OAuth clients and
-  the operator note asks for it. The failure mode was not observed.
+  the operator note asks for it. The callback was not submitted or confirmed
+  on US1, US5, or EU1, and the failure mode was not observed.
 - DCR was confirmed from metadata only. No registration was attempted, because
   it would create a client at Datadog. Acceptance of the Speakeasy public
   client is not verified end to end.
