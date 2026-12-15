@@ -1,20 +1,19 @@
 ---
 research_version: 1
 slug: sentry
-researched_at: "2026-11-05T00:23:41Z"
+researched_at: "2026-12-15T05:24:53Z"
 ---
 
 # Sentry — Research Dossier
 
 Source ruling for this Guide: Sentry's hosted MCP service page,
 `https://mcp.sentry.dev` (also published as `https://mcp.sentry.dev/llms.txt`),
-is the primary setup source. Sentry's product docs link
-`https://docs.sentry.io/product/sentry-mcp/` redirects to it. The open-source
-server repository (`getsentry/sentry-mcp`, now served as `getsentry/toolkit`)
-supplies the OAuth architecture behind that page. Live endpoint and OAuth
+is the primary setup source and the current location of Sentry's MCP
+documentation. The open-source server repository (`getsentry/sentry-mcp`, now served
+as `getsentry/toolkit`) supplies the OAuth architecture behind that page. Live endpoint and OAuth
 metadata corroborate the endpoint and establish that the issuer supports
 Client ID Metadata Documents (CIMD) and Dynamic Client Registration (DCR).
-Observed `2026-11-05`.
+The documentation location was revalidated on `2026-12-15`.
 
 ## Server facts
 
@@ -204,10 +203,6 @@ Source inventory from the sweep:
 
 - **Hosted service page — `mcp.sentry.dev`:** primary setup source, with an
   `/llms.txt` copy.
-- **Product docs — `docs.sentry.io`:** `/llms.txt` was searched. Its MCP
-  entry (`/product/mcp-servers`) covers monitoring a customer's own MCP
-  servers, not this hosted server; not drawn from. `/product/sentry-mcp/`
-  redirects to `https://mcp.sentry.dev/`.
 - **Repository — `github.com/getsentry/sentry-mcp` (redirects to
   `getsentry/toolkit`):** README and OAuth architecture docs.
 - **Speakeasy product source — `speakeasy-api/gram`:** native catalog entry
@@ -216,13 +211,11 @@ Source inventory from the sweep:
 Sources drawn from:
 
 - `https://mcp.sentry.dev` ("Sentry MCP Server") — observed
-  `2026-11-05T00:23:41Z`. Backs the base and scoped URLs, the scoping
+  `2026-12-15T05:24:53Z`. Backs the base and scoped URLs, the scoping
   recommendation, `?experimental=1`, HTTP transport, and OAuth-only
   connections with first-connection authentication.
 - `https://mcp.sentry.dev/llms.txt` — observed `2026-11-05T00:23:41Z`. Same
   content as the service page.
-- `https://docs.sentry.io/product/sentry-mcp/` — observed
-  `2026-11-05T00:23:41Z`. Redirects to `https://mcp.sentry.dev/`.
 - `https://github.com/getsentry/toolkit/blob/7d8a26a0a73de7e73adeff314b2a85af62deb254/README.md`
   — observed `2026-11-05T00:23:41Z`. Backs the hosted-service pointer and the
   stdio package for self-hosted Sentry.

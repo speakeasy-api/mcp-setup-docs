@@ -29,7 +29,7 @@ remotes:
         locator: https://mcp.sentry.dev
         name: Sentry MCP Server
         classification: official
-        observed_at: "2026-11-05T00:23:41Z"
+        observed_at: "2026-12-15T05:24:53Z"
       - source: endpoint-observation
         locator: https://mcp.sentry.dev/mcp
         classification: official
@@ -49,15 +49,10 @@ provenance:
     locator: https://mcp.sentry.dev
     name: Sentry MCP Server
     classification: official
-    observed_at: "2026-11-05T00:23:41Z"
+    observed_at: "2026-12-15T05:24:53Z"
   - source: provider-documentation
     locator: https://mcp.sentry.dev/llms.txt
     name: Sentry MCP Server
-    classification: official
-    observed_at: "2026-11-05T00:23:41Z"
-  - source: provider-documentation
-    locator: https://docs.sentry.io/product/sentry-mcp/
-    name: Sentry MCP (redirects to https://mcp.sentry.dev/)
     classification: official
     observed_at: "2026-11-05T00:23:41Z"
   - source: provider-repository
