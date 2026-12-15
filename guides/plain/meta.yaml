@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: plain
+title: Plain
+summary: Connect Plain so each workspace member can use Plain through its hosted MCP server with their own account and permissions.
+aliases:
+  - com.plain.mcp/plain
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dynamic
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: plain-workspace
+      description: An existing Plain workspace
+    - id: plain-workspace-member
+      description: A Plain account with access to the intended workspace for each person who will use the server
+    - id: plain-role-permissions
+      description: Each person's Plain role permits the actions they intend to perform through MCP
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.plain.com/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dynamic
+    provenance:
+      - source: provider-documentation
+        locator: https://www.plain.com/docs/integrations/mcp-server.md
+        name: MCP server
+        classification: official
+        observed_at: "2026-12-15T03:06:36Z"
+      - source: endpoint-observation
+        locator: https://mcp.plain.com/mcp
+        classification: official
+        status: unauthenticated initialize returned 401 with a resource_metadata challenge
+        observed_at: "2026-12-15T03:06:36Z"
+      - source: endpoint-observation
+        locator: https://mcp.plain.com/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-15T03:06:36Z"
+provenance:
+  - source: provider-documentation
+    locator: https://www.plain.com/docs/integrations/mcp-server.md
+    name: MCP server
+    classification: official
+    observed_at: "2026-12-15T03:06:36Z"
+  - source: provider-documentation
+    locator: https://www.plain.com/docs/getting-started.md
+    name: Set up Plain for a person
+    classification: official
+    observed_at: "2026-12-15T03:06:36Z"
+  - source: speakeasy-catalogue
+    locator: com.plain.mcp/plain
+    name: Plain
+    classification: official
+    status: published entry with remote https://mcp.plain.com/mcp
+    observed_at: "2026-12-15T03:06:36Z"
+  - source: endpoint-observation
+    locator: https://mcp.plain.com/mcp
+    classification: official
+    status: unauthenticated initialize returned 401 with a resource_metadata challenge
+    observed_at: "2026-12-15T03:06:36Z"
+  - source: endpoint-observation
+    locator: https://mcp.plain.com/.well-known/oauth-protected-resource/mcp
+    name: Plain protected-resource metadata
+    classification: official
+    observed_at: "2026-12-15T03:06:36Z"
+  - source: endpoint-observation
+    locator: https://signin.auth.plain.com/.well-known/oauth-authorization-server
+    name: Plain authorization-server metadata
+    classification: official
+    status: CIMD supported and dynamic registration endpoint advertised
+    observed_at: "2026-12-15T03:06:36Z"
