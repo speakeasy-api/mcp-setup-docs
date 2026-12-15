@@ -39,8 +39,9 @@ type Finding struct {
 	Suggestion string `json:"suggestion"`
 	Dimension  string `json:"dimension"`
 
-	sourcePath string
-	sourceLine int
+	sourcePath   string
+	sourceLine   int
+	sourceColumn int
 }
 
 type heading struct {
@@ -115,6 +116,8 @@ func Check(repoRoot, guideDir string) ([]Finding, error) {
 	speakeasyFindings := lintSpeakeasy(string(speakeasy))
 	locateMarkdownFindings(speakeasyFindings, speakeasyPath, string(speakeasy))
 	findings = append(findings, speakeasyFindings...)
+	findings = append(findings, lintURLPlacement(string(external), "external", externalPath)...)
+	findings = append(findings, lintURLPlacement(string(speakeasy), "speakeasy", speakeasyPath)...)
 
 	metaFindings, err := CheckMeta(repoRoot, guideDir)
 	if err != nil {
@@ -288,6 +291,23 @@ func lintSpeakeasy(raw string) []Finding {
 		}
 	}
 	return append(out, lintTemplateKeys(body, "speakeasy")...)
+}
+
+// lintURLPlacement reports every URL the reader would see outside a Markdown
+// link or fenced code block, at its physical line in the file.
+func lintURLPlacement(raw, target, path string) []Finding {
+	_, body := stripFrontmatter(raw)
+	lineOffset := strings.Count(raw[:len(raw)-len(body)], "\n")
+	var out []Finding
+	for _, violation := range FindURLPlacementViolations([]byte(body)) {
+		line := violation.Line + lineOffset
+		f := finding("blocker", target, fmt.Sprintf("line %d, column %d", line, violation.Column),
+			"URL is not in a Markdown link or fenced code block: "+violation.Source,
+			"Use a Markdown link when the reader opens the URL; use a fenced code block when the reader copies it.")
+		f.sourcePath, f.sourceLine, f.sourceColumn = path, line, violation.Column
+		out = append(out, f)
+	}
+	return out
 }
 
 func lintMeta(raw, schemaPath string) ([]Finding, error) {
@@ -571,6 +591,9 @@ func sortFindings(findings []Finding) {
 		}
 		if a.sourceLine != b.sourceLine {
 			return a.sourceLine < b.sourceLine
+		}
+		if a.sourceColumn != b.sourceColumn {
+			return a.sourceColumn < b.sourceColumn
 		}
 		if a.Problem != b.Problem {
 			return a.Problem < b.Problem
