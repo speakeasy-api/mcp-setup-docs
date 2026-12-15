@@ -5,6 +5,7 @@ go 1.27.0
 require (
 	github.com/praetorian-inc/titus v1.2.9
 	github.com/santhosh-tekuri/jsonschema/v5 v5.3.1
+	github.com/yuin/goldmark v1.8.5
 	gopkg.in/yaml.v3 v3.0.1
 )
 
