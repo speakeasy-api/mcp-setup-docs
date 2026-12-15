@@ -24,7 +24,7 @@ Speakeasy discovers Fly.io's OAuth server and registers a client automatically. 
 5. Keep the Fly.io sign-in detected from this server.
 6. If a matching credential from an earlier Fly.io connection is available, choose **New from existing** and select it. Otherwise, choose **New from scratch**, then choose **Dynamic Client Registration (DCR)** so Speakeasy can register the client automatically. Select **Add credential**.
 7. If the server is disabled, go to **General > Availability**, select **Enabled**, and select **Save**. If prompted to confirm the change, select **Continue**.
-8. Open the server's **Inspect** tab. If **Connect account** appears, select it. In the browser, sign in to Fly.io, complete any organization SSO verification, and choose the intended organization. Review the existing apps, Sprites, products, and operations in the grant, select only what this connection needs, and approve access. Return to **Inspect**.
+8. Open the server's **Inspect** tab. If **Connect account** appears, select it. In the browser, sign in to Fly.io, complete any organization SSO verification, and choose the intended organization. The default request includes destructive or sensitive permissions such as deleting apps, deleting secrets, and executing commands on Machines. Remove those permissions unless this connection needs them, review the remaining apps, Sprites, products, and operations, and approve access. Return to **Inspect**.
 
 Each person signs in with their own Fly.io account. Their existing organization role and the grant they approve both limit access. Selecting an organization does not grant permissions the person does not already have.
 

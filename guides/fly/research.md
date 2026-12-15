@@ -19,7 +19,7 @@ Source ruling for this guide: Fly.io's hosted Fly MCP guide and Fly agent setup 
 ## Authentication and access model
 
 - Each person signs in through `fly.io` on first use and selects the intended organization.
-- The consent screen controls access to organizations, existing Fly apps, Sprites, products, and operations. Users should select only the resources and permissions they need.
+- The consent screen controls access to organizations, existing Fly apps, Sprites, products, and operations. The server's unauthenticated OAuth challenge requests every advertised scope by default, including destructive or sensitive scopes such as `fly:apps:delete`, `fly:secrets:delete`, and `fly:machines:exec`. Users should remove permissions they do not need before approving the grant.
 - A user needs a Fly.io account with membership in the intended organization and access to the apps or Sprites they will authorize. Their current Fly.io role and the OAuth grant continue to bound access; selecting an organization does not elevate the user's existing permissions.
 - Organization SSO may require the usual browser verification.
 - No vendor-side OAuth application registration is required because the server supports DCR.
