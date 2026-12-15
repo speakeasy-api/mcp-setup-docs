@@ -77,3 +77,6 @@ provenance:
   - source: doctrine
     locator: doctrine/speakeasy-setup.md
     observed_at: "2026-12-15T06:04:13Z"
+  - source: doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    observed_at: "2026-12-15T23:02:29Z"

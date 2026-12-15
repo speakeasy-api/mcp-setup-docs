@@ -18,7 +18,7 @@ When it adds the server, Speakeasy discovers alphaXiv's authorization server and
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Speakeasy normally configures the alphaXiv credential while adding the server. It should use **Each person's own account**, authorization server `https://api.alphaxiv.org/auth`, **Dynamic Client Registration (DCR)**, and scopes `email` and `profile`. There is no client ID or secret to enter.
+Speakeasy normally configures the alphaXiv credential while adding the server. It should use **Each person's own account**, authorization server `https://api.alphaxiv.org/auth`, and **Dynamic Client Registration (DCR)**. alphaXiv advertises the `email` and `profile` scopes. There is no client ID or secret to enter.
 
 If automatic setup did not finish:
 
@@ -28,7 +28,7 @@ If automatic setup did not finish:
 4. If there is no match, select **Add credential**.
 5. Choose **Each person's own account**, then **New from scratch**.
 6. Confirm the authorization server is `https://api.alphaxiv.org/auth`.
-7. Choose **Dynamic Client Registration (DCR)** and confirm the scopes are `email` and `profile`. No client ID or secret is required.
+7. Choose **Dynamic Client Registration (DCR)** and leave **Scopes** empty so Speakeasy requests the scopes advertised by alphaXiv at sign-in. No client ID or secret is required.
 8. Finish adding the credential.
 9. If the server is still disabled, open **Settings > General > Availability**.
 10. Choose **Enabled**, select **Save**, then select **Continue** if prompted.

@@ -51,7 +51,7 @@ The paired native catalogue entry uses the fixed endpoint. **User identity** is 
 
 #### Connect your credentials {#connect-speakeasy-credentials}
 
-Automatic setup discovers authorization server `https://api.alphaxiv.org/auth`, **Dynamic Client Registration (DCR)**, and the `email` and `profile` scopes; there is no client ID or secret to enter. If recovery is needed, use **Settings > Sign-in > Credentials**, match the alphaXiv server, issuer, and **Dynamic Client Registration (DCR)** method, and keep or turn on the matching credential. A new credential uses **Each person's own account**, **Dynamic Client Registration (DCR)**, the documented issuer, and scopes `email` and `profile`. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [Protected-resource metadata; authorization-server metadata; Speakeasy doctrine]
+Automatic setup discovers authorization server `https://api.alphaxiv.org/auth`, **Dynamic Client Registration (DCR)**, and the advertised `email` and `profile` scopes; there is no client ID or secret to enter. If recovery is needed, use **Settings > Sign-in > Credentials**, match the alphaXiv server, issuer, and **Dynamic Client Registration (DCR)** method, and keep or turn on the matching credential. A new credential uses **Each person's own account**, **Dynamic Client Registration (DCR)**, and the documented issuer. Leave **Scopes** empty so Speakeasy requests the scopes advertised by alphaXiv at sign-in instead of setting an issuer scope override. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [Protected-resource metadata; authorization-server metadata; Speakeasy doctrine; Speakeasy OAuth doctrine]
 
 The closing pointer sends readers to [alphaXiv's MCP Server Documentation](https://www.alphaxiv.org/docs/mcp) for tool behavior, quotas, API-key use, and protocol details beyond setup. [Provider documentation; Speakeasy doctrine]
 
@@ -71,6 +71,7 @@ The closing pointer sends readers to [alphaXiv's MCP Server Documentation](https
 5. **Authorization-server metadata:** `https://api.alphaxiv.org/.well-known/oauth-authorization-server/auth`, observed 2026-12-15.
 6. **Catalogue:** paired entry `org.alphaxiv/mcp`, version `1.0.0`, read from the Speakeasy code-driven catalogue on 2026-12-15.
 7. **Speakeasy doctrine:** `doctrine/speakeasy-setup.md`, read 2026-12-15.
+8. **Speakeasy OAuth doctrine:** `doctrine/ai-control-plane-oauth.md`, read 2026-12-15.
 
 ## Research limitations and unverified claims
 
