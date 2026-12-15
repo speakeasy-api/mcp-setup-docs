@@ -184,12 +184,6 @@ provenance:
     classification: official
     status: separate local STDIO server; out of scope for this guide
     observed_at: "2026-11-10T02:22:05Z"
-  - source: provider-documentation
-    locator: https://docs.datadoghq.com/static/region-redirects.f5bcbb08ba8fb35917c018b3932a5355ae923acd11dd00b14bab1f88d73a9b98afbc137e3aa7c930f04873cbda8e50625e44e287ed20d431f1d64f16b43ee00a.js
-    name: Datadog docs site region selector script (loaded by docs.datadoghq.com/mcp_server/setup/)
-    classification: official
-    status: rewrites in-content Datadog app links to the selected site's host, keeping the path
-    observed_at: "2026-11-10T02:22:05Z"
   - source: endpoint-observation
     locator: https://mcp.datadoghq.com/v1/mcp
     classification: official
