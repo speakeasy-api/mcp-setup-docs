@@ -16,7 +16,7 @@ credential_setup:
     - id: wiz-user-access
       description: Each person has a Wiz account with the role and Project access needed for the data they may read
     - id: read-only-permission
-      description: Each person authorizes read:all and leaves optional permissions unselected
+      description: Each person authorizes read:all, keeps offline_access if presented, and leaves create:penetration_test_findings unselected
 remotes:
   - id: hosted
     url: https://mcp.app.wiz.io

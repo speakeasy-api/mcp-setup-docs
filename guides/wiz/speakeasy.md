@@ -32,7 +32,7 @@ If automatic setup did not finish:
 8. If the server is still disabled, open **Settings > General > Availability**.
 9. Choose **Enabled**, select **Save**, then select **Continue** if prompted.
 
-The first time each person uses the server, Wiz opens in their browser. Sign in, select the intended Wiz tenant if prompted, authorize `read:all`, and leave optional permissions unselected. In particular, do not authorize permission to create penetration-test findings. The connection uses that person's Wiz role and Project access.
+The first time each person uses the server, Wiz opens in their browser. Sign in and select the intended Wiz tenant if prompted. Authorize `read:all`; if `offline_access` appears, keep it selected so Speakeasy can refresh the connection without requiring another sign-in. Leave `create:penetration_test_findings` unselected. The connection uses that person's Wiz role and Project access.
 
 To verify read-only access, use an MCP client connected through Speakeasy and ask Wiz to list the issues visible to you. Confirm that it returns issues from the expected Projects. Listing issues reads data and does not change Wiz; do not call a create or update tool as part of verification.
 

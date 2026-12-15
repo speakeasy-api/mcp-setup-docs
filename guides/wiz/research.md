@@ -8,7 +8,7 @@ researched_at: "2026-12-15T03:05:49Z"
 
 ## Source ruling
 
-Wiz's official [Connect to the Remote Wiz MCP Server](https://docs.wiz.io/docs/connect-remote-wiz-mcp-server) page is the canonical setup source. It redirected to Wiz sign-in and could not be read without a Wiz account during this research. Wiz's public `wiz-sec-public/wiz-codex-plugin` repository links that page and supplies the public setup facts used here: the tenant feature gate, browser OAuth flow, default hosted endpoint, minimum `read:all` permission, and instruction to leave optional permissions unselected. Live protected-resource and authorization-server metadata establishes the endpoint's OAuth scopes and Dynamic Client Registration (DCR) behavior. The public AWS Tools for DevOps Agent Wiz connector corroborates the tenant feature gate and distinguishes browser sign-in from the optional Wiz MCP Integration service-account flow.
+Wiz's official [Connect to the Remote Wiz MCP Server](https://docs.wiz.io/docs/connect-remote-wiz-mcp-server) page is the canonical setup source. It redirected to Wiz sign-in and could not be read without a Wiz account during this research. Wiz's public `wiz-sec-public/wiz-codex-plugin` repository links that page and supplies the public setup facts used here: the tenant feature gate, browser OAuth flow, default hosted endpoint, minimum `read:all` data permission, and instruction to leave optional data permissions unselected. Live protected-resource and authorization-server metadata establishes the endpoint's OAuth scopes and Dynamic Client Registration (DCR) behavior. The public AWS Tools for DevOps Agent Wiz connector corroborates the tenant feature gate and distinguishes browser sign-in from the optional Wiz MCP Integration service-account flow.
 
 Observed `2026-12-15`.
 
@@ -21,7 +21,7 @@ Observed `2026-12-15`.
 - **Authentication Option documented here:** browser OAuth with DCR and **User identity**. Each person signs in to Wiz and the server acts with that person's Wiz role and Project access. No tenant-specific application, service account, client ID, or client secret is required for this option. [Wiz Codex plugin README; AWS Wiz connector README; authorization-server metadata]
 - **Alternative not documented as the Speakeasy path:** Wiz also supports a Wiz MCP Integration (service account) using `Wiz-Client-Id`, `Wiz-Client-Secret`, and `Wiz-DataCenter` headers. Creating it requires permission to create integrations, and the integration can be scoped to Projects. Speakeasy can use the simpler DCR user flow, so this Guide does not ask an administrator to create those credentials. [AWS Wiz connector README and connector manifest]
 - **Live OAuth discovery:** `POST https://mcp.app.wiz.io` returns HTTP 401 with `WWW-Authenticate: Bearer resource_metadata=https://mcp.app.wiz.io/.well-known/oauth-protected-resource`. Protected-resource metadata names resource `https://mcp.app.wiz.io/`, authorization server `https://mcp.app.wiz.io`, and scopes `read:all`, `create:penetration_test_findings`, and `offline_access`. Authorization-server metadata publishes `/oauth2/authorize`, `/oauth2/token`, and `/oauth2/register`; supports authorization code and refresh token grants with PKCE `S256`; permits unauthenticated registration; and does not advertise CIMD. The result is DCR. [Endpoint observations]
-- **Minimum permission:** For read-only use, select only `read:all` on Wiz's consent page and leave optional permissions unselected. Wiz states that with only `read:all`, the server exposes no tools that can change Wiz. Do not select `create:penetration_test_findings` for this Guide. [Wiz Codex plugin README; endpoint metadata]
+- **Minimum permission:** For read-only use, authorize `read:all`. If Wiz presents `offline_access`, keep it selected so Speakeasy can refresh the connection without requiring another sign-in. Do not select the optional `create:penetration_test_findings` data permission. Wiz states that with `read:all` as the only data permission, the server exposes no tools that can change Wiz. [Wiz Codex plugin README; endpoint metadata]
 
 ## Credential flow
 
@@ -34,7 +34,7 @@ Observed `2026-12-15`.
 
 No client application is created and no callback URL is pasted for the DCR option. Speakeasy discovers the authorization server and registers the OAuth client automatically. [Wiz Codex plugin README; AWS Wiz connector README; endpoint metadata]
 
-At first use, the person opens Wiz's browser sign-in, selects the intended tenant if prompted, and authorizes only `read:all`; optional permissions remain unselected. The connection then acts as that person and is bounded by their Wiz role and Projects. [Wiz Codex plugin README; AWS Wiz connector README]
+At first use, the person opens Wiz's browser sign-in, selects the intended tenant if prompted, authorizes `read:all`, keeps `offline_access` if Wiz presents it, and leaves `create:penetration_test_findings` unselected. The connection then acts as that person and is bounded by their Wiz role and Projects. [Wiz Codex plugin README; AWS Wiz connector README; endpoint metadata]
 
 ## Speakeasy setup
 
@@ -49,7 +49,7 @@ Use **From the catalog**, search for **Wiz**, and choose the entry whose endpoin
 
 Speakeasy should configure **Each person's own account**, authorization server `https://mcp.app.wiz.io`, and **Dynamic Client Registration (DCR)**. If automatic setup does not finish, create or enable that credential under **Settings > Sign-in > Credentials**, then enable the server under **Settings > General > Availability** if needed.
 
-The first browser authorization is per person. On Wiz's consent screen, select only `read:all` and leave optional permissions, including the permission to create penetration-test findings, unselected. To verify the connection without changing Wiz, use a connected MCP client to ask Wiz to list issues visible to the signed-in person. A successful list confirms authentication and Project access; do not call a create or update tool. [Wiz Codex plugin README]
+The first browser authorization is per person. On Wiz's consent screen, authorize `read:all`, keep `offline_access` if it appears, and leave `create:penetration_test_findings` unselected. To verify the connection without changing Wiz, use a connected MCP client to ask Wiz to list issues visible to the signed-in person. A successful list confirms authentication and Project access; do not call a create or update tool. [Wiz Codex plugin README; endpoint metadata]
 
 ## Research limitations
 
