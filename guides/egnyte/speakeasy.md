@@ -17,17 +17,17 @@ Speakeasy discovers Egnyte's authorization server and registers a client automat
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Speakeasy normally configures the Egnyte credential while adding the server. It should use **Each person's own account**, authorization server `https://mcp-oauth.egnyte.com/egnyte-connect`, and **Dynamic Client Registration (DCR)**. There is no client ID or secret to enter.
+Speakeasy normally configures the Egnyte credential while adding the server. It should use **Each person's own account**, authorization server `https://mcp-oauth.egnyte.com/egnyte-connect`, and **Client ID Metadata Document (CIMD)**. A matching **Dynamic Client Registration (DCR)** credential also works. There is no client ID or secret to enter.
 
 If automatic setup did not finish:
 
 1. Open **Settings > Sign-in > Credentials**.
-2. Find the credential that matches the Egnyte server, `https://mcp-oauth.egnyte.com/egnyte-connect`, and **Dynamic Client Registration (DCR)**.
+2. Find a credential that matches the Egnyte server and `https://mcp-oauth.egnyte.com/egnyte-connect`, using either **Client ID Metadata Document (CIMD)** or **Dynamic Client Registration (DCR)**.
 3. Keep an enabled match. If the match is disabled, select **Turn on**.
-4. If there is no match, select **Add credential**.
+4. Only if there is no matching CIMD or DCR credential, select **Add credential**.
 5. Choose **Each person's own account**, then **New from scratch**.
-6. Confirm the authorization server is `https://mcp-oauth.egnyte.com/egnyte-connect`.
-7. Choose **Dynamic Client Registration (DCR)**, then finish adding the credential.
+6. Confirm the Authorization Server is `https://mcp-oauth.egnyte.com/egnyte-connect`.
+7. Choose **Client ID Metadata Document (CIMD)**, then finish adding the credential.
 8. If the server is still disabled, open **Settings > General > Availability**.
 9. Choose **Enabled**, select **Save**, then select **Continue** if prompted.
 

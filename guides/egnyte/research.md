@@ -13,7 +13,8 @@ primary source for the admin console path that allows MCP clients, because it
 is the current product/admin documentation for that screen. Related Helpdesk
 articles supply the allowed-apps change note, tool access controls, and AI
 Safeguards. Live endpoint and OAuth metadata corroborate the endpoint and
-establish Dynamic Client Registration (DCR) support. Observed `2026-11-11`.
+establish support for Client ID Metadata Documents (CIMD) and Dynamic Client
+Registration (DCR). Re-observed `2026-12-15`.
 
 ## Server facts
 
@@ -45,10 +46,12 @@ establish Dynamic Client Registration (DCR) support. Observed `2026-11-11`.
   authorization endpoint
   `https://mcp-oauth.egnyte.com/external/oauth2/authorize/egnyte-connect`,
   token endpoint `https://mcp-oauth.egnyte.com/egnyte-connect/oauth2/token`,
-  grant types `authorization_code` and `refresh_token`, PKCE `S256`, and
-  token endpoint auth methods `client_secret_basic` and `client_secret_post`.
-  It does not advertise `client_id_metadata_document_supported` (no CIMD) and
-  has no `scopes_supported`. The remote MCP URL is not the issuer.
+  grant types `authorization_code` and `refresh_token`, PKCE `S256`, token
+  endpoint auth methods `client_secret_basic`, `client_secret_post`, `none`,
+  and `private_key_jwt`, and `client_id_metadata_document_supported: true`.
+  It supports both Client ID Metadata Documents (CIMD) and Dynamic Client
+  Registration (DCR), and has no `scopes_supported`. The remote MCP URL is not
+  the issuer.
 - **Access model:** "All data access is limited to files and folders the
   authenticated user has permission to access in Egnyte." Access tokens are
   "managed automatically by the MCP server and refreshed as needed."
@@ -89,8 +92,9 @@ establish Dynamic Client Registration (DCR) support. Observed `2026-11-11`.
 The selected Authentication Option creates no Egnyte credentials. The
 Speakeasy AI Control Plane follows the remote's PRM to the path issuer
 `https://mcp-oauth.egnyte.com/egnyte-connect` and registers its own client
-through the advertised registration endpoint using **Dynamic Client
-Registration (DCR)**. There is no client ID or secret to enter.
+automatically. The issuer advertises both **Client ID Metadata Document
+(CIMD)** and **Dynamic Client Registration (DCR)**; Speakeasy prefers CIMD
+when both are available. There is no client ID or secret to enter.
 
 Egnyte only lets allowed apps connect. Before anyone connects, an Egnyte
 administrator adds a custom allowed app whose redirect URL is the Speakeasy
@@ -179,12 +183,13 @@ Per-guide values:
   discovery was partial, so the entry omits auth capability fields and the
   Guide explicitly tells the reader to select **User Identity**
 - PRM issuer: `https://mcp-oauth.egnyte.com/egnyte-connect`
-- CIMD / DCR: DCR advertised (`registration_endpoint`
-  `https://mcp-oauth.egnyte.com/clients`); CIMD not advertised. Anonymous DCR
-  was not exercised, to avoid registering a client at Egnyte from research
-- Registration choice: **Dynamic Client Registration (DCR)**; creation
-  normally configures the credential, so the credential section is a
-  confirmation plus the fallback
+- CIMD / DCR: both advertised. CIMD is preferred when both are available;
+  DCR remains a valid matching credential. Neither method was exercised end
+  to end in research
+- Registration choice: **Client ID Metadata Document (CIMD)** by default, with
+  **Dynamic Client Registration (DCR)** also valid; creation normally
+  configures the credential, so the credential section is a confirmation plus
+  the fallback
 - Scope: none entered; neither the PRM nor the issuer advertises scopes
 - External credential fields: none. External governance step:
   {#allow-speakeasy-app}
@@ -214,17 +219,19 @@ Screenshot note: the Egnyte catalogue entry with **User Identity** selected.
 
 Speakeasy normally configures the Egnyte credential while adding the server.
 It should use **Each person's own account**, authorization server
-`https://mcp-oauth.egnyte.com/egnyte-connect`, and **Dynamic Client
-Registration (DCR)**. There is no client ID or secret to enter.
+`https://mcp-oauth.egnyte.com/egnyte-connect`, and **Client ID Metadata
+Document (CIMD)**. A matching **Dynamic Client Registration (DCR)** credential
+also works. There is no client ID or secret to enter.
 
-For recovery, open **Settings > Sign-in > Credentials** and find the credential
-that matches the Egnyte server, authorization server, and DCR. Keep an enabled
-match or use **Turn on** for a disabled match. If there is no match, select
-**Add credential**, choose **Each person's own account** and **New from
-scratch**, confirm the authorization server, choose **Dynamic Client
-Registration (DCR)**, and finish adding the credential. If the server remains
-disabled, open **Settings > General > Availability**, choose **Enabled**,
-select **Save**, then **Continue** if prompted.
+For recovery, open **Settings > Sign-in > Credentials** and find a credential
+that matches the Egnyte server and authorization server, using either CIMD or
+DCR. Keep an enabled match or use **Turn on** for a disabled match. Only if
+there is no matching CIMD or DCR credential, select **Add credential**, choose
+**Each person's own account** and **New from scratch**, confirm the
+Authorization Server, choose **Client ID Metadata Document (CIMD)**, and finish
+adding the credential. If the server remains disabled, open **Settings >
+General > Availability**, choose **Enabled**, select **Save**, then **Continue**
+if prompted.
 
 When a person first uses the server, Egnyte's authorization page asks for
 their Egnyte domain, then their Egnyte credentials, then approval of the
@@ -332,9 +339,9 @@ Sources drawn from:
   observed `2026-11-11`. Backs the resource URL, header bearer method, the
   path issuer, and the absence of advertised scopes.
 - `https://mcp-oauth.egnyte.com/.well-known/oauth-authorization-server/egnyte-connect`
-  — observed `2026-11-11`. Backs the issuer, registration endpoint,
+  — observed `2026-12-15`. Backs the issuer, registration endpoint,
   authorization and token endpoints, grants, PKCE, token endpoint auth
-  methods, and absence of CIMD and scopes.
+  methods including `none`, CIMD and DCR support, and absence of scopes.
 - `speakeasy-api/aicp` `main` — observed `2026-12-15`:
   `server/internal/mcpregistry/catalogue/entries/com.egnyte.mcp-server/egnyte`
   (published catalogue entry with the fixed Egnyte remote),
@@ -346,7 +353,8 @@ Sources drawn from:
   capability fields.
 - `doctrine/speakeasy-setup.md` — observed `2026-12-15`. Backs the
   transcluded Speakeasy flow, fixed anchors, current credential and
-  availability labels, DCR recovery, and closing-pointer form.
+  availability labels, dynamic-registration recovery, and closing-pointer
+  form.
 - `doctrine/ai-control-plane-oauth.md` — observed `2026-11-11`. Backs PKCE,
   DCR registration of the callback paths, and confidential-client support for
   `client_secret_basic` / `client_secret_post`.
