@@ -274,12 +274,13 @@ Setup normally creates and enables the matching credential. For recovery, open
 **Settings > Sign-in > Credentials**. If the credential setup just created for
 this server is disabled, select **Turn on**. If no credential was created, or
 its region cannot be verified, select **Add credential**, **Each person's own
-account**, then **New from scratch**. In **Authorization Server**, choose the
-row whose displayed issuer URL exactly matches the endpoint from
-{#identify-datadog-site}; the picker shows each authorization server's name and
-issuer URL. DCR supplies the public client registration, so there is no client
-ID, secret, or entered scope. Select **Add credential** at the bottom of the
-form to create it.
+account**, then **New from scratch**. In **Authorization Server**, keep the
+detected selection when its displayed issuer URL exactly matches the endpoint
+from {#identify-datadog-site}. Otherwise open the picker and choose the exact
+match; its rows show each authorization server's name and issuer URL. DCR
+supplies the public client registration, so there is no client ID, secret, or
+entered scope. Select **Add credential** at the bottom of the form to create the
+credential and add a newly detected authorization server.
 
 If the server remains disabled after the credential is ready, open **Settings >
 General > Availability**, choose **Enabled**, select **Save**, then **Continue**
