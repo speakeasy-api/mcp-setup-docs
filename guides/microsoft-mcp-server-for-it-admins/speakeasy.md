@@ -25,19 +25,15 @@ Open the server's **Settings**, select **Sign-in**, and find **Credentials**. Ke
 4. Confirm the authorization server is `https://login.microsoftonline.com/organizations/v2.0`. If discovery asks for explicit endpoints, use `https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize` for authorization and `https://login.microsoftonline.com/organizations/oauth2/v2.0/token` for tokens.
 5. Enter the [Application (client) ID](external.md#register-client-application).
 6. Leave the client secret empty. This is a public client application.
-7. Enter these scopes, separated by spaces:
-
-   ```text
-   https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access https://mcp.svc.cloud.microsoft/admin/User.Read
-   ```
-
-8. If a token endpoint authentication method is shown, select `client_secret_post`; Microsoft requires that setting in some clients even though the secret stays empty.
-9. Confirm the displayed **Redirect URI** matches `{{ gram.oauth.callback_url }}`, then add the credential.
-10. Under **Settings > General > Availability**, if the server is **Disabled**, choose **Enabled**, select **Save**, then select **Continue** if prompted.
+7. Leave **Scopes** blank. Speakeasy requests the scopes from Microsoft. Manage [Microsoft Graph permissions](external.md#add-graph-permissions) in Entra.
+8. Confirm the displayed **Redirect URI** matches `{{ gram.oauth.callback_url }}`, then add the credential.
+9. Under **Settings > General > Availability**, if the server is **Disabled**, choose **Enabled**, select **Save**, then select **Continue** if prompted.
 
 When a person first uses the server, they sign in with their own Microsoft work account and complete Microsoft's authorization prompts. The app registration's Microsoft Graph permissions and the person's tenant role determine which operations succeed.
 
-Write actions also require client support for MCP elicitation and Microsoft's latest supported protocol version. If a read succeeds but a write is denied, check client protocol support before changing permissions.
+To check the recommended read-only setup, ask “Who has the Global Administrator role in Entra?” and “Which Intune devices haven't synced in 30 days?”
+
+Entra changes require a client that supports elicitation on MCP protocol version `2026-07-28` so the person can confirm each change. Intune access is read-only.
 
 <!-- screenshot: Settings > Sign-in > Credentials with the Microsoft organizational authorization server and public client; values redacted -->
 

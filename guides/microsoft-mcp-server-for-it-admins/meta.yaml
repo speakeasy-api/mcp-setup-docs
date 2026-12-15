@@ -2,7 +2,7 @@
 schema_version: 1
 slug: microsoft-mcp-server-for-it-admins
 title: Microsoft MCP Server for IT Admins
-summary: Connect Microsoft's hosted MCP server so IT administrators can manage users, groups, devices, applications, and policies through Microsoft Graph.
+summary: Connect Microsoft's hosted MCP server to manage Microsoft Entra users and groups and inspect Intune devices, apps, and policies.
 aliases:
   - com.microsoft/mcp
   - microsoft-graph-it-admins
@@ -56,6 +56,11 @@ provenance:
     name: Microsoft MCP Server for IT Admins overview
     classification: official
     observed_at: "2026-12-15T19:35:53Z"
+  - source: microsoft-public-docs
+    locator: https://learn.microsoft.com/en-us/graph/mcp-server/mcp-server-sample-prompts
+    name: Sample prompts and required permissions for Microsoft MCP Server for IT Admins
+    classification: official
+    observed_at: "2026-12-15T21:13:53Z"
   - source: provider-metadata
     locator: https://mcp.svc.cloud.microsoft/.well-known/oauth-protected-resource/admin
     name: Microsoft MCP protected resource metadata
