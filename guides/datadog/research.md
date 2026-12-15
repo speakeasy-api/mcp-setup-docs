@@ -73,6 +73,20 @@ the endpoints and establish dynamic client registration (DCR). Observed
   `none` only. No `client_id_metadata_document_supported` is advertised. The
   other six sites return the same shape with their own site host (for example,
   EU1's endpoints are on `https://app.datadoghq.eu`).
+- **Catalogue-region revalidation (2026-12-14):** US1, US5, and EU1 were
+  probed independently before adding the latter two to the catalogue entry.
+  Their protected-resource metadata name, respectively,
+  `https://mcp.datadoghq.com/v1/mcp`,
+  `https://mcp.us5.datadoghq.com/v1/mcp`, and
+  `https://mcp.datadoghq.eu/v1/mcp` as the resource and OAuth issuer. Their
+  authorization, token, and dynamic-registration endpoints stay on
+  `app.datadoghq.com`, `us5.datadoghq.com`, and `app.datadoghq.eu`,
+  respectively. Platform discovery completed for all three with DCR and no
+  CIMD. This confirms that site selection is not interchangeable: users must
+  select their organization's region and must not fall back to another one.
+  The organization-specific **MCP OAuth Redirect URLs** setting accepts the
+  Speakeasy callback for that site's OAuth flow; this is an administrator
+  allowlist step, not a cross-region callback route.
 - **Speakeasy client fit:** Datadog accepts only public clients (`none`). The
   Speakeasy AI Control Plane supports public clients, PKCE S256, refresh
   tokens, and DCR (`doctrine/ai-control-plane-oauth.md`). No registration was
@@ -212,17 +226,9 @@ URLs** → (custom roles only) **Roles**.
 
 ## Speakeasy setup
 
-Canonical source: `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`),
-observed `2026-11-10T02:22:05Z`. Labels were re-checked against
-`speakeasy-api/gram` `client/dashboard` at commit
-`8554ffdae43a9a8f1acf727865fd26af538a527c`: **MCP Gateway**, **Add new**,
-**Add MCP server**, **Hosted remotely**, **New remote MCP server**, **MCP
-server URL**, **Display name (optional)**, **User session issuer**, **Verify
-connectivity**, **User Identity**, **Will be created**, **Auto-Configure**,
-**Choose an identity provider**, **Search authorization servers…**, **Danger
-Zone**, **Server Availability**, and **Enable MCP server** are present.
-**Search identity providers…** is not; the provider picker's search box reads
-**Search authorization servers…**. This Guide avoids the absent label.
+Canonical source: `doctrine/speakeasy-setup.md`, observed
+`2026-12-14`. Its dashboard labels were checked against `speakeasy-api/aicp`
+main at commit `47051c969bc874b43e70533dad6353f7ea5b4437` on `2026-12-12`.
 
 Per-guide values:
 
@@ -231,60 +237,55 @@ Per-guide values:
 - Add-server path: Custom remote only (**Hosted remotely**), because the
   remotes are tenanted
 - Authentication Option: OAuth with DCR; no provider credentials. Identity
-  mode: **User Identity**
-- Probe outcome: 401 with a `resource_metadata` challenge on every site, so
-  **Hosted remotely** preselects **User Identity** after **Verify
-  connectivity**
+  mode: **User identity**
+- Probe outcome: 401 with a `resource_metadata` challenge on every site
 - PRM issuer: the endpoint URL itself (for US1,
   `https://mcp.datadoghq.com/v1/mcp`)
 - CIMD / DCR: DCR advertised; CIMD not advertised. Not exercised end to end;
   no registration was attempted
-- Registration choice: **Auto-Configure** (dashboard default). Creation
-  normally configures the identity, so the credential section is a
-  confirmation plus the fallback
-- Scope: none entered. **Auto-Configure** has no **Scope** control. The issuer
+- Client fields and scope: no client ID or secret; no scope entered. The issuer
   advertises only `mcp_all`
-- External credential fields: none. The redirect is registered at
-  {#add-oauth-redirect-url}
-- Server Availability: rendered as a conditional final step when creation left
-  the server **Disabled**
+- External credential field: `{{ gram.oauth.callback_url }}` is added to the
+  organization's **MCP OAuth Redirect URLs** at {#add-oauth-redirect-url}
+- Availability: rendered as a conditional final step when creation leaves the
+  server disabled
 - Further reading: `https://docs.datadoghq.com/mcp_server/`
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
-**MCP**, then click **Add new** to open **Add MCP server**. Choose **Hosted
+**MCP**, then select **Add new** to open **Add MCP server**. Choose **Hosted
 remotely**. On **New remote MCP server**, paste the endpoint recorded in
-{#identify-datadog-site} into **MCP server URL**. Optionally enter **Display
-name (optional)**. Leave **User session issuer** at its default. Click **Verify
-connectivity**. After verification succeeds, keep **User Identity** (preselected
-because the server answered with a 401 naming its PRM), leave **Guardrails** off
-unless wanted, then click **Save**. This creates the server and opens its
-**Overview** page.
+{#identify-datadog-site} into **MCP server URL**. Select **Verify connectivity**
+if prompted, choose **User identity** under **Identity**, then select **Save**.
+The server's **Overview** normally opens. If identity setup is incomplete, the
+server stays disabled and **Settings** opens instead.
 
-On save, Speakeasy discovers the issuer and registers a client automatically.
-When it cannot, the server is kept **Disabled** and the result says to finish
-setup in **Settings > Identity**.
+Speakeasy discovers the selected region's issuer and uses DCR automatically.
+There is no client ID or secret to enter.
 
 Screenshot note: **New remote MCP server** after **Verify connectivity**, with a
-Datadog endpoint entered and **User Identity** selected.
+Datadog endpoint entered and **User identity** selected.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section. When creation
-configured the identity, **User Identity** shows the Datadog provider for the
-site's endpoint with **Auto-Configure**; only the availability check remains.
-Otherwise select **User Identity**, confirm the provider is the endpoint URL
-(badged **Will be created** when new) or find it with **Search authorization
-servers…**, keep **Auto-Configure**, and click **Save**. If the server shows
-**Disabled**, open **Danger Zone > Server Availability** and turn on **Enable
-MCP server** so it shows **Enabled**.
+Setup normally creates and enables the matching credential. For recovery, open
+**Settings > Sign-in > Credentials** and match both the server and the
+region-specific authorization server to the endpoint from
+{#identify-datadog-site}. Keep an enabled match or select **Turn on** for a
+disabled match. If none exists, select **Add credential**, **Each person's own
+account**, then **New from scratch**. Confirm the region-specific authorization
+server. DCR supplies the public client registration; there is no client ID,
+secret, or entered scope.
 
-At first use, each person signs in to Datadog, selects the organization, and
-authorizes access. They can reach only what their Datadog roles allow.
+If the server remains disabled after the credential is ready, open **Settings >
+General > Availability**, choose **Enabled**, select **Save**, then **Continue**
+if prompted. At first use, each person signs in to Datadog, selects the
+organization, and authorizes access. They can reach only what their Datadog
+roles allow.
 
-Screenshot note: **Settings > Identity** with **User Identity**, the
-`mcp.datadoghq.com` provider, and **Auto-Configure**; values redacted.
+Screenshot note: **Sign-in > Credentials** showing the configured Datadog
+credential; values redacted.
 
 Closing pointer: "This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see Datadog's MCP documentation at
