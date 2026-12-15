@@ -22,7 +22,13 @@ Speakeasy keeps the new server **Disabled** and says to finish setup in **Settin
 Open the server's **Settings** and find the **Identity** section.
 
 1. Confirm **User Identity** is selected.
-2. Under **Choose an identity provider**, confirm the preselected Google provider (`https://accounts.google.com`). A new provider shows **Will be created**. If a different provider is preselected, open the picker, search in **Search identity providers…**, and choose the Google provider.
+2. Under **Choose an identity provider**, confirm the preselected provider is Google's issuer:
+
+   ```text
+   https://accounts.google.com
+   ```
+
+   A new provider shows **Will be created**. If a different provider is preselected, open the picker, search in **Search identity providers…**, and choose the Google provider.
 3. Choose **Manual**. If **Existing client** is preselected, switch to **Manual** unless that client is the one created in [Create the OAuth client](external.md#create-oauth-client) with the BigQuery scope.
 4. Paste the **Client ID** from [Copy the client credentials](external.md#copy-client-credentials) into **Client ID**.
 5. Paste the **Client secret** from [Copy the client credentials](external.md#copy-client-credentials) into **Client secret**. Google requires this secret even though the field shows "Optional".

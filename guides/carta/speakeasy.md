@@ -21,11 +21,17 @@ complete, the server remains **Disabled** until you finish identity setup.
 ### Connect your credentials {#connect-speakeasy-credentials}
 
 Open the server's **Settings** and find **Identity**. It normally shows **User
-Identity** with the `https://mcp.app.carta.com/` Authorization Server and
+Identity** with the Authorization Server from step 2 below and
 **Auto-Configure** already selected; if it does, skip to step 5.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm the preselected provider is `https://mcp.app.carta.com/`. A provider that does not exist yet shows **Will be created**.
+2. Under **Choose an identity provider**, confirm the preselected provider is this issuer:
+
+   ```text
+   https://mcp.app.carta.com/
+   ```
+
+   A provider that does not exist yet shows **Will be created**.
 3. Keep **Auto-Configure** selected.
 4. Select **Save**.
 5. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability** and turn on **Enable MCP server** so it shows **Enabled**.

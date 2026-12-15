@@ -24,7 +24,13 @@ Speakeasy is expected to report that the server was added but kept disabled, and
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-The server's metadata names Microsoft's multi-tenant sign-in address (`https://login.microsoftonline.com/organizations/v2.0`). Its published issuer is a placeholder, so Speakeasy cannot discover it as named. Point the new authorization server at your own tenant instead.
+The server's metadata names Microsoft's multi-tenant sign-in address:
+
+```text
+https://login.microsoftonline.com/organizations/v2.0
+```
+
+Its published issuer is a placeholder, so Speakeasy cannot discover it as named. Point the new authorization server at your own tenant instead.
 
 1. In the server's **Settings > Identity**, confirm **User Identity** is selected.
 2. Under the authorization server badged **Will be created**, find the error that the metadata document advertises a different issuer than the one requested, and the **Issuer URL** field below it.

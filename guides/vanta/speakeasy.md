@@ -8,9 +8,24 @@
 4. On the **MCP Catalog** page, find Vanta using **Search MCP servers...**.
 5. Open the Vanta catalog entry.
 6. Under **Select endpoints to include**, select only the endpoint matching the address you use to sign in to Vanta. Your organization's physical location does not determine its Vanta region:
-   - `app.vanta.com`: `https://mcp.vanta.com/mcp` (United States)
-   - `app.eu.vanta.com`: `https://mcp.eu.vanta.com/mcp` (Europe)
-   - `app.aus.vanta.com`: `https://mcp.aus.vanta.com/mcp` (Australia)
+   - `app.vanta.com` (United States):
+
+     ```text
+     https://mcp.vanta.com/mcp
+     ```
+
+   - `app.eu.vanta.com` (Europe):
+
+     ```text
+     https://mcp.eu.vanta.com/mcp
+     ```
+
+   - `app.aus.vanta.com` (Australia):
+
+     ```text
+     https://mcp.aus.vanta.com/mcp
+     ```
+
 7. Keep or change the **Server name**, then click **Continue**.
 8. In **Add to Project**, change **No Identity** to **User Identity**.
 9. Click **Add to Project**.
@@ -26,7 +41,13 @@ If the result reads **Added, but disabled until identity is set up.**, click **F
 Open the server's **Settings** and find **Identity**. If it already shows **User Identity** with the Vanta provider and automatic configuration is complete, skip to step 5.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm that `https://api.vanta.com/mcp` is selected. If another provider is selected, open the picker, search for `api.vanta.com`, and select the issuer ending in `/mcp`.
+2. Under **Choose an identity provider**, confirm that this issuer is selected:
+
+   ```text
+   https://api.vanta.com/mcp
+   ```
+
+   If another provider is selected, open the picker, search for `api.vanta.com`, and select the issuer ending in `/mcp`.
 3. Select **Auto-Configure**.
 4. Click **Save**.
 5. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability** and turn on **Enable MCP server**.

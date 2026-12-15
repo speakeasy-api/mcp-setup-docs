@@ -5,7 +5,11 @@
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Select **Add new** to open **Add MCP server**.
 
-If an **August** catalog entry for `https://mcp.getaugust.ai/mcp` is listed:
+If an **August** catalog entry is listed for the URL below, follow these steps:
+
+```text
+https://mcp.getaugust.ai/mcp
+```
 
 1. Choose **From the catalog**.
 2. On the **MCP Catalog** page, enter `August` in **Search MCP servers...**.
@@ -37,13 +41,19 @@ When it adds the server, Speakeasy discovers August's identity provider and conf
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section. It normally shows **User Identity** with the `https://login.getaugust.ai` provider and **Auto-Configure** already set; skip to step 8.
+Open the server's **Settings** and find the **Identity** section. It normally shows **User Identity** with the provider from step 2 below and **Auto-Configure** already set; skip to step 8.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm the preselected provider is `https://login.getaugust.ai`. A provider that does not exist yet shows **Will be created**.
+2. Under **Choose an identity provider**, confirm the preselected provider is this issuer:
+
+   ```text
+   https://login.getaugust.ai
+   ```
+
+   A provider that does not exist yet shows **Will be created**.
 3. If a different provider is selected, open the picker.
 4. Enter `login.getaugust.ai` in **Search identity providers…**.
-5. Choose `https://login.getaugust.ai`.
+5. Choose the issuer from step 2.
 6. Keep **Auto-Configure** selected.
 7. Select **Save**.
 8. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability**.

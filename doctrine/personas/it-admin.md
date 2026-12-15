@@ -77,9 +77,15 @@ exact instructions well and improvise badly.
 - The ceiling applies where the reader takes the value **from the guide**.
   Where the value comes from the screen or the clipboard and the guide only
   names it — "Confirm that **Redirect URI** matches …" — it stays inline.
-- A URL the reader opens is a link, never a code span and never bare
-  text. In a step, the link text is the URL without `https://`; in the
-  closing pointer, it names the document.
+  Neither the ceiling nor this exception applies to a URL the guide spells
+  out; the next rule covers those.
+- Every URL is a Markdown link or sits in a fenced code block, whatever its
+  length and wherever the reader takes it from. A URL the reader opens is a
+  link: in a step, the link text is the URL without `https://`; in the
+  closing pointer, it names the document. Any other URL the guide spells
+  out — one the reader types, copies or checks against the screen — goes in
+  its own fenced code block under the step. A URL is never bare text and
+  never a code span. `lint-guide` blocks a guide that breaks this rule.
 
 ## Achievability bar
 

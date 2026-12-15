@@ -22,7 +22,19 @@ The server is expected to stay **Disabled** and ask you to finish setup in **Set
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-The server's metadata names Microsoft's multi-tenant sign-in address (`https://login.microsoftonline.com/organizations/v2.0`). Its published issuer is a placeholder (`https://login.microsoftonline.com/{tenantid}/v2.0`), so Speakeasy cannot create a provider from it. Create a provider for your own tenant instead. Do not reuse an identity provider shared by unrelated servers.
+The server's metadata names Microsoft's multi-tenant sign-in address:
+
+```text
+https://login.microsoftonline.com/organizations/v2.0
+```
+
+Its published issuer is a placeholder:
+
+```text
+https://login.microsoftonline.com/{tenantid}/v2.0
+```
+
+Speakeasy cannot create a provider from that placeholder. Create a provider for your own tenant instead. Do not reuse an identity provider shared by unrelated servers.
 
 1. Open the server's **Settings > Identity** and select **User Identity**.
 2. Open **Choose an identity provider** and click **Create a custom identity provider**. This opens **Remote Identity Providers**.

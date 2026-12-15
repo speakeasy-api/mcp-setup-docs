@@ -6,7 +6,7 @@ setup_version: 1
 
 Microsoft hosts the remote Azure DevOps MCP server. It gives each person's MCP client tools for work items, repositories, pull requests, pipelines, wikis, test plans, and advanced security in one Azure DevOps organization. Each person signs in with their own Microsoft Entra account. A call succeeds only when both the permissions you grant the application and that person's own Azure DevOps permissions allow it.
 
-You need an Azure DevOps Services organization that is backed by a Microsoft Entra tenant; organizations that use standalone Microsoft accounts are not supported. Note the organization name, for example `contoso` from `https://dev.azure.com/contoso`. An Entra administrator registers one application in that tenant and grants admin consent once. Each person who connects needs membership in the projects they will use. Keep the client secret out of source control, screenshots, and support transcripts.
+You need an Azure DevOps Services organization that is backed by a Microsoft Entra tenant; organizations that use standalone Microsoft accounts are not supported. Note the organization name, for example `contoso` from `dev.azure.com/contoso`. An Entra administrator registers one application in that tenant and grants admin consent once. Each person who connects needs membership in the projects they will use. Keep the client secret out of source control, screenshots, and support transcripts.
 
 ### Confirm the Azure DevOps MCP application {#confirm-enterprise-application}
 

@@ -27,7 +27,13 @@ Lattice requires a client registered by hand, so the server stays **Disabled** u
 Open the server's **Settings** and find **Identity**.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm that `https://api-auth.latticehq.com` is selected. It may be badged **Will be created**. If no provider or a different one is selected, open the picker, search for `api-auth.latticehq.com` in **Search identity providers…**, and choose it.
+2. Under **Choose an identity provider**, confirm that this issuer is selected:
+
+   ```text
+   https://api-auth.latticehq.com
+   ```
+
+   It may be badged **Will be created**. If no provider or a different one is selected, open the picker, search for `api-auth.latticehq.com` in **Search identity providers…**, and choose it.
 3. Under the provider, choose **Manual**.
 4. Paste the **Client ID** from [Create the custom server](external.md#create-custom-server) into **Client ID**.
 5. Leave **Client secret** blank. Lattice supports this browser-based connection with PKCE.

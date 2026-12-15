@@ -33,7 +33,22 @@ Automatic registration may leave the server **Disabled** until you finish setup 
 Open the server's **Settings** and find the **Identity** section.
 
 1. Confirm that **User Identity** is selected.
-2. Under **Choose an identity provider**, confirm the preselected provider is `https://login.salesforce.com` for a production URL or `https://test.salesforce.com` for a sandbox URL. A provider badged **Will be created** is expected. If a sandbox URL shows `https://login.salesforce.com`, open the picker (**Search identity providers…**) and choose `https://test.salesforce.com`.
+2. Under **Choose an identity provider**, confirm the preselected provider matches the URL type. A provider badged **Will be created** is expected.
+
+   Production URL:
+
+   ```text
+   https://login.salesforce.com
+   ```
+
+   Sandbox URL:
+
+   ```text
+   https://test.salesforce.com
+   ```
+
+   If a sandbox URL shows the production provider, open the picker (**Search identity providers…**) and choose the sandbox provider.
+
 3. Under the provider, choose **Manual**. The dashboard preselects **Auto-Configure**, which fails for Salesforce. If an earlier Salesforce server already uses this app, **Existing client** is preselected instead: pick that client under **Client** and skip to step 7.
 4. Paste the [**Consumer Key**](external.md#copy-consumer-key) into **Client ID**.
 5. Leave **Client secret** empty.
@@ -45,11 +60,16 @@ Open the server's **Settings** and find the **Identity** section.
 
 7. Click **Save**. If asked to confirm, click **Save changes**.
 
-If a sandbox URL offers no `https://test.salesforce.com` provider, create one, then return to step 7:
+If a sandbox URL offers no sandbox provider, create one, then return to step 7:
 
 1. Open the picker and click **Create a custom identity provider**. This opens **Remote Identity Providers**.
 2. Click **New Remote Identity Provider**.
-3. Enter `https://test.salesforce.com` in **Issuer URL**.
+3. Enter this value in **Issuer URL**:
+
+   ```text
+   https://test.salesforce.com
+   ```
+
 4. Click **Discover** and keep the derived **Slug**.
 5. Click **Create**.
 6. On the new provider, click **Add Client**.

@@ -27,7 +27,13 @@ GitHub needs a client registered by hand, so the result says to finish setup in 
 In the server's **Settings**, find the **Identity** section.
 
 1. Select **User Identity**.
-2. In **Choose an identity provider**, confirm the provider is `https://github.com/login/oauth`. It may be badged **Will be created**. If no provider or a different one is selected, open the picker, search for `github.com` in **Search identity providers…**, and choose the `github.com/login/oauth` provider.
+2. In **Choose an identity provider**, confirm the provider is this issuer:
+
+   ```text
+   https://github.com/login/oauth
+   ```
+
+   It may be badged **Will be created**. If no provider or a different one is selected, open the picker, search for `github.com` in **Search identity providers…**, and choose the `github.com/login/oauth` provider.
 3. Under the provider, choose **Manual**.
 4. Paste the **Client ID** from [Generate the OAuth credentials](external.md#generate-oauth-credentials) into **Client ID**.
 5. Paste the client secret from [Generate the OAuth credentials](external.md#generate-oauth-credentials) into **Client secret**. GitHub requires it, even though the field shows "Optional".

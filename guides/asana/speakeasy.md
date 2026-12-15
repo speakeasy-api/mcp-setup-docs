@@ -23,7 +23,12 @@ Under **Settings > Sign-in**, the **Add a credential** panel opens for the unfin
 1. Enter a recognizable **Name**.
 2. Choose **Each person's own account**.
 3. Under **Sign-in**, keep **New from scratch**.
-4. Confirm the **Authorization Server** is `https://app.asana.com`.
+4. Confirm the **Authorization Server** is this issuer:
+
+   ```text
+   https://app.asana.com
+   ```
+
 5. If **Client type** is shown, keep **Manual**. Asana requires a manually registered client.
 6. Paste the **Client ID** from [Create the MCP app](external.md#create-mcp-app) into **Client ID**.
 7. Paste the **Client secret** from [Create the MCP app](external.md#create-mcp-app) into **Client secret**. Asana requires it even if the field is described as optional.

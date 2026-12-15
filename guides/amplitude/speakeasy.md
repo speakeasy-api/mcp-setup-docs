@@ -26,8 +26,18 @@ Open the server's **Settings** and find the **Identity** section. If creation al
 
 1. Select **User Identity**.
 2. Confirm that the preselected provider uses the issuer for your region. A provider that does not exist yet shows **Will be created**.
-   - US: `https://mcp.amplitude.com`
-   - EU: `https://mcp.eu.amplitude.com`
+   - US:
+
+     ```text
+     https://mcp.amplitude.com
+     ```
+
+   - EU:
+
+     ```text
+     https://mcp.eu.amplitude.com
+     ```
+
 3. If a provider for the other region is preselected, open the provider picker and choose the one for your region's issuer.
 4. Keep **Auto-Configure** selected. There is no **Client ID** or secret to paste.
 5. Click **Save**.
