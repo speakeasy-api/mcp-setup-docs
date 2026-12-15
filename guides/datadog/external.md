@@ -59,7 +59,9 @@ If the host is a custom domain, such as `demo.datadoghq.com`, find your site ins
 2. Select **My Preferences**. The site URL is listed at the top of the page.
 3. Match that site URL to the list above.
 
-If your site is US1-FED (`app.ddog-gov.com`) or US2-FED (`us2.ddog-gov.com`), stop. Datadog does not support its MCP Server on those sites.
+If your site is US1-FED (`app.ddog-gov.com`) or US2-FED (`us2.ddog-gov.com`), stop. Datadog does not support its MCP Server on those sites. Do not use another region's endpoint as a fallback.
+
+Use only the endpoint that matches your organization's site. Each endpoint discovers a region-specific OAuth issuer and sends sign-in, client registration, and token requests to that same Datadog site. An endpoint from another region does not connect to your organization.
 
 <!-- screenshot: the top of My Preferences showing the organization name and site URL, with the organization name obscured -->
 
@@ -75,6 +77,7 @@ If your site is US1-FED (`app.ddog-gov.com`) or US2-FED (`us2.ddog-gov.com`), st
 
 1. If **MCP Access** is off, turn it on. While it is off, nobody in the organization can use the MCP Server.
 2. To let users run tools that create or change data, such as creating monitors, also turn on **MCP Write Access**. While it is off, Datadog hides those tools from everyone.
+3. If Datadog shows a save or confirmation control, use it before continuing.
 
 <!-- screenshot: the MCP Access and MCP Write Access settings, with MCP Access on -->
 
