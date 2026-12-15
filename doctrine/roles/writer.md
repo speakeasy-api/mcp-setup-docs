@@ -107,8 +107,9 @@ rules, and the formatting preferences. Apply all of it:
     in code spans, or in fenced blocks when the rendered value is an
     unbroken run over ~30 characters (the callback key included), exactly
     as the field receives it — but inline where the value comes from the
-    screen, not the guide; opened URLs as links, never code spans or bare
-    text; numbered single-action steps
+    screen, not the guide; every URL a link when the reader opens it and
+    otherwise in its own fenced block, never a code span or bare text,
+    whatever its length or source; numbered single-action steps
     (mutually exclusive alternatives in one step are fine).
   - **Cut:** drop anything the reader does not need to finish setup —
     duplicated facts, process the guide does not own, statements they

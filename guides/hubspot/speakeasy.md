@@ -22,7 +22,13 @@ HubSpot needs a client registered by hand, so the server is kept **Disabled** an
 Open the server's **Settings** and find the **Identity** section.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm the preselected provider is `https://mcp.hubspot.com`. A provider that does not exist yet shows **Will be created**.
+2. Under **Choose an identity provider**, confirm the preselected provider is this issuer:
+
+   ```text
+   https://mcp.hubspot.com
+   ```
+
+   A provider that does not exist yet shows **Will be created**.
 3. Select **Manual**. It is the default for HubSpot unless the provider already has a client.
 4. In **Client ID**, paste the **Client ID** copied in
    [Copy the client credentials](external.md#copy-client-credentials).

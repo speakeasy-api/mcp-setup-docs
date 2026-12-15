@@ -6,6 +6,35 @@ evidence (Run Records / Retro Notes) behind it. Required by constitution
 invariant I8; written by `/tune-pipeline` when a human approves a
 proposal, or by hand for direct human edits.
 
+## 2026-12-15: Every URL is a link or a fenced block
+
+Files: `doctrine/personas/it-admin.md`, `doctrine/roles/writer.md`,
+`guides/*/{external,speakeasy}.md` (38 guides).
+
+The 2026-08-05 rule made opened URLs links but left every other URL to the
+~30-character ceiling and the on-screen exception. The same issuer URL was
+inline in one guide and in a block in the next, and no deterministic check
+could tell which was right. Review of #171 asked for its URL-placement
+check to move into the existing `lint-guide`, which needs a rule that takes
+no judgement.
+
+- **Rule** (`it-admin.md` Formatting, `writer.md`): every URL is a Markdown
+  link or sits in a fenced code block, whatever its length and wherever the
+  reader takes it from. An opened URL is a link. Any other URL the guide
+  spells out, including one the reader only checks against the screen, goes
+  in its own fenced block. The ceiling and the screen exception still
+  govern values that are not URLs.
+- **Guides:** 79 inline-code URLs in 38 guides moved to fenced blocks or
+  links. Where a passing mention repeated a URL that a nearby block already
+  carries, it now points at that block. Three mentions of a URL-shaped
+  OAuth scope (`gmail`, `google-calendar`, `google-slides`) name the access
+  instead. No anchor, step order or setup fact changed.
+- **Enforcement:** `lint-guide` reports each URL outside a link or fenced
+  block as a blocker. The `href` and `src` values of raw HTML count as link
+  and image destinations.
+
+Human approval under I8 is the review of this change's pull request.
+
 ## 2026-12-12: Refresh catalog, credential and availability steps in `doctrine/speakeasy-setup.md`
 
 Guide reviews #271, #272 and #280–#282 caught obsolete controls and

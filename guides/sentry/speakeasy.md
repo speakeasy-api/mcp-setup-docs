@@ -5,7 +5,11 @@
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Select **Add new** to open **Add MCP server**.
 
-If a **Sentry** catalog entry for `https://mcp.sentry.dev/mcp` is listed:
+If a **Sentry** catalog entry is listed for the URL below, follow these steps:
+
+```text
+https://mcp.sentry.dev/mcp
+```
 
 1. Choose **From the catalog**.
 2. On the **MCP Catalog** page, enter `Sentry` in **Search MCP servers...**.
@@ -34,10 +38,16 @@ When it adds the server, Speakeasy discovers Sentry's identity provider and regi
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section. It normally shows **User Identity** with the `https://mcp.sentry.dev` provider and **Auto-Configure** already set; skip to step 5.
+Open the server's **Settings** and find the **Identity** section. It normally shows **User Identity** with the provider from step 2 below and **Auto-Configure** already set; skip to step 5.
 
 1. Select **User Identity**.
-2. Confirm the preselected provider is `https://mcp.sentry.dev`. A provider that does not exist yet shows **Will be created**. If a different provider is selected, open the picker, search for `mcp.sentry.dev` in **Search authorization servers…**, and choose it.
+2. Confirm the preselected provider is this issuer:
+
+   ```text
+   https://mcp.sentry.dev
+   ```
+
+   A provider that does not exist yet shows **Will be created**. If a different provider is selected, open the picker, search for `mcp.sentry.dev` in **Search authorization servers…**, and choose it.
 3. Keep **Auto-Configure** selected.
 4. Select **Save**.
 5. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability** and turn on **Enable MCP server** so it shows **Enabled**.

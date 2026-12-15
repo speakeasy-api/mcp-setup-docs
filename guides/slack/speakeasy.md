@@ -28,7 +28,12 @@ The server stays **Disabled** until you finish identity setup. Click
    The prefilled creation link already sets MCP access, all 30 user scopes,
    and the callback. Do not repeat those settings in Slack.
 2. Under **Identity**, select **User Identity**. In **Choose an identity
-   provider**, confirm Slack's issuer, `https://mcp.slack.com`, is selected.
+   provider**, confirm Slack's issuer is selected:
+
+   ```text
+   https://mcp.slack.com
+   ```
+
    It is badged **Will be created** if the project has no Slack provider yet.
 3. Choose **Manual**. Paste the [Client ID and Client Secret](external.md#copy-client-credentials).
    Slack requires the secret even if the field says **Optional**.

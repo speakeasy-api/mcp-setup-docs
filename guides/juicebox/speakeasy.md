@@ -19,7 +19,13 @@ When it adds the server, Speakeasy discovers Juicebox's authorization server and
 
 1. Open the server's **Settings**.
 2. Open **Sign-in > Credentials** and confirm that an **Each person's own account** credential exists. Installation normally adds it automatically.
-3. If a matching credential exists but is off, use **Turn on**. If no matching credential exists, select **Add credential**, choose **Each person's own account**, and select **New from scratch**. Confirm the detected issuer is `https://mcp.juicebox.ai` and choose Dynamic Client Registration (DCR). Speakeasy registers the client automatically; there is no client ID or secret to enter.
+3. If a matching credential exists but is off, use **Turn on**. If no matching credential exists, select **Add credential**, choose **Each person's own account**, and select **New from scratch**. Confirm the detected issuer is this value:
+
+   ```text
+   https://mcp.juicebox.ai
+   ```
+
+   Choose Dynamic Client Registration (DCR). Speakeasy registers the client automatically; there is no client ID or secret to enter.
 4. If the server is disabled, open **Settings > General > Availability**, select **Enabled**, and select **Save**.
 5. In the confirmation, select **Continue** if prompted.
 6. Open the server's **Inspect** tab and select **Connect account**. Sign in to Juicebox if needed. For an organization that enforces SSO, use SSO. Review the requested permissions, select **Approve**, and return to **Inspect**.

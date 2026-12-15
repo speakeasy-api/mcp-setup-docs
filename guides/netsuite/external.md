@@ -51,7 +51,13 @@ Sign in to the NetSuite application as an Administrator or delegated administrat
 
 1. Go to **Setup > Company > Company Information**.
 2. Click the **Company URLs** subtab.
-3. Copy the URL under **SuiteTalk (SOAP and REST web services)**, for example `https://123456.suitetalk.api.netsuite.com`. Use the URL exactly as listed rather than typing the domain yourself. If you cannot see this subtab, obtain the SuiteTalk URL from your NetSuite owner.
+3. Copy the URL under **SuiteTalk (SOAP and REST web services)**. It has this form:
+
+   ```text
+   https://123456.suitetalk.api.netsuite.com
+   ```
+
+   Use the URL exactly as listed rather than typing the domain yourself. If you cannot see this subtab, obtain the SuiteTalk URL from your NetSuite owner.
 4. Add `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` to the end of the copied URL. The completed endpoint has this form:
 
    ```text

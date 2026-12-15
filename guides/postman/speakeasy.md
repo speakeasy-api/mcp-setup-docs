@@ -24,7 +24,12 @@ If it is not listed, use the hosted remote path:
    https://mcp.postman.com/minimal
    ```
 
-   To deliberately choose the broader US Full toolset instead, paste `https://mcp.postman.com/mcp`.
+   To deliberately choose the broader US Full toolset instead, paste this URL:
+
+   ```text
+   https://mcp.postman.com/mcp
+   ```
+
 3. Select **Verify connectivity**.
 4. Under **Identity**, keep **User Identity** selected.
 5. Select **Save**. This opens the server's **Overview** page.

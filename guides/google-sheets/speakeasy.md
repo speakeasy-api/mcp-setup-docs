@@ -25,7 +25,13 @@ Speakeasy saves the server as **Disabled** and says to finish setup in **Setting
 
 1. Open the server's **Settings** and find the **Identity** section.
 2. Confirm that **User Identity** is selected.
-3. In **Choose an identity provider**, confirm that the preselected provider is Google (`https://accounts.google.com/`). If another provider is shown, open the picker, search in **Search identity providers…**, and choose the Google provider. A provider badged **Will be created** is created when you save.
+3. In **Choose an identity provider**, confirm that the preselected provider is Google's issuer:
+
+   ```text
+   https://accounts.google.com/
+   ```
+
+   If another provider is shown, open the picker, search in **Search identity providers…**, and choose the Google provider. A provider badged **Will be created** is created when you save.
 4. Choose **Manual**.
 5. In **Client ID**, paste the **Client ID** from [Copy the OAuth credentials](external.md#copy-oauth-credentials).
 6. In **Client secret**, paste the **Client secret** from the same section. Google requires it even though the field says "Optional".

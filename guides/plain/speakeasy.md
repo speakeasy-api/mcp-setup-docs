@@ -19,9 +19,15 @@ Speakeasy normally discovers Plain's Authorization Server and creates a credenti
 ### Connect your credentials {#connect-speakeasy-credentials}
 
 1. Open the server's **Settings**, then go to **Sign-in > Credentials**.
-2. Look for an enabled Plain credential whose account type is **Each person's own account** and whose Authorization Server is `https://signin.auth.plain.com`. This credential uses per-person OAuth, so each person signs in to their own Plain account. If a matching credential exists, keep it and continue to step 6.
+2. Look for an enabled Plain credential whose account type is **Each person's own account** and whose Authorization Server is this issuer:
+
+   ```text
+   https://signin.auth.plain.com
+   ```
+
+   This credential uses per-person OAuth, so each person signs in to their own Plain account. If a matching credential exists, keep it and continue to step 6.
 3. If no matching credential is listed, select **Add credential**.
-4. Select **Each person's own account** and keep the Plain sign-in detected from this server. Confirm that it uses the Authorization Server `https://signin.auth.plain.com` and requests the scopes `openid offline_access`.
+4. Select **Each person's own account** and keep the Plain sign-in detected from this server. Confirm that it uses the Authorization Server from step 2 and requests the scopes `openid offline_access`.
 5. Select **Add credential**. Speakeasy registers the OAuth client automatically.
 6. If the server is disabled, go to **General > Availability**, select **Enabled**, and select **Save**. Confirm the change, then select **Continue**.
 

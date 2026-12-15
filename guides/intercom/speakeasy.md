@@ -24,7 +24,22 @@ Create a credential that uses the manually registered Intercom app. Use the valu
 3. Under **Sign-in (required)**, choose **New from scratch**.
 4. Under **Authorization Server**, check for a server configured with the values below. If one exists, select it and continue to step 10. Otherwise, open **Authorization Servers** in a new browser tab.
 5. Select **New Authorization Server**. Keep **Scope** set to the current project unless the organization intends to share this Intercom app across projects.
-6. In **Issuer URL**, enter `https://mcp.intercom.com` for a US workspace or `https://mcp.eu.intercom.com` for an EU workspace. Give it a display name that identifies the manual Intercom app and region.
+6. In **Issuer URL**, enter the value for the workspace region:
+
+   US workspace:
+
+   ```text
+   https://mcp.intercom.com
+   ```
+
+   EU workspace:
+
+   ```text
+   https://mcp.eu.intercom.com
+   ```
+
+   Give it a display name that identifies the manual Intercom app and region.
+
 7. Under **Endpoints**, enter the **Authorization Endpoint** for the workspace region:
 
    US workspace:

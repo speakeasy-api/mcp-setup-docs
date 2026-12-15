@@ -32,7 +32,13 @@ Open the server's **Settings > Sign-in > Credentials**. Check the credential lis
 
 If the server is **Disabled**, open **Settings > General > Availability**, select **Enabled**, click **Save**, and then click **Continue**.
 
-If Speakeasy does not discover an Authorization Server, confirm the remote URL is `https://mcp.atlassian.com/v2/mcp` before retrying setup. If the picker shows multiple Authorization Servers, use the one whose issuer matches `authorization_servers` in [Atlassian's OAuth discovery metadata](https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp). A matching hostname alone is not enough.
+If Speakeasy does not discover an Authorization Server, confirm the remote URL matches this value before retrying setup:
+
+```text
+https://mcp.atlassian.com/v2/mcp
+```
+
+If the picker shows multiple Authorization Servers, use the one whose issuer matches `authorization_servers` in [Atlassian's OAuth discovery metadata](https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp). A matching hostname alone is not enough.
 
 When a person first uses the server, Atlassian prompts them in the browser:
 

@@ -16,13 +16,18 @@ Box needs a client registered by hand, so the result says to finish setup in **S
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Box's server names its sign-in provider as `https://api.box.com/`, with a trailing slash, while Box's provider metadata says `https://api.box.com`. The provider picker cannot create a provider from that mismatch, so create the Box provider by hand first.
+Box's server names its sign-in provider with a trailing slash, while Box's provider metadata names it without one. The provider picker cannot create a provider from that mismatch, so create the Box provider by hand first.
 
 In the server's **Settings**, find the **Identity** section and select **User Identity**. Then create the provider:
 
 1. Open **Choose an identity provider** and click **Create a custom identity provider**. This opens **Remote Identity Providers**.
 2. Click **New Remote Identity Provider**.
-3. In **Issuer URL**, enter `https://api.box.com`, with no trailing slash.
+3. In **Issuer URL**, enter this value, with no trailing slash:
+
+   ```text
+   https://api.box.com
+   ```
+
 4. Click **Discover**.
 5. Under **Endpoints**, confirm **Authorization Endpoint** and **Token Endpoint** show these values. If they are empty, enter them:
 

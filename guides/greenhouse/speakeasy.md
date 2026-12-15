@@ -25,7 +25,7 @@ In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**
 7. Select **Add to Project**. If the button reads **Continue**, select it, then select **Skip** on the **Guardrails** step.
 8. When the Greenhouse-specific **Setup** wizard opens, continue with [Guided setup](#guided-setup). If the generic completion dialog appears instead, select **View server**, then continue with [Connect your credentials](#connect-speakeasy-credentials).
 
-Speakeasy discovers `https://auth.greenhouse.io` and registers a public OAuth client automatically. There is no client ID or secret to paste. Greenhouse still requires a Site Admin to approve the callback under **Dev Center > MCP Access > Clients** before sign-in can finish.
+Speakeasy discovers Greenhouse's authorization server and registers a public OAuth client automatically. There is no client ID or secret to paste. Greenhouse still requires a Site Admin to approve the callback under **Dev Center > MCP Access > Clients** before sign-in can finish.
 
 <!-- screenshot: Greenhouse's catalogue entry in Add to Project with User identity selected -->
 
@@ -38,7 +38,12 @@ Open the server's **Settings**, select **Sign-in**, and find **Credentials**. If
 1. If no enabled Greenhouse credential appears, select **Add credential**.
 2. Choose **Each person's own account**.
 3. Enter a recognizable **Name**.
-4. Under **Sign-in**, choose **New from scratch**, then choose **Dynamic Client Registration (DCR)**. Confirm the authorization server is `https://auth.greenhouse.io`.
+4. Under **Sign-in**, choose **New from scratch**, then choose **Dynamic Client Registration (DCR)**. Confirm the authorization server is this issuer:
+
+   ```text
+   https://auth.greenhouse.io
+   ```
+
 5. Select **Add credential**.
 6. If the server is **Disabled**, open **Settings > General > Availability**, select **Enabled**, and select **Save**. Select **Continue** if prompted.
 7. Return to **Setup** and select **Sign in**. Use the email address tied to your Greenhouse Recruiting account, review the requested access, and authorize the connection.

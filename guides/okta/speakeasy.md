@@ -12,7 +12,12 @@ In the MCP Catalog, find **Okta Managed MCP Server** and click **Add**. Select *
 
 1. In the Speakeasy sidebar, under **MCP Gateway**, select **MCP**.
 2. Click **Add new** and choose **Hosted remotely**.
-3. In **MCP server URL**, enter your [Okta MCP server URL](external.md#enable-okta-mcp), such as `https://example.okta.com/mcp`.
+3. In **MCP server URL**, enter your [Okta MCP server URL](external.md#enable-okta-mcp). It has this form:
+
+   ```text
+   https://example.okta.com/mcp
+   ```
+
 4. Leave **User session issuer** at its default.
 5. Click **Verify connectivity**.
 6. Select **User Identity**.
@@ -26,7 +31,7 @@ If you already added the server, open its **Settings > Identity** and continue b
 ### Connect your credentials {#connect-speakeasy-credentials}
 
 1. Open the server’s **Settings > Identity** and confirm **User Identity** is selected.
-2. In **Choose an authorization server**, select the issuer matching the public org URL. The issuer is the org origin, such as `https://example.okta.com`. If the correct issuer is missing, create it using the steps below.
+2. In **Choose an authorization server**, select the issuer matching the public org URL. The issuer is the org URL with nothing after the host. If the correct issuer is missing, create it using the steps below.
 3. Choose **Manual** and paste the [Client ID](external.md#copy-client-credentials). For a Web Application, paste its **Client secret**. For a Native Application, leave the secret empty so Speakeasy uses public-client authentication.
 4. Leave **Advanced > Scope** blank to use discovered scopes. If setting an explicit override, request only scopes granted to the app and needed by the intended tools.
 5. Click **Save** and confirm if prompted.
@@ -36,7 +41,7 @@ If you already added the server, open its **Settings > Identity** and continue b
 If the correct issuer is missing:
 
 1. Open the provider picker and click **Create a custom authorization server**, then click **New Authorization Server**.
-2. Set **Issuer URL** to your public Okta org URL, such as `https://example.okta.com`, and click **Discover**. Under **Endpoints**, verify **Authorization Endpoint** is the org URL followed by `/oauth2/v1/authorize` and **Token Endpoint** is the org URL followed by `/oauth2/v1/token`. Enter those values if discovery leaves them empty.
+2. Set **Issuer URL** to your public Okta org URL and click **Discover**. Under **Endpoints**, verify **Authorization Endpoint** is the org URL followed by `/oauth2/v1/authorize` and **Token Endpoint** is the org URL followed by `/oauth2/v1/token`. Enter those values if discovery leaves them empty.
 3. Keep the derived **Slug** and click **Create**.
 4. Return to the server’s **Settings > Identity**, select the new provider, and continue with **Manual** credentials in step 3.
 

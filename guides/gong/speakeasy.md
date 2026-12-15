@@ -24,7 +24,13 @@ Speakeasy discovers Gong's identity provider and attempts to register the OAuth 
 Open the server's **Settings** and find **Identity**. If the server already shows **User Identity** with the Gong provider and automatic configuration is complete, skip to step 5.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm that `https://mcp.gong.io` is selected. If a different provider is selected, open the picker, search for `mcp.gong.io`, and select it.
+2. Under **Choose an identity provider**, confirm that this issuer is selected:
+
+   ```text
+   https://mcp.gong.io
+   ```
+
+   If a different provider is selected, open the picker, search for `mcp.gong.io`, and select it.
 3. Select **Auto-Configure**.
 4. Click **Save**. If registration fails, check the **Redirect URI** and **Automatic** registration type in [your Gong integration](external.md#register-speakeasy-integration), then try again.
 5. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability** and turn on **Enable MCP server**.

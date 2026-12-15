@@ -22,7 +22,13 @@ If the result reads **Added, but disabled until identity is set up.**, click **F
 Open the server's **Settings** and find **Identity**. If it already shows **User Identity** with the Dreamdata provider and automatic configuration is complete, skip to step 5.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm that `https://authenticate.dreamdata.io/oauth/2.1` is selected. If another provider is selected, open the picker, search for `authenticate.dreamdata.io`, and select the issuer ending in `/oauth/2.1`.
+2. Under **Choose an identity provider**, confirm that this issuer is selected:
+
+   ```text
+   https://authenticate.dreamdata.io/oauth/2.1
+   ```
+
+   If another provider is selected, open the picker, search for `authenticate.dreamdata.io`, and select the issuer ending in `/oauth/2.1`.
 3. Select **Auto-Configure**.
 4. Click **Save**.
 5. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability** and turn on **Enable MCP server**.

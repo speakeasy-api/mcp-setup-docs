@@ -24,7 +24,13 @@ On save, Speakeasy discovers Egnyte's identity provider and registers a client a
 Open the server's **Settings** and find the **Identity** section. It normally shows **User Identity** with the Egnyte provider and **Auto-Configure** already set; skip to step 5.
 
 1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm the preselected provider is `https://mcp-oauth.egnyte.com/egnyte-connect`. A provider that does not exist yet shows **Will be created**. If a different provider is selected, open the picker, search for `mcp-oauth.egnyte.com` in **Search identity providers…**, and choose it.
+2. Under **Choose an identity provider**, confirm the preselected provider is this issuer:
+
+   ```text
+   https://mcp-oauth.egnyte.com/egnyte-connect
+   ```
+
+   A provider that does not exist yet shows **Will be created**. If a different provider is selected, open the picker, search for `mcp-oauth.egnyte.com` in **Search identity providers…**, and choose it.
 3. Keep **Auto-Configure** selected.
 4. Click **Save**.
 5. If the server shows **Disabled**, open **Settings > Danger Zone > Server Availability** and turn on **Enable MCP server** so it shows **Enabled**.

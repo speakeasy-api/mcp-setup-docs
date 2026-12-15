@@ -21,7 +21,13 @@ Each person connects using their own Okta account.
 
 1. Sign in to the target org’s Okta Admin Console.
 2. Open **Settings > Features**. Enable **Core Identity** for users, groups, apps, policies, devices, and logs, or **Identity Governance** for access requests, reviews, entitlements, and resource ownership. Enable both if you need both sets of tools.
-3. Record the public org URL, such as `https://example.okta.com`. Use the org host ending in `okta.com`, `oktapreview.com`, or `okta-emea.com`. Speakeasy guided setup uses these public org domains.
+3. Record the public org URL. It has this form:
+
+   ```text
+   https://example.okta.com
+   ```
+
+   Use the org host ending in `okta.com`, `oktapreview.com`, or `okta-emea.com`. Speakeasy guided setup uses these public org domains.
 4. Append `/mcp` to the org URL for the MCP server URL.
 
 If a feature is missing, confirm the subscription and org with your Okta admin. See [Okta’s guide to enabling Early Access features](https://help.okta.com/oie/en-us/content/Topics/security/manage-ea-and-beta-features.htm).
