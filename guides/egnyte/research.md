@@ -76,11 +76,10 @@ establish Dynamic Client Registration (DCR) support. Observed `2026-11-11`.
   clients need either a custom allowed app with their redirect URLs or the
   **Other web-based AI Apps (unverified)** option, which is "disabled by
   default" and "highly permissive". The Guide uses the custom allowed app.
-- **Speakeasy MCP Catalog:** gram `main` has no seeded Egnyte entry in
-  `server/internal/mcpregistry/oktaseed/oktaseed.go`, and no Pulse lookup was
-  available to this run. The Guide sets `speakeasy_add_server: custom-remote`
-  so the reader always takes the **Hosted remotely** path with the shared URL
-  above, which needs no catalog entry.
+- **Speakeasy MCP Catalog:** the published catalogue entry at
+  `server/internal/mcpregistry/catalogue/entries/com.egnyte.mcp-server/egnyte`
+  uses the same shared remote URL. The Guide sets `speakeasy_add_server: catalog`
+  so the reader takes the **From the catalog** path.
 - **Registry identity:** the official MCP registry lists
   `com.egnyte/mcp-server` ("Egnyte Remote MCP Server", status active) with the
   same remote URL; recorded as the Guide's alias.
@@ -90,8 +89,8 @@ establish Dynamic Client Registration (DCR) support. Observed `2026-11-11`.
 The selected Authentication Option creates no Egnyte credentials. The
 Speakeasy AI Control Plane follows the remote's PRM to the path issuer
 `https://mcp-oauth.egnyte.com/egnyte-connect` and registers its own client
-through the advertised registration endpoint (**Auto-Configure**; the issuer
-advertises DCR only, so no registration method choice applies).
+through the advertised registration endpoint using **Dynamic Client
+Registration (DCR)**. There is no client ID or secret to enter.
 
 Egnyte only lets allowed apps connect. Before anyone connects, an Egnyte
 administrator adds a custom allowed app whose redirect URL is the Speakeasy
@@ -172,21 +171,21 @@ Per-guide values:
 
 - Remote URL: `https://mcp-server.egnyte.com/mcp` (shared public URL, not
   tenanted)
-- `speakeasy_add_server`: `custom-remote`; no Speakeasy-seeded Egnyte catalog
-  entry and no Pulse lookup, so only the **Hosted remotely** path is rendered
+- `speakeasy_add_server`: `catalog`; the published Speakeasy catalogue entry
+  uses the same fixed endpoint, so only the **From the catalog** path is rendered
 - Authentication Option: OAuth, no provider credentials. Identity mode:
   **User Identity**
-- Probe outcome: 401 with a `resource_metadata` challenge, so **Hosted
-  remotely** preselects **User Identity** after **Verify connectivity**
+- Probe outcome: 401 with a `resource_metadata` challenge. Catalogue auth
+  discovery was partial, so the entry omits auth capability fields and the
+  Guide explicitly tells the reader to select **User Identity**
 - PRM issuer: `https://mcp-oauth.egnyte.com/egnyte-connect`
 - CIMD / DCR: DCR advertised (`registration_endpoint`
   `https://mcp-oauth.egnyte.com/clients`); CIMD not advertised. Anonymous DCR
   was not exercised, to avoid registering a client at Egnyte from research
-- Registration choice: **Auto-Configure** (dashboard default when DCR is
-  advertised); creation normally configures the identity, so the credential
-  section is a confirmation plus the fallback
-- Scope: none entered. **Auto-Configure** has no **Scope** control; neither
-  the PRM nor the issuer advertises scopes
+- Registration choice: **Dynamic Client Registration (DCR)**; creation
+  normally configures the credential, so the credential section is a
+  confirmation plus the fallback
+- Scope: none entered; neither the PRM nor the issuer advertises scopes
 - External credential fields: none. External governance step:
   {#allow-speakeasy-app}
 - Server Availability: rendered as a conditional final step when creation
@@ -197,42 +196,43 @@ Per-guide values:
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
-**MCP**, then click **Add new** to open **Add MCP server**. Choose **Hosted
-remotely**. On **New remote MCP server**, paste
-`https://mcp-server.egnyte.com/mcp` into **MCP server URL**. Optionally enter
-**Display name (optional)**. Leave **User session issuer** at its default.
-Click **Verify connectivity**. After verification succeeds, keep the
-preselected **User Identity**, leave **Guardrails** off, then click **Save**.
-This creates the server and opens its **Overview** page.
+**MCP**, then click **Add new** to open **Add MCP server**. Choose **From the
+catalog**. On **MCP Catalog**, search for Egnyte, open the entry, and select
+**Add**. In **Add to Project**, select **User Identity**, then select **Add to
+Project**. If the button says **Continue** instead, select it, then select
+**Skip** on **Guardrails**. If the server was added but kept disabled, select
+**Finish setup** to open **Settings**. Otherwise, when the dialog shows **Added
+to your project**, select **View server**.
 
-On save, Speakeasy configures the identity provider and registers a client
+Speakeasy configures the authorization server and registers a client
 automatically. When that cannot complete, the server is kept **Disabled** and
-the result says to finish setup in **Settings > Identity**.
+**Finish setup** opens its **Settings**.
 
-Screenshot note: **New remote MCP server** with the Egnyte URL and **User
-Identity** selected.
+Screenshot note: the Egnyte catalogue entry with **User Identity** selected.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section. When
-creation already configured the identity, confirm **User Identity**, the
-`https://mcp-oauth.egnyte.com/egnyte-connect` provider, and
-**Auto-Configure**, and keep only the Server Availability step. Otherwise:
-select **User Identity**; under **Choose an identity provider**, confirm the
-preselected provider is `https://mcp-oauth.egnyte.com/egnyte-connect` (a new
-one is badged **Will be created**), or open the picker (**Search identity
-providers…**) and choose it; keep **Auto-Configure**; click **Save**. There is
-no **Client ID** or secret to paste. If the server shows **Disabled**, open
-**Settings > Danger Zone > Server Availability** and turn on **Enable MCP
-server** so it shows **Enabled**.
+Speakeasy normally configures the Egnyte credential while adding the server.
+It should use **Each person's own account**, authorization server
+`https://mcp-oauth.egnyte.com/egnyte-connect`, and **Dynamic Client
+Registration (DCR)**. There is no client ID or secret to enter.
+
+For recovery, open **Settings > Sign-in > Credentials** and find the credential
+that matches the Egnyte server, authorization server, and DCR. Keep an enabled
+match or use **Turn on** for a disabled match. If there is no match, select
+**Add credential**, choose **Each person's own account** and **New from
+scratch**, confirm the authorization server, choose **Dynamic Client
+Registration (DCR)**, and finish adding the credential. If the server remains
+disabled, open **Settings > General > Availability**, choose **Enabled**,
+select **Save**, then **Continue** if prompted.
 
 When a person first uses the server, Egnyte's authorization page asks for
 their Egnyte domain, then their Egnyte credentials, then approval of the
 requested permissions. If Egnyte rejects the connection, recheck
 {#allow-speakeasy-app}.
 
-Screenshot note: **Settings > Identity** with **User Identity** selected, the
-Egnyte provider, and **Auto-Configure**; values redacted.
+Screenshot note: **Settings > Sign-in > Credentials** showing the configured
+Egnyte DCR credential; values redacted.
 
 Closing pointer: "This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see Egnyte's MCP documentation at
@@ -285,8 +285,8 @@ Source inventory from the sweep:
   `com.egnyte/mcp-server` entry.
 - **Live service metadata — `mcp-server.egnyte.com` and
   `mcp-oauth.egnyte.com`:** endpoint challenge, PRM, and issuer metadata.
-- **Speakeasy product source — `speakeasy-api/gram` `main`:** catalog seed
-  (no Egnyte entry), the remote-session callback path, and RFC 8414
+- **Speakeasy product source — `speakeasy-api/aicp` `main`:** the published
+  Egnyte catalogue entry, the remote-session callback path, and RFC 8414
   path-inserted issuer discovery.
 
 Sources drawn from:
@@ -335,15 +335,18 @@ Sources drawn from:
   — observed `2026-11-11`. Backs the issuer, registration endpoint,
   authorization and token endpoints, grants, PKCE, token endpoint auth
   methods, and absence of CIMD and scopes.
-- `speakeasy-api/gram` `main` — observed `2026-11-11`:
-  `server/internal/mcpregistry/oktaseed/oktaseed.go` (no Egnyte entry),
+- `speakeasy-api/aicp` `main` — observed `2026-12-15`:
+  `server/internal/mcpregistry/catalogue/entries/com.egnyte.mcp-server/egnyte`
+  (published catalogue entry with the fixed Egnyte remote),
   `server/internal/remotesessions/callbackorigin.go` (canonical
   `/mcp/remote_login_callback`), and
   `server/internal/remotesessions/issuerhandlers.go` (path-inserted issuer
-  metadata URL tried first).
-- `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`) — observed
-  `2026-11-11`. Backs the transcluded Speakeasy flow, fixed anchors, product
-  labels, **Auto-Configure**, Server Availability, and closing-pointer form.
+  metadata URL tried first). `mise run catalogue:discover` reported partial
+  discovery for the remote, so the catalogue entry correctly omits auth
+  capability fields.
+- `doctrine/speakeasy-setup.md` — observed `2026-12-15`. Backs the
+  transcluded Speakeasy flow, fixed anchors, current credential and
+  availability labels, DCR recovery, and closing-pointer form.
 - `doctrine/ai-control-plane-oauth.md` — observed `2026-11-11`. Backs PKCE,
   DCR registration of the callback paths, and confidential-client support for
   `client_secret_basic` / `client_secret_post`.
