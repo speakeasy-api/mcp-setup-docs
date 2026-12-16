@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: mermaid-chart
+title: Mermaid Chart
+summary: Connect Mermaid Chart so users can create, render, and manage diagrams through its hosted MCP server.
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: mermaid-account
+      description: A Mermaid account for each person who connects to the server; the free Basic tier is supported
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted-http
+    url: https://mcp.mermaid.ai/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://mermaid.ai/docs/ai/mcp-server
+        name: Mermaid MCP Server
+        classification: official
+        observed_at: "2026-12-16T05:24:02Z"
+      - source: endpoint-observation
+        locator: https://mcp.mermaid.ai/mcp
+        classification: official
+        observed_at: "2026-12-16T05:24:02Z"
+      - source: endpoint-observation
+        locator: https://mcp.mermaid.ai/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-16T05:24:02Z"
+      - source: endpoint-observation
+        locator: https://ummcsnegloedxcrwlucz.supabase.co/auth/v1/.well-known/oauth-authorization-server
+        classification: official
+        observed_at: "2026-12-16T05:24:02Z"
+  - id: hosted-sse
+    url: https://mcp.mermaid.ai/sse
+    transport: sse
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://mermaid.ai/docs/ai/mcp-server
+        name: Mermaid MCP Server
+        classification: official
+        observed_at: "2026-12-16T05:24:02Z"
+provenance:
+  - source: provider-documentation
+    locator: https://mermaid.ai/docs/ai/mcp-server
+    name: Mermaid MCP Server
+    classification: official
+    observed_at: "2026-12-16T05:24:02Z"
+  - source: endpoint-observation
+    locator: https://mcp.mermaid.ai/mcp
+    classification: official
+    observed_at: "2026-12-16T05:24:02Z"
+  - source: endpoint-observation
+    locator: https://mcp.mermaid.ai/.well-known/oauth-protected-resource/mcp
+    classification: official
+    observed_at: "2026-12-16T05:24:02Z"
+  - source: endpoint-observation
+    locator: https://ummcsnegloedxcrwlucz.supabase.co/auth/v1/.well-known/oauth-authorization-server
+    classification: official
+    observed_at: "2026-12-16T05:24:02Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-16T05:24:02Z"
