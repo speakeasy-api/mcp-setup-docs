@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: hackerrank
+title: HackerRank
+summary: Connect HackerRank so users can access supported HackerRank for Work resources through its hosted MCP server.
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: provider-steps
+  requirements:
+    - id: limited-availability-access
+      description: HackerRank account manager has enabled limited-availability access to HackerRank MCP
+    - id: eligible-plan
+      description: Organization uses an eligible HackerRank plan rather than a self-service subscription plan
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://www.hackerrank.com/work/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://support.hackerrank.com/articles/8039945418-hackerrank-mcp
+        name: HackerRank MCP
+        classification: official
+        observed_at: "2026-12-16T05:12:30Z"
+      - source: endpoint-observation
+        locator: https://www.hackerrank.com/work/mcp
+        classification: official
+        observed_at: "2026-12-16T05:12:30Z"
+      - source: endpoint-observation
+        locator: https://www.hackerrank.com/.well-known/oauth-protected-resource/work/mcp
+        classification: official
+        observed_at: "2026-12-16T05:12:30Z"
+      - source: endpoint-observation
+        locator: https://www.hackerrank.com/.well-known/oauth-authorization-server/work/oauth/mcp
+        classification: official
+        observed_at: "2026-12-16T05:12:30Z"
+provenance:
+  - source: provider-documentation
+    locator: https://support.hackerrank.com/articles/8039945418-hackerrank-mcp
+    name: HackerRank MCP
+    classification: official
+    observed_at: "2026-12-16T05:12:30Z"
+  - source: endpoint-observation
+    locator: https://www.hackerrank.com/work/mcp
+    classification: official
+    observed_at: "2026-12-16T05:12:30Z"
+  - source: endpoint-observation
+    locator: https://www.hackerrank.com/.well-known/oauth-protected-resource/work/mcp
+    classification: official
+    observed_at: "2026-12-16T05:12:30Z"
+  - source: endpoint-observation
+    locator: https://www.hackerrank.com/.well-known/oauth-authorization-server/work/oauth/mcp
+    classification: official
+    observed_at: "2026-12-16T05:12:30Z"
+  - source: speakeasy-native-catalog
+    name: HackerRank
+    classification: official
+    status: paired catalog entry with remote https://www.hackerrank.com/work/mcp
+    observed_at: "2026-12-16T05:12:30Z"
+  - source: repository-observation
+    name: HackerRank catalogue setup wizard
+    classification: official
+    status: paired AICP work for GRW-579
+    observed_at: "2026-12-16T05:12:30Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-16T05:12:30Z"
