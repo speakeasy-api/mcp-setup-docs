@@ -36,13 +36,13 @@ remotes:
     provenance:
       - source: provider-documentation
         locator: https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server
-        name: Integrate AI tools with the HubSpot MCP server
+        name: Overview of the remote HubSpot MCP server
         classification: official
-        observed_at: "2026-09-30T00:00:00Z"
+        observed_at: "2026-12-16T23:46:15Z"
       - source: endpoint-observation
         locator: https://mcp.hubspot.com/.well-known/oauth-protected-resource
         classification: official
-        observed_at: "2026-09-30T00:00:00Z"
+        observed_at: "2026-12-16T23:46:15Z"
 provenance:
   - source: pulsemcp
     name: com.pulsemcp.mirror/hubspot
@@ -52,54 +52,64 @@ provenance:
     observed_at: "2026-07-28T18:22:41Z"
   - source: provider-documentation
     locator: https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server
-    name: Integrate AI tools with the HubSpot MCP server
+    name: Overview of the remote HubSpot MCP server
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-16T23:46:15Z"
+  - source: provider-documentation
+    locator: https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-a-custom-mcp-connector
+    name: Create a custom MCP connector
+    classification: official
+    observed_at: "2026-12-16T23:46:15Z"
+  - source: provider-documentation
+    locator: https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server
+    name: Using the HubSpot MCP server
+    classification: official
+    observed_at: "2026-12-16T23:46:15Z"
   - source: provider-documentation
     locator: https://developers.hubspot.com/docs/llms.txt
     name: HubSpot developer documentation index
     classification: official
-    observed_at: "2026-07-28T18:22:41Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: provider-documentation
     locator: https://developers.hubspot.com/ai-tools/mcp
     name: HubSpot MCP Server
     classification: official
-    observed_at: "2026-07-28T18:22:41Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: provider-documentation
     locator: https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available
     name: Remote HubSpot MCP server is now generally available
     classification: official
-    observed_at: "2026-07-28T18:22:41Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: provider-documentation
     locator: https://developers.hubspot.com/changelog/public-beta-self-service-mcp-auth-apps-for-the-hubspot-remote-mcp-server
     name: "Public Beta: Self-Service MCP Auth Apps for the HubSpot Remote MCP Server"
     classification: official
-    observed_at: "2026-07-28T18:22:41Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: provider-documentation
     locator: https://developers.hubspot.com/changelog/spring-2026-spotlight
     name: Spring 2026 Spotlight
     classification: official
-    observed_at: "2026-07-28T18:22:41Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: provider-documentation
     locator: https://developers.hubspot.com/changelog/june-2026-rollup
     name: Developer updates for June 2026
     classification: official
-    observed_at: "2026-07-28T18:22:41Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: provider-documentation
     locator: https://knowledge.hubspot.com/user-management/hubspot-user-permissions-guide
     name: HubSpot user permissions guide
     classification: official
-    observed_at: "2026-07-28T18:22:41Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: endpoint-observation
     locator: https://mcp.hubspot.com/.well-known/oauth-protected-resource
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: endpoint-observation
     locator: https://mcp.hubspot.com/.well-known/oauth-authorization-server
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-16T23:46:15Z"
   - source: repository-doctrine
     locator: doctrine/speakeasy-setup.md
     name: Speakeasy setup canonical section
     classification: official
-    observed_at: "2026-09-30T00:00:00Z"
+    observed_at: "2026-12-16T23:46:15Z"

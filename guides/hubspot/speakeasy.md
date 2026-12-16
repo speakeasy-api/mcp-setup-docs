@@ -36,9 +36,6 @@ This screen does not show the redirect URI. If authorization later fails with a 
 
 <!-- screenshot: Settings > Identity with User Identity selected, the HubSpot provider, and Manual; all credential values redacted -->
 
-For the HubSpot account's first connection, use an account admin. HubSpot does
-not document which admin role qualifies.
-
 1. When HubSpot authorization opens, select the intended account.
 2. Grant the permissions offered.
 3. Authorize the connection.
