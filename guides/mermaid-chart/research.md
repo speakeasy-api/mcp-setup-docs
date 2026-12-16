@@ -20,7 +20,7 @@ The issue's endpoint, `https://mcp.mermaid.ai/mcp`, matches the HTTP endpoint in
 - The HTTP remote returns a Bearer challenge that points to `https://mcp.mermaid.ai/.well-known/oauth-protected-resource/mcp`.
 - The protected-resource metadata identifies `https://mcp.mermaid.ai/mcp` as the resource and `https://ummcsnegloedxcrwlucz.supabase.co/auth/v1` as its authorization server.
 - Authorization-server discovery advertises a dynamic client registration endpoint. The read-only catalogue discovery check completed with `authSetup=dcr` and `supportsDcr=true` for the HTTP remote.
-- The same combined check reported partial discovery for the SSE remote. Catalogue-wide authentication fields therefore remain omitted because those fields apply to every listed remote.
+- The same combined check reported partial discovery for the SSE remote. The catalogue therefore publishes only the HTTP remote and includes its complete DCR discovery fields.
 - No client ID, client secret, API key, or provider-side application registration is required for the standard OAuth flow.
 - Each person signs in with their own Mermaid account when first using the server.
 
@@ -32,7 +32,7 @@ The provider documentation lists tools for validating and rendering Mermaid synt
 
 - Add the fixed HTTP remote from the Speakeasy catalog and keep **User identity** selected.
 - Speakeasy can discover the authorization server and use DCR. There are no credentials to copy into Speakeasy.
-- The SSE endpoint is documented and included in the catalogue, but the guide uses the provider's HTTP endpoint because Streamable HTTP is the current transport and its OAuth discovery completed.
+- The provider also documents the SSE endpoint, but it is not included in the catalogue because its discovery does not describe that endpoint. The guide uses the catalogued HTTP endpoint, whose OAuth discovery completed.
 - No vendor-specific setup wizard is needed: there are no provider-side steps before sign-in, and the generic catalog flow handles DCR.
 
 ## Provenance
@@ -48,4 +48,4 @@ The provider documentation lists tools for validating and rendering Mermaid synt
 ## Open questions and limits
 
 - No authenticated sign-in or tool call was performed. Provider documentation and read-only discovery establish the setup path without creating an OAuth client or changing provider data.
-- The SSE remote does not complete the same discovery check as the HTTP remote. It is retained because the provider currently documents it, while the guide recommends HTTP.
+- The SSE remote does not complete the same discovery check as the HTTP remote. It remains documented in this dossier and guide metadata as a vendor option, but it is not included in the catalogue or recommended setup path.

@@ -7,7 +7,7 @@
 3. Choose **From the catalog**.
 4. On the **MCP Catalog** page, enter `Mermaid Chart` in **Search MCP servers...**.
 5. Open the **Mermaid Chart** entry.
-6. Select **Add**. If **Select endpoints to include** appears, select `https://mcp.mermaid.ai/mcp` and clear `https://mcp.mermaid.ai/sse`, then select **Continue**.
+6. Select **Add**.
 7. In the **Add to Project** dialog, under **Identity**, keep **User identity** selected.
 8. Select **Add to Project**. If the button says **Continue** instead, select it, then select **Skip** on **Guardrails**.
 9. If the server is added but the row says **Added, but disabled until identity is set up**, select **Finish setup** to open the credential settings below. Otherwise, after **Added to your project** appears, select **View server**.
@@ -37,4 +37,14 @@ The first time each person uses the server, they sign in with their Mermaid acco
 
 <!-- screenshot: Sign-in > Credentials showing the Mermaid Chart credential, values redacted -->
 
-This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Mermaid Chart's MCP documentation](https://mermaid.ai/docs/ai/mcp-server).
+### Verify the connection without changes {#verify-connection-without-changes}
+
+1. Open the Mermaid Chart server's **Inspect** tab.
+2. If **Sign in to see this server's tools** appears, select **Connect account** and complete the Mermaid Chart sign-in.
+3. Confirm that the **Tools** list appears and includes a Mermaid Chart tool such as `list_mermaid_chart_projects`.
+
+Loading the list sends `tools/list` and confirms that the authenticated server returns its tools. Do not execute a create, update, render, or other tool for this check.
+
+<!-- screenshot: Inspect showing the Mermaid Chart Tools list, with account information redacted -->
+
+This guide covers setup and read-only verification only. For anything beyond it — billing, tool behavior, limits — see [Mermaid Chart's MCP documentation](https://mermaid.ai/docs/ai/mcp-server).
