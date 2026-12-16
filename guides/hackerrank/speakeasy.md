@@ -45,7 +45,7 @@ If no matching credential appears:
 
 If the server shows **Disabled**, open **Settings > General > Availability**, select **Enabled**, and select **Save**. Select **Continue** if a confirmation appears.
 
-Each person signs in with their own HackerRank for Work account the first time they use the server and completes HackerRank's authorization prompts. HackerRank states that the MCP server provides read-only access to supported resources.
+Each person signs in with their own HackerRank for Work account the first time they use the server and completes HackerRank's authorization prompts. Before granting access, review the tools HackerRank exposes to that account and confirm they match your organization's intended permissions.
 
 <!-- screenshot: Settings > Sign-in > Credentials showing the enabled HackerRank DCR credential; no credential values shown -->
 

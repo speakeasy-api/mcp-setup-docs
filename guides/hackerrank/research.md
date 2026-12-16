@@ -8,7 +8,7 @@ researched_at: "2026-12-16T05:12:30Z"
 
 ## Source ruling
 
-HackerRank's official [HackerRank MCP](https://support.hackerrank.com/articles/8039945418-hackerrank-mcp) article is the primary setup source. It establishes the hosted endpoint, HTTP transport, OAuth sign-in, limited availability, account-plan restriction, and read-only access boundary. Direct endpoint observation establishes the protected-resource and authorization-server metadata, scope, PKCE support, and dynamic client registration.
+HackerRank's official [HackerRank MCP](https://support.hackerrank.com/articles/8039945418-hackerrank-mcp) article is the primary setup source. It establishes the hosted endpoint, HTTP transport, OAuth sign-in, limited availability, account-plan restriction, and conflicting capability descriptions. Direct endpoint observation establishes the protected-resource and authorization-server metadata, scope, PKCE support, and dynamic client registration.
 
 The paired Speakeasy catalogue entry establishes the catalogue-first install path. The paired guided setup wizard establishes the recommended guided path. `doctrine/speakeasy-setup.md` establishes the Speakeasy-side flow and fixed anchors.
 
@@ -20,7 +20,7 @@ The paired Speakeasy catalogue entry establishes the catalogue-first install pat
 - **OAuth discovery:** A POST to the remote returned HTTP 401 with a Bearer challenge pointing to `https://www.hackerrank.com/.well-known/oauth-protected-resource/work/mcp`. The protected-resource metadata names `https://www.hackerrank.com/work/oauth/mcp` as the authorization server and advertises the `mcp:hrw` scope. Authorization-server metadata publishes authorization, token, and registration endpoints, supports authorization code and refresh token grants, and advertises PKCE `S256`. [Protected-resource metadata; authorization-server metadata; endpoint observation]
 - **Client registration:** Dynamic. The authorization metadata publishes `https://www.hackerrank.com/work/oauth/mcp/register` as its registration endpoint and `none` as its token endpoint authentication method. CIMD is not advertised. [Authorization-server metadata; endpoint observation]
 - **Availability:** The feature is in limited availability. A customer must contact their HackerRank account manager to request access. HackerRank MCP is unavailable with self-service subscription plans. [HackerRank MCP article]
-- **Access boundary:** HackerRank describes the server as read-only for supported HackerRank for Work resources. It cannot create, update, archive, delete, or modify resources. The article separately describes Chakra operations including inviting candidates; because that conflicts with the explicit read-only statement, this guide makes no capability claims beyond the read-only boundary and setup. [HackerRank MCP article]
+- **Capability boundary:** HackerRank's FAQ describes the server as read-only, while the same article lists Chakra operations including creating an AI interviewer and inviting candidates. Because the source conflicts, the setup guide does not make a blanket read-only claim. It limits the read-only statement to Speakeasy's connection test, which lists tools without invoking them, and directs administrators to review the tools available to their account before granting access. [HackerRank MCP article; Speakeasy setup doctrine]
 
 ## Credential flow
 
@@ -43,7 +43,7 @@ After access is enabled, Speakeasy discovers the OAuth metadata and dynamically 
 ## Open questions
 
 - HackerRank does not document the exact confirmation that limited-availability access has been enabled. The account manager must provide that confirmation.
-- The public article simultaneously calls the server read-only and describes some Chakra actions. This setup guide preserves the explicit read-only boundary and does not attempt to resolve the capability conflict.
+- The public article simultaneously calls the server read-only and describes some Chakra actions. This setup guide does not attempt to resolve the conflict; administrators must review the tools available to their account before granting access.
 
 ## Provenance
 
