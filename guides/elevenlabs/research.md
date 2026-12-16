@@ -64,7 +64,7 @@ This transclusion follows [the canonical setup doctrine](../../doctrine/speakeas
 - CIMD registration was not exercised because doing so requires a real client metadata document and user authorization. Public authorization-server metadata advertises CIMD, and all four endpoint probes completed successfully.
 - ElevenLabs does not state a minimum plan for connecting to the global endpoint. This guide does not infer one. The documented Enterprise requirement applies only to isolated data-residency environments.
 - The published documentation does not name the hosted endpoint's transport as “Streamable HTTP.” The classification comes from the official endpoints' POST-only MCP protocol behavior and successful platform discovery, not from the separate external-MCP integration page.
-- The paired catalogue entry is not yet merged. This guide and entry must merge together, with the catalogue change first if they cannot merge simultaneously.
+- The paired catalogue entry is not yet merged. This guide must merge first, followed by the catalogue change, so the guide URL exists when the entry becomes available.
 
 ## Provenance
 
