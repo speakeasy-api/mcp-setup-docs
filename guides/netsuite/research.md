@@ -13,7 +13,7 @@ researched_at: 2026-08-07T22:23:30Z
   `https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools`
 
   Replace `<accountid>` with the NetSuite account ID. The MCP Standard Tools SuiteApp documentation explicitly gives this endpoint and says it returns only the tools from that SuiteApp. The broader `/services/mcp/v1/all` endpoint returns all available custom tools in the account and is not the endpoint selected for this Guide.
-- The endpoint is account-specific, so the Metadata marks it `tenanted: true`. NetSuite documents streamable HTTP, MCP protocol version 2025-06-18, and OAuth 2.0 Authorization Code Grant with PKCE as client requirements.
+- The endpoint is account-specific, so the Metadata marks it `tenanted: true`. GRW-591 pairs this guide with a new Speakeasy catalogue entry and guided setup. The wizard collects the NetSuite account ID and combines its domain form with the fixed `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` path; it does not use the broader `/services/mcp/v1/all` endpoint. NetSuite documents streamable HTTP, MCP protocol version 2025-06-18, and OAuth 2.0 Authorization Code Grant with PKCE as client requirements.
 - Authentication is OAuth 2.0 with a manually registered **public client**. The Speakeasy AI Control Plane needs the resulting **Client ID**, but no client secret. The integration record must have **Authorization Code Grant**, **Public Client**, and the **NetSuite AI Connector Service** scope enabled, and its **Redirect URI** must equal `{{ gram.oauth.callback_url }}`. All Token-based Authentication boxes, all Client Credentials boxes (including **Client Credentials (Machine to Machine) Grant**), and the other OAuth 2.0 scope boxes (**RESTlets**, **REST Web Services**, and **SuiteAnalytics Connect**) must remain cleared.
 - The NetSuite AI Connector Service itself is not a paid feature, and Oracle describes MCP Standard Tools as a free SuiteApp. The selected path nevertheless requires the MCP Standard Tools SuiteApp. Operator validation identifies it as Bundle ID **522506**; Oracle's current public install page confirms the SuiteApp name and Marketplace install path but does not print the Bundle ID.
 - Required account configuration: **Server SuiteScript**, **OAUTH 2.0**, and **REST Web Services** enabled. The first two are required for the AI Connector Service; REST Web Services is additionally required for MCP Standard Tools.
@@ -97,14 +97,20 @@ Start from the NetSuite application while signed in as an Administrator or an ap
 
 ## Speakeasy setup
 
-Canonical source: `doctrine/speakeasy-setup.md` (gram `main` commit
-`68b3f78`), read 2026-09-30. The Speakeasy MCP Catalog result for query
-`netsuite` was **overridden-tenanted**. Independently, the account-specific
-remote has `tenanted: true`, which requires rendering only the **Hosted
-remotely** path.
+Canonical source: `doctrine/speakeasy-setup.md` (commit `68b3f78`), read
+2026-09-30. GRW-591 pairs this guide with a new Speakeasy catalogue entry and
+guided setup. The paired aicp PR was not available while this guide was
+updated. The wizard asks for the account ID and installs the account-specific
+remote by appending the fixed MCP Standard Tools path. Because the remote is
+still `tenanted: true`, the manual fallback uses **Hosted remotely** with the
+fully formed URL rather than assuming a shared catalogue endpoint.
 
 Per-guide values:
 
+- Install path: `catalog`, with **NetSuite** selected from the MCP Catalog.
+  Guided setup collects the domain-form account ID, the manually registered
+  public client's **Client ID**, and the fixed callback-backed OAuth settings.
+  The manual fallback remains available for recovery.
 - Remote URL:
   `https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools`,
   formed in {#record-account-mcp-url}.
@@ -235,4 +241,5 @@ The Writer should close with: This guide covers setup only. For anything beyond 
 - https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158081952044.html — observed 2026-09-30; official token-endpoint step. Backs the token endpoint and public-client authentication without a secret.
 - https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_160855299656.html — observed 2026-09-30; official NetSuite as OIDC Provider page. Backs the account-specific metadata URL host used for **Issuer URL**, and that the metadata requires that feature.
 - `doctrine/speakeasy-setup.md` — observed 2026-09-30; canonical Speakeasy AI Control Plane add-server, Identity section, custom identity provider labels, transitions, fixed anchors, and closing pointer.
-- Draft-guide operator notes for `netsuite` — observed 2026-08-07T22:23:30Z; not re-validated on 2026-11-13 (requires a NetSuite account and SuiteApp Marketplace access), so its date is unchanged; backs Bundle ID 522506, public-client PKCE path, scoped non-admin role decision, the then-verified **Attach Remote Identity Provider** layout (a retired surface; no longer rendered), matching Speakeasy callback requirement, and Speakeasy MCP Catalog result `overridden-tenanted` for query `netsuite`.
+- Draft-guide operator notes for `netsuite` — observed 2026-08-07T22:23:30Z; not re-validated on 2026-11-13 (requires a NetSuite account and SuiteApp Marketplace access), so its date is unchanged; backs Bundle ID 522506, public-client PKCE path, scoped non-admin role decision, the then-verified **Attach Remote Identity Provider** layout (a retired surface; no longer rendered), matching Speakeasy callback requirement, and the earlier Speakeasy MCP Catalog result `overridden-tenanted` for query `netsuite`.
+- GRW-591 — paired catalogue and guided-setup work; establishes that the wizard collects the NetSuite account ID and uses the fixed `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` path. The paired aicp PR was not available when this dossier was updated, so no URL is recorded.

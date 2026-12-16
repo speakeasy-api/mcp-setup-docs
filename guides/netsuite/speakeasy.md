@@ -1,5 +1,15 @@
 # Speakeasy setup
 
+## Guided setup (recommended) {#guided-setup}
+
+Speakeasy guides you through installing the account-specific NetSuite MCP Standard Tools server, connecting the public OAuth client, signing in, and testing the connection.
+
+In the MCP Catalog, find **NetSuite** and select **Add**. Select **User Identity**, then select **Add to Project**. If your project uses Guardrails, select **Continue** through that step. In the wizard, enter the domain-form account ID recorded in [Record the account ID and MCP URL](external.md#record-account-mcp-url), such as `123456` or `123456-sb1`. The wizard combines it with the fixed `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` path. Enter the **Client ID** from [Create the OAuth integration](external.md#create-oauth-integration), leave the client secret empty, and finish setup.
+
+The NetSuite integration must remain a public client that uses Authorization Code Grant with PKCE. Its redirect URI must exactly match `{{ gram.oauth.callback_url }}`, and `mcp` must be its only OAuth scope.
+
+## Manual setup in Speakeasy
+
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
@@ -18,7 +28,9 @@ If Speakeasy keeps the new server **Disabled** and says to finish setup in **Set
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Create a NetSuite provider for your account, add the integration's client to it, then select it on the server. In each value below, replace `<accountid>` with the domain-form account ID from the SuiteTalk URL you copied in [Record the account-specific MCP URL](external.md#record-account-mcp-url).
+Guided setup saves the account-specific endpoint and OAuth client for you. If it completed successfully, do not add the same server or credential again.
+
+For manual setup or recovery, create a NetSuite provider for your account, add the integration's client to it, then select it on the server. In each value below, replace `<accountid>` with the domain-form account ID from the SuiteTalk URL you copied in [Record the account ID and MCP URL](external.md#record-account-mcp-url).
 
 1. Open the server's **Settings** and find the **Identity** section.
 2. Select **User Identity**.
