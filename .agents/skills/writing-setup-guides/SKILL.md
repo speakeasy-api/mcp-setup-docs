@@ -61,6 +61,18 @@ observed date. Anchors are minted here and nowhere else.
 For a revalidation ticket, recheck each source, update observed dates, and
 change facts only where the source changed.
 
+Open the vendor's current page for every console path the guide gives (menu,
+page, setting) and confirm it on the observed date. Don't carry a path over
+from the existing guide, another guide or memory. Vendors move settings, and
+a stale path is the usual cause of a step readers can't follow.
+
+When a source contradicts itself or another source (for example a FAQ that
+says access is read-only while the same page lists tools that invite users),
+record the contradiction in the Dossier and settle the fact from the most
+specific evidence: a tool list or API reference beats a summary claim. If you
+can't settle it, the Dossier states what is known and the guide must not
+claim either side.
+
 ## 4. Write (`external.md`, `speakeasy.md`)
 
 Follow `doctrine/roles/writer.md` with the persona in
@@ -80,6 +92,12 @@ consistent with the install path. Say in the PR that it merges alongside the
 aicp entry PR, since it points readers at an entry that doesn't exist until
 then.
 
+With a catalogue entry (existing or in a paired aicp PR), the guide offers
+exactly the endpoints in the entry's `remotes` and the same sign-in path. Don't
+ask readers to choose between endpoints the catalogue doesn't offer. If the
+vendor documents more, say which one the catalogue uses. If the guide and
+entry disagree, fix the side that's wrong or flag it on both PRs.
+
 When the guide has a Guided setup section, its PR description must link the
 paired aicp wizard PR (not just the entry PR) and tell reviewers to merge the
 two together, or the wizard PR first. Merged on its own, the guide sends
@@ -95,6 +113,11 @@ find:
   against the Dossier and metadata.
 - `doctrine/roles/review.md`: can the persona finish first connection cold,
   using only the guide?
+
+Then check three things the passes can miss: every console path was
+confirmed on the current vendor page, every contradiction the Dossier records
+is settled or left unclaimed in `external.md` and `speakeasy.md`, and the
+endpoints and sign-in path match the catalogue entry.
 
 If you believe a finding is wrong, say so in the PR with a one-line reason
 instead of dropping it silently.
