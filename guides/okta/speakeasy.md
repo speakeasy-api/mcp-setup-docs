@@ -44,6 +44,6 @@ If the correct issuer is missing:
 
 ## Troubleshoot sign-in and tool access
 
-- If the server is unreachable, check the org hostname, the `/mcp` path, and the enabled Okta features.
+- If the server is unreachable, check the org hostname and the `/mcp` path, and confirm with your Okta account team that Managed MCP Server is enabled for the org.
 - If the user can’t sign in, confirm the app is in that same org, the connecting user is assigned, and the registered redirect URI matches Speakeasy’s callback. Verify Authorization Code and PKCE and that the credentials match the app type.
-- If tools are missing or return a permissions error, confirm the relevant features, app scope grants, granted token scopes, and the user’s Okta permissions. After changing scope grants, sign in again so Okta can issue a token with the updated scopes. Then test again. [Okta’s tool and scope reference](https://help.okta.com/mcp/en-us/content/topics/mcpserver/scope-based-tool-loading.htm).
+- If tools are missing or return a permissions error, confirm the app scope grants, granted token scopes, and the user’s Okta permissions. After changing scope grants, sign in again so Okta can issue a token with the updated scopes. Then test again. [Okta’s tool and scope reference](https://help.okta.com/mcp/en-us/content/topics/mcpserver/scope-based-tool-loading.htm).
