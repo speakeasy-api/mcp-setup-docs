@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: google-slides
-researched_at: 2026-07-29T21:55:52Z
+researched_at: 2026-12-16T00:00:00Z
 ---
 
 # Google Slides — Research Dossier
@@ -14,13 +14,10 @@ researched_at: 2026-07-29T21:55:52Z
   `Accept: application/json, text/event-stream`) returned HTTP 200
   unauthenticated and protocol version `2025-06-18` on
   `2026-09-30T21:25:42Z`.
-- Launch stage: Developer Preview, announced in Google's July 13, 2026
-  Workspace developer release notes. Re-verified `2026-09-30`: the Slides
-  setup page's banner reads "Developer Preview: Available as part of the
-  Google Workspace Developer Preview Program" and its first prerequisite is
-  "Membership in the Google Workspace Developer Preview Program". The
-  earlier note that no enrollment was documented is superseded; see
-  {#join-developer-preview}.
+- Launch stage: Generally Available. Google's November 24, 2026 release
+  notes announce general availability and say rollout can take up to 10 days.
+  The current Slides setup page no longer requires membership in the Google
+  Workspace Developer Preview Program.
 - Enable **Google Slides API** (`slides.googleapis.com`) and
   **Google Slides MCP API** (`slidesmcp.googleapis.com`) in one Google Cloud
   project.
@@ -28,8 +25,9 @@ researched_at: 2026-07-29T21:55:52Z
   **Web application** client, **Client ID**, and **Client secret**. Google
   remote MCP servers do not support Dynamic Client Registration or OAuth
   Client ID Metadata Documents.
-- Each connecting principal needs **MCP Tool User** (`roles/mcp.toolUser`) on
-  the project and access to the intended presentations.
+- Each connecting principal needs access to the intended presentations. The
+  current Google MCP authentication guide explicitly says non-Google Cloud MCP
+  servers do not require **MCP Tool User** (`roles/mcp.toolUser`).
 - Google's Slides setup page requires these scopes:
   - `https://www.googleapis.com/auth/drive.readonly`
   - `https://www.googleapis.com/auth/drive.file`
@@ -59,10 +57,9 @@ researched_at: 2026-07-29T21:55:52Z
 
 ## Credential flow
 
-An administrator uses one Google Cloud project for API enablement, IAM grants,
-the OAuth consent screen, and the OAuth client. They need permission to enable
-services, grant project roles, configure Google Auth platform, and create OAuth
-credentials.
+An administrator uses one Google Cloud project for API enablement, the OAuth
+consent screen, and the OAuth client. They need permission to enable services,
+configure Google Auth platform, and create OAuth credentials.
 
 Create a **Web application** OAuth client. Enter
 `{{ gram.oauth.callback_url }}` directly under **Authorized redirect URIs**.
@@ -80,34 +77,6 @@ with the Google Account whose Slides permissions should apply.
 
 ## Console walkthrough
 
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-Source: `https://developers.google.com/workspace/preview` and the Slides setup
-page's Prerequisites, observed `2026-09-30T21:25:42Z`. Same flow as the
-Google Calendar guide's {#join-developer-preview}.
-
-- Skip when Google has already registered the project in the program.
-- Open Google's **Google Workspace Developer Preview Program** page and review
-  the **Developer Preview Program Terms** with the organization's application
-  or security owner.
-- Click **Apply to join the Developer Preview Program**. In the current
-  application form, provide the requested Google Workspace account and Google
-  Cloud project information, agree to the terms only with organizational
-  approval, and submit the form. Google does not publish the form's exact
-  field labels on the program page.
-- The submitted email must accept being added to Google Groups; Google adds
-  the verified account to the program's Google Group, then registers the Cloud
-  project.
-- Wait for the final confirmation at the registered email address. Google
-  says the process should be done within a couple of days.
-- Then sign in at `https://console.cloud.google.com` and use the console
-  toolbar's resource selector to select the registered project; keep it
-  selected throughout the Google Cloud steps.
-- Values entered: organization-specific Workspace account and Cloud project
-  information. Values copied: none.
-- Screenshot note: the program page with **Apply to join the Developer
-  Preview Program**.
-
 ### Enable the Google Slides APIs {#enable-google-slides-apis}
 
 - Open **APIs & Services** > **API Library**.
@@ -117,25 +86,8 @@ Google Calendar guide's {#join-developer-preview}.
   click **Enable**.
 - The administrator needs `serviceusage.services.enable`, normally through
   **Service Usage Admin** or **Owner**.
-- Next, open the project's **IAM** page.
 - Values entered: the two API names. Values copied: none.
 - Screenshot note: **Google Slides MCP API** showing its enabled state.
-
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-- Go to `https://console.cloud.google.com/iam-admin/iam` and confirm the same
-  project is selected.
-- Click **Grant access**.
-- In **New principals**, enter a connecting user's Google Account email.
-- Click **Select a role**, search for `MCP Tool User`, select
-  **MCP Tool User**, and click **Save**.
-- Repeat for each connecting user. Google's IAM procedure names
-  **Project IAM Admin** as the role required to grant project roles.
-- Next, open **Google Auth platform** > **Branding**.
-- Values entered: connecting-user emails and **MCP Tool User**. Values copied:
-  none.
-- Screenshot note: **Grant access** with **New principals** and
-  **MCP Tool User** visible.
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
@@ -259,9 +211,8 @@ Per-guide values:
   configure.
 - Redirect URI: not displayed on the Identity section; {#create-oauth-client}
   registers `{{ gram.oauth.callback_url }}`.
-- First connection: an account with **MCP Tool User** ({#grant-mcp-tool-user})
-  and access to the presentations; an External app in **Testing** also needs
-  the account under **Test users**.
+- First connection: an account with access to the presentations; an External
+  app in **Testing** also needs the account under **Test users**.
 - Screenshot notes: **New remote MCP server** after **Verify connectivity**
   with **User Identity** selected; **Settings > Identity** with the Google
   provider and **Manual**, credentials redacted.
@@ -351,3 +302,35 @@ Re-observed at `2026-09-30T21:25:42Z`:
   entry.
 - `doctrine/speakeasy-setup.md` (gram `68b3f78`) — Hosted remotely, Identity
   section, Manual registration, and Server Availability.
+
+Re-observed at `2026-12-16T00:00:00Z`:
+
+- `https://developers.google.com/workspace/slides/api/guides/configure-mcp-server`
+  — the server is now generally available; Developer Preview enrollment and
+  the MCP Tool User grant are no longer part of setup. APIs, OAuth consent,
+  four scopes, agentic Web client, and `/mcp/v1` remain applicable.
+- `https://developers.google.com/workspace/guides/configure-mcp-servers` —
+  Slides is listed among the generally available Workspace MCP servers; the
+  multi-user setup still uses API enablement, OAuth consent, and a Web client.
+- `https://developers.google.com/workspace/guides/configure-oauth-consent` —
+  audience, test-user, and Data Access guidance remains applicable.
+- `https://developers.google.com/workspace/slides/api/scopes` — the four scope
+  classifications used by this guide are unchanged.
+- `https://developers.google.com/workspace/guides/configure-mcp-security` —
+  prompt and response screening guidance remains applicable.
+- `https://developers.google.com/workspace/release-notes` — the November 24,
+  2026 entry announces general availability and the `/mcp/v1self` fallback.
+- `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers` —
+  manual Web client registration and one-time secret guidance remains; it now
+  explicitly says non-Google Cloud MCP servers don't require MCP Tool User.
+- `https://cloud.google.com/service-usage/docs/enable-disable` — API Library
+  enablement labels and permissions remain applicable.
+- `https://docs.cloud.google.com/iam/docs/grant-role-console` — rechecked, but
+  no longer used because the Slides setup no longer requires an IAM role grant.
+- `https://support.google.com/cloud/answer/15549945` — Internal, External,
+  Testing, test-user cap, and authorization-expiry guidance is unchanged.
+- `https://support.google.com/cloud/answer/15549135` — Data Access labels and
+  manual scope entry remain applicable.
+- `https://support.google.com/a/answer/7281227?hl=en` — Admin console path,
+  app-access settings, high-risk scope list, and propagation timing remain
+  applicable.

@@ -22,12 +22,10 @@ credential_setup:
             - external.md#create-oauth-client
             - external.md#copy-oauth-credentials
   requirements:
-    - id: developer-preview
-      description: Google has registered the Google Cloud project in the Google Workspace Developer Preview Program, and the applicant's email accepts being added to the program's Google Group
     - id: google-cloud-project
-      description: A Google Cloud project where an administrator can enable the Google Slides API and Google Slides MCP API, grant project IAM roles, configure Google Auth platform, and create OAuth credentials
+      description: A Google Cloud project where an administrator can enable the Google Slides API and Google Slides MCP API, configure Google Auth platform, and create OAuth credentials
     - id: connecting-user-access
-      description: Each connecting user has MCP Tool User on the project and access to the intended Google Slides presentations
+      description: Each connecting user can authorize the OAuth app and has access to the intended Google Slides presentations
     - id: workspace-api-access
       description: When organizational API controls restrict high-risk Drive and Slides scopes or unconfigured apps, a Google Workspace Service Settings administrator can allow the OAuth client
     - id: prompt-injection-screening
@@ -46,7 +44,7 @@ remotes:
         locator: https://developers.google.com/workspace/slides/api/guides/configure-mcp-server
         name: Configure the Slides MCP server
         classification: official
-        observed_at: "2026-09-30T21:25:42Z"
+        observed_at: "2026-12-16T00:00:00Z"
       - source: endpoint-observation
         locator: https://slidesmcp.googleapis.com/mcp/v1
         name: Google Slides MCP endpoint
@@ -69,67 +67,62 @@ provenance:
     locator: https://developers.google.com/workspace/slides/api/guides/configure-mcp-server
     name: Configure the Slides MCP server
     classification: official
-    observed_at: "2026-09-30T21:25:42Z"
-  - source: provider-documentation
-    locator: https://developers.google.com/workspace/preview
-    name: Google Workspace Developer Preview Program
-    classification: official
-    observed_at: "2026-09-30T21:25:42Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-mcp-servers
     name: Configure the Google Workspace MCP servers
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-oauth-consent
     name: Configure the OAuth consent screen and choose scopes
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/slides/api/scopes
     name: Choose Google Slides API scopes
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-mcp-security
     name: Configure security for Google Workspace MCP servers
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/release-notes
     name: Google Workspace developer release notes
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers
     name: Set up authentication to Google and Google Cloud MCP servers
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://cloud.google.com/service-usage/docs/enable-disable
     name: Enable and disable services
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/iam/docs/grant-role-console
     name: Grant an IAM role by using the Google Cloud console
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549945
     name: Manage App Audience
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549135
     name: Manage App Data Access
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://support.google.com/a/answer/7281227?hl=en
     name: Control which apps access Google Workspace data
     classification: official
-    observed_at: "2026-07-29T21:55:52Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: endpoint-observation
     locator: https://slidesmcp.googleapis.com/mcp/v1
     name: Google Slides MCP endpoint

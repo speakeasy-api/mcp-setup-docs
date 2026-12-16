@@ -44,7 +44,7 @@ Turn the server on:
 1. Open **Settings > Danger Zone > Server Availability**.
 2. Turn on the switch (**Enable MCP server**) so it shows **Enabled**.
 
-At first connection, complete Google's browser authorization with an account granted **MCP Tool User** in [Grant MCP Tool User access](external.md#grant-mcp-tool-user) and access to the intended presentations. An **External** app in **Testing** also requires that account under **Test users**.
+At first connection, complete Google's browser authorization with an account that can access the intended presentations. An **External** app in **Testing** also requires that account under **Test users**.
 
 <!-- screenshot: Settings > Identity with User Identity, the Google provider, and Manual selected; credentials redacted -->
 
