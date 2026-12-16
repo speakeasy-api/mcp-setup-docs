@@ -4,6 +4,8 @@ slug: netsuite
 title: NetSuite
 summary: Connect the account-specific NetSuite AI Connector Service with MCP Standard Tools and a scoped public OAuth client.
 speakeasy_add_server: catalog
+aliases:
+  - com.netsuite/mcp
 credential_setup:
   options:
     - id: oauth-public-client
@@ -29,7 +31,7 @@ documentation:
   speakeasy: speakeasy.md
 remotes:
   - id: mcp-standard-tools
-    url: "https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools"
+    url: "https://{account-id}.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools"
     transport: streamable-http
     tenanted: true
     authentication:
