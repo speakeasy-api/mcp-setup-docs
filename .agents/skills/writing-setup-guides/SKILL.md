@@ -119,7 +119,12 @@ In the description, list:
   use it. Include only public-safe URLs; use a safe bare ticket ID or a
   neutral label and a sanitised summary or reason for sensitive sources;
 - open questions a person must answer (with why public docs could not);
-- disputed review findings, if any.
+- disputed review findings, if any;
+- with a paired aicp PR, a link to it and the URL this guide will publish at,
+  `https://www.speakeasy.com/docs/ai-control-plane/guides/<slug>`. The aicp
+  entry links that URL, which returns 404 until this PR merges and the docs
+  site rebuilds, so the two merge together. Comment `/preview-docs` (see
+  `docs/pr-previews.md`) if you can, and put the preview link in both PRs.
 
 When review comments arrive, apply them through the same passes: a fact
 change starts in `research.md`, then flows to the setup files.
