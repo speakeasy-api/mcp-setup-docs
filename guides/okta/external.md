@@ -6,8 +6,7 @@ setup_version: 1
 
 You’ll need:
 
-- An Okta subscription eligible for Managed MCP Server, currently an Early Access feature.
-- A super admin who can enable it in the org you want to connect.
+- An Okta org where your Okta account team has enabled Managed MCP Server. This Early Access feature requires an eligible subscription.
 - Permission to configure an OIDC app and grant its API scopes in that org.
 
 Each person connects using their own Okta account.
@@ -19,14 +18,11 @@ Each person connects using their own Okta account.
 
 ### Enable Okta Managed MCP Server {#enable-okta-mcp}
 
-1. Sign in to the target org’s Okta Admin Console.
-2. Open **Settings > Features**. Enable **Core Identity** for users, groups, apps, policies, devices, and logs, or **Identity Governance** for access requests, reviews, entitlements, and resource ownership. Enable both if you need both sets of tools.
-3. Record the public org URL, such as `https://example.okta.com`. Use the org host ending in `okta.com`, `oktapreview.com`, or `okta-emea.com`. Speakeasy guided setup uses these public org domains.
-4. Append `/mcp` to the org URL for the MCP server URL.
+1. Contact your Okta account team and ask them to turn on Okta Managed MCP Server for the org you want to connect. Okta documents the server as an Early Access feature that requires an eligible subscription. See [Okta Managed MCP Server overview](https://help.okta.com/mcp/en-us/content/topics/mcpserver/mcpserver.htm).
+2. Record the public org URL, such as `https://example.okta.com`. Use the org host ending in `okta.com`, `oktapreview.com`, or `okta-emea.com`. Speakeasy guided setup uses these public org domains.
+3. Append `/mcp` to the org URL for the MCP server URL. This matches [Okta’s documented endpoint format](https://help.okta.com/mcp/en-us/content/topics/mcpserver/mcp-client-configuration-overview.htm).
 
-If a feature is missing, confirm the subscription and org with your Okta admin. See [Okta’s guide to enabling Early Access features](https://help.okta.com/oie/en-us/content/Topics/security/manage-ea-and-beta-features.htm).
-
-<!-- screenshot: Okta Settings > Features with the available Managed MCP Server options visible -->
+<!-- screenshot-exception: this is an account-team enablement handoff, not a documented console UI -->
 
 ### Configure an OIDC app {#configure-oidc-app}
 
