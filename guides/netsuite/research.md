@@ -13,7 +13,7 @@ researched_at: 2026-08-07T22:23:30Z
   `https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools`
 
   Replace `<accountid>` with the NetSuite account ID. The MCP Standard Tools SuiteApp documentation explicitly gives this endpoint and says it returns only the tools from that SuiteApp. The broader `/services/mcp/v1/all` endpoint returns all available custom tools in the account and is not the endpoint selected for this Guide.
-- The endpoint is account-specific, so the Metadata marks it `tenanted: true`. NetSuite documents streamable HTTP, MCP protocol version 2025-06-18, and OAuth 2.0 Authorization Code Grant with PKCE as client requirements.
+- The endpoint is account-specific, so the Metadata marks it `tenanted: true`. GRW-591 pairs this guide with a new Speakeasy catalogue entry and guided setup. The wizard collects the NetSuite account ID and combines its domain form with the fixed `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` path; it does not use the broader `/services/mcp/v1/all` endpoint. NetSuite documents streamable HTTP, MCP protocol version 2025-06-18, and OAuth 2.0 Authorization Code Grant with PKCE as client requirements.
 - Authentication is OAuth 2.0 with a manually registered **public client**. The Speakeasy AI Control Plane needs the resulting **Client ID**, but no client secret. The integration record must have **Authorization Code Grant**, **Public Client**, and the **NetSuite AI Connector Service** scope enabled, and its **Redirect URI** must equal `{{ gram.oauth.callback_url }}`. All Token-based Authentication boxes, all Client Credentials boxes (including **Client Credentials (Machine to Machine) Grant**), and the other OAuth 2.0 scope boxes (**RESTlets**, **REST Web Services**, and **SuiteAnalytics Connect**) must remain cleared.
 - The NetSuite AI Connector Service itself is not a paid feature, and Oracle describes MCP Standard Tools as a free SuiteApp. The selected path nevertheless requires the MCP Standard Tools SuiteApp. Operator validation identifies it as Bundle ID **522506**; Oracle's current public install page confirms the SuiteApp name and Marketplace install path but does not print the Bundle ID.
 - Required account configuration: **Server SuiteScript**, **OAUTH 2.0**, and **REST Web Services** enabled. The first two are required for the AI Connector Service; REST Web Services is additionally required for MCP Standard Tools.
@@ -23,7 +23,7 @@ researched_at: 2026-08-07T22:23:30Z
 
 ## Credential flow
 
-An administrator enables the required SuiteCloud features, installs MCP Standard Tools, prepares a least-privilege non-Administrator role, finds the account ID, and manually creates an OAuth 2.0 integration record. The integration record is a public client: NetSuite issues a **Client ID**, while the Speakeasy AI Control Plane does not need the displayed client secret. Enter `{{ gram.oauth.callback_url }}` directly in NetSuite's **Redirect URI** field. Later, the Speakeasy **Add Client** form on the custom identity provider displays the resolved **Redirect URI**; confirm that it matches the callback registered in NetSuite.
+An administrator enables the required SuiteCloud features, installs MCP Standard Tools, prepares a least-privilege non-Administrator role, finds the account ID, and manually creates an OAuth 2.0 integration record. The integration record is a public client: NetSuite issues a **Client ID**, while the Speakeasy AI Control Plane does not need the displayed client secret. Enter `{{ gram.oauth.callback_url }}` directly in NetSuite's **Redirect URI** field. Later, the Speakeasy **Add credential** form displays the resolved **Redirect URI** for the manual client; confirm that it matches the callback registered in NetSuite.
 
 The MCP endpoint embeds the account ID. Oracle's MCP connection page says an Administrator can provide this account-specific URL. Oracle's account-domain page places account-specific URLs at **Setup > Company > Company Information > Company URLs**, says not to construct an account-specific domain yourself, and says the correct URL for each service is listed on that subtab. Oracle's screenshots of that subtab show a **SuiteTalk (SOAP and REST web services)** row whose value is `https://123456.suitetalk.api.netsuite.com` (production) or `https://123456-sb1.suitetalk.api.netsuite.com` (sandbox): exactly the host of the documented MCP endpoint. There is no MCP-specific row, so the endpoint is the copied SuiteTalk URL plus the fixed path `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools`. Sandbox and Release Preview account IDs are normalized in hostnames (underscores become hyphens and letters become lowercase), and the listed URL already carries that form.
 
@@ -97,14 +97,20 @@ Start from the NetSuite application while signed in as an Administrator or an ap
 
 ## Speakeasy setup
 
-Canonical source: `doctrine/speakeasy-setup.md` (gram `main` commit
-`68b3f78`), read 2026-09-30. The Speakeasy MCP Catalog result for query
-`netsuite` was **overridden-tenanted**. Independently, the account-specific
-remote has `tenanted: true`, which requires rendering only the **Hosted
-remotely** path.
+Canonical source: `doctrine/speakeasy-setup.md` (commit `68b3f78`), read
+2026-09-30. GRW-591 pairs this guide with a new Speakeasy catalogue entry and
+guided setup. The paired aicp PR was not available while this guide was
+updated. The wizard asks for the account ID and installs the account-specific
+remote by appending the fixed MCP Standard Tools path. Because the remote is
+still `tenanted: true`, the manual fallback uses **Hosted remotely** with the
+fully formed URL rather than assuming a shared catalogue endpoint.
 
 Per-guide values:
 
+- Install path: `catalog`, with **NetSuite** selected from the MCP Catalog.
+  Guided setup collects the domain-form account ID, the manually registered
+  public client's **Client ID**, and the fixed callback-backed OAuth settings.
+  The manual fallback remains available for recovery.
 - Remote URL:
   `https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools`,
   formed in {#record-account-mcp-url}.
@@ -117,14 +123,13 @@ Per-guide values:
   metadata. Whether the create form preselects **User Identity** is unknown,
   so the guide tells the reader to select it.
 - PRM issuer: unknown (see probe). Treat discovery as unavailable and render
-  the custom identity provider route.
+  the custom **Authorization Server** route.
 - CIMD/DCR: unknown for the MCP resource. NetSuite integration records carry a
   **Dynamic Client Registration** checkbox and Oracle says an integration
   record is created automatically on first connection from Claude, which
   suggests DCR exists; this guide keeps DCR cleared and uses the manual
   public client.
-- Custom provider values (New Remote Identity Provider), `<accountid>` in
-  domain form:
+- Custom Authorization Server values, `<accountid>` in domain form:
   - **Issuer URL**: `https://<accountid>.suitetalk.api.netsuite.com`. Oracle
     documents the account's OIDC metadata at
     `https://<accountid>.suitetalk.api.netsuite.com/.well-known/openid-configuration`
@@ -139,18 +144,19 @@ Per-guide values:
     `client_id` in the body with PKCE and no secret).
   - **Discover** is not used: the OIDC metadata exists only when the NetSuite
     as OIDC Provider feature is enabled.
-- Registration choice: a **Manual** client created under the custom
-  provider's **Add Client** (**Client Type** **Manual**, **Client ID**,
-  **Client Secret (optional)** left empty, **Scope (override)** `mcp`,
-  confirm **Redirect URI**), then **Existing client** on the server's
-  **Settings > Identity**.
+- Registration choice: under **Settings > Sign-in > Credentials**, add an
+  **Each person's own account** credential using **New from scratch**. Select
+  or create the account's **Authorization Server**, choose **Client type**
+  **Manual**, enter the **Client ID**, leave **Client Secret (optional)**
+  empty, set **Token endpoint auth method** to `none`, enter only `mcp` under
+  **Scopes**, confirm **Redirect URI**, and select **Add credential**.
 - Scope string: `mcp`. Oracle lists `mcp` as the scope value for the NetSuite
   AI Connector Service and says it can only be used on its own (scopes are
   otherwise space-separated). There is no PRM scope list to fall back on, so
   the scope must be entered.
-- Server Availability: when creation left the server **Disabled**, finish
-  with **Settings > Danger Zone > Server Availability** → **Enable MCP
-  server**.
+- Server availability: when creation left the server **Disabled**, finish
+  with **Settings > General > Availability** → **Enabled** → **Save**, then
+  select **Continue** if prompted.
 - Further reading:
   `https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html`
 
@@ -168,28 +174,27 @@ Identity**, leave **Guardrails** off, and click **Save**.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-In **Settings > Identity**, select **User Identity**, open **Choose an
-identity provider**, and click **Create a custom identity provider** (opens
-**Remote Identity Providers**). Click **New Remote Identity Provider**, enter
-the **Issuer URL**, **Authorization Endpoint**, and **Token Endpoint** above,
-keep the derived **Slug**, and click **Create**. On the provider, click **Add
-Client**: **Client Type** **Manual**, the **Client ID** from
-{#create-oauth-integration}, leave **Client Secret (optional)** empty, enter
-`mcp` in **Scope (override)**, confirm **Redirect URI** matches
-`{{ gram.oauth.callback_url }}`, and click **Create**. Back in the server's
-**Settings > Identity**, select that provider, choose **Existing client**,
-pick the client under **Client**, and click **Save** (confirm with **Save
-changes** when asked). Then turn on **Enable MCP server** under **Settings >
-Danger Zone > Server Availability**.
+Open **Settings > Sign-in > Credentials**. Keep or turn on a matching
+credential; otherwise select **Add credential**, choose **Each person's own
+account**, and choose **New from scratch**. Select the account's
+**Authorization Server**. If it does not exist, open **Authorization Servers**
+and create one with the **Issuer URL**, **Authorization Endpoint**, and **Token
+endpoint** above, then return and select it. Choose **Client type** **Manual**,
+enter the **Client ID** from {#create-oauth-integration}, leave **Client Secret
+(optional)** empty, set **Token endpoint auth method** to `none`, enter only
+`mcp` under **Scopes**, confirm **Redirect URI** matches
+`{{ gram.oauth.callback_url }}`, and select **Add credential**. Then choose
+**Enabled** under **Settings > General > Availability**, select **Save**, and
+select **Continue** if prompted.
 
 When a person first requests access, they complete NetSuite's browser sign-in
 with the intended scoped non-Administrator role, review the allow/deny
 prompt, and allow access only after reviewing the organization's
 data-sharing controls.
 
-- Screenshot note: capture **New Remote Identity Provider** with the NetSuite
-  issuer and endpoints (account ID redacted), and **Settings > Identity** with
-  the provider and **Existing client** selected.
+- Screenshot note: capture **Settings > Sign-in > Credentials** while adding
+  the per-person NetSuite credential with its account-specific **Authorization
+  Server** and **Manual** client selected; redact the account ID and Client ID.
 
 The Writer should close with: This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [NetSuite's MCP documentation](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html).
 
@@ -198,9 +203,9 @@ The Writer should close with: This guide covers setup only. For anything beyond 
 - Oracle's current public Marketplace installation page names **MCP Standard Tools** but does not expose Bundle ID **522506** in its text (re-checked 2026-11-13; no other first-party public source found). The ID comes from operator validation; confirm it against the authenticated SuiteApp Marketplace listing during screenshot capture.
 - Oracle documents the account-ID endpoint template and the **Company URLs** subtab, whose screenshots show a **SuiteTalk (SOAP and REST web services)** row with the endpoint's host. There is no dedicated MCP URL row, so the Guide has the reader copy the SuiteTalk URL and append the documented fixed path.
 - Oracle does not publish the control used to reset lost credentials on an OAuth 2.0-only integration record. Its labelled **Reset Credentials** procedure is documented for token-based authentication records only. The Guide names no reset control: it offers creating a new integration record (a separate record, not a reset) or asking the NetSuite administrator to reset the original record. An operator with a NetSuite account should confirm what reset control, if any, an OAuth 2.0-only record shows.
-- Speakeasy setup: `doctrine/speakeasy-setup.md` has not changed since 2026-09-30. On 2026-11-13, the Speakeasy dashboard source (gram `main` commit `af2eebf`) no longer contains the **Create a custom identity provider** or **New Remote Identity Provider** labels. The server's **Settings > Identity** section now selects or creates the provider inline through an **Authorization server** control with an inline **Issuer URL**. The **Connect your credentials** steps follow the canonical doctrine and may no longer match the live dashboard. This needs a doctrine-level refresh shared by every custom-provider Guide, so it was not changed here.
+- Speakeasy setup: the current dashboard source was checked while addressing PR review. Manual recovery now follows **Settings > Sign-in > Credentials > Add credential**, the **Authorization Servers** page, and the current manual-client and availability labels. The shared doctrine may still need a separate refresh for other custom-provider Guides.
 - Oracle does not publish, on the reviewed MCP setup and SuiteApp installation pages, the exact MCP Standard Tools folder path in the File Cabinet or the role-form control used to grant folder access. If File Cabinet restrictions are in use, obtain those account-specific details from the NetSuite owner.
-- Oracle does not publish, on the reviewed MCP setup pages, whether this MCP endpoint exposes protected-resource metadata usable by Speakeasy discovery, and no account was available to probe it. The Speakeasy path therefore uses a custom identity provider. An operator with a NetSuite account should probe the remote (401 with or without `resource_metadata`), record the PRM issuer and whether it advertises DCR or CIMD, and confirm the **Issuer URL** value. If the PRM advertises working DCR, creation may auto-register its own client, and the guide should be re-rendered for that path.
+- Oracle does not publish, on the reviewed MCP setup pages, whether this MCP endpoint exposes protected-resource metadata usable by Speakeasy discovery, and no account was available to probe it. The Speakeasy path therefore uses a custom Authorization Server. An operator with a NetSuite account should probe the remote (401 with or without `resource_metadata`), record the PRM issuer and whether it advertises DCR or CIMD, and confirm the **Issuer URL** value. If the PRM advertises working DCR, creation may auto-register its own client, and the guide should be re-rendered for that path.
 
 ## Provenance
 
@@ -235,4 +240,5 @@ The Writer should close with: This guide covers setup only. For anything beyond 
 - https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158081952044.html — observed 2026-09-30; official token-endpoint step. Backs the token endpoint and public-client authentication without a secret.
 - https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_160855299656.html — observed 2026-09-30; official NetSuite as OIDC Provider page. Backs the account-specific metadata URL host used for **Issuer URL**, and that the metadata requires that feature.
 - `doctrine/speakeasy-setup.md` — observed 2026-09-30; canonical Speakeasy AI Control Plane add-server, Identity section, custom identity provider labels, transitions, fixed anchors, and closing pointer.
-- Draft-guide operator notes for `netsuite` — observed 2026-08-07T22:23:30Z; not re-validated on 2026-11-13 (requires a NetSuite account and SuiteApp Marketplace access), so its date is unchanged; backs Bundle ID 522506, public-client PKCE path, scoped non-admin role decision, the then-verified **Attach Remote Identity Provider** layout (a retired surface; no longer rendered), matching Speakeasy callback requirement, and Speakeasy MCP Catalog result `overridden-tenanted` for query `netsuite`.
+- Draft-guide operator notes for `netsuite` — observed 2026-08-07T22:23:30Z; not re-validated on 2026-11-13 (requires a NetSuite account and SuiteApp Marketplace access), so its date is unchanged; backs Bundle ID 522506, public-client PKCE path, scoped non-admin role decision, the then-verified **Attach Remote Identity Provider** layout (a retired surface; no longer rendered), matching Speakeasy callback requirement, and the earlier Speakeasy MCP Catalog result `overridden-tenanted` for query `netsuite`.
+- GRW-591 and https://github.com/speakeasy-api/aicp/pull/825 — paired catalogue and guided-setup work; establishes that the wizard collects the NetSuite account ID and uses the fixed `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` path.

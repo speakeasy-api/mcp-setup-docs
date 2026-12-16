@@ -3,7 +3,7 @@ schema_version: 1
 slug: netsuite
 title: NetSuite
 summary: Connect the account-specific NetSuite AI Connector Service with MCP Standard Tools and a scoped public OAuth client.
-speakeasy_add_server: custom-remote
+speakeasy_add_server: catalog
 credential_setup:
   options:
     - id: oauth-public-client

@@ -47,19 +47,20 @@ Sign in to the NetSuite application as an Administrator or delegated administrat
 
 <!-- screenshot: the role's Permissions > Setup list showing the three required permissions and the non-Administrator role name; redact user and account-specific data -->
 
-### Record the account-specific MCP URL {#record-account-mcp-url}
+### Record the account ID and MCP URL {#record-account-mcp-url}
 
 1. Go to **Setup > Company > Company Information**.
 2. Click the **Company URLs** subtab.
 3. Copy the URL under **SuiteTalk (SOAP and REST web services)**, for example `https://123456.suitetalk.api.netsuite.com`. Use the URL exactly as listed rather than typing the domain yourself. If you cannot see this subtab, obtain the SuiteTalk URL from your NetSuite owner.
-4. Add `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` to the end of the copied URL. The completed endpoint has this form:
+4. Record the account ID from the copied host. It is the part before `.suitetalk.api.netsuite.com`, such as `123456` or `123456-sb1`. Guided setup asks for this domain-form value.
+5. Add `/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools` to the end of the copied URL. The completed endpoint has this form:
 
    ```text
    https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools
    ```
 
    The copied host already contains the account ID in domain form. For a sandbox or Release Preview account, the account ID `123456_SB1` appears as `123456-sb1`.
-5. Keep the completed endpoint for **MCP server URL** in the Speakeasy AI Control Plane.
+6. Keep both the account ID and completed endpoint. Guided setup uses the account ID; the manual fallback uses the completed **MCP server URL**.
 
 <!-- screenshot: Company Information > Company URLs subtab with the SuiteTalk (SOAP and REST web services) URL visible; redact unrelated URLs and account data. The final MCP path is the copied SuiteTalk URL plus Oracle's documented fixed suffix; there is no MCP-specific row. -->
 
