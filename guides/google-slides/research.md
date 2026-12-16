@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: google-slides
-researched_at: 2026-12-16T00:00:00Z
+researched_at: 2026-12-16T23:42:27Z
 ---
 
 # Google Slides — Research Dossier
@@ -303,7 +303,7 @@ Re-observed at `2026-09-30T21:25:42Z`:
 - `doctrine/speakeasy-setup.md` (gram `68b3f78`) — Hosted remotely, Identity
   section, Manual registration, and Server Availability.
 
-Re-observed at `2026-12-16T00:00:00Z`:
+Re-observed at `2026-12-16T23:42:27Z`:
 
 - `https://developers.google.com/workspace/slides/api/guides/configure-mcp-server`
   — the server is now generally available; Developer Preview enrollment and
