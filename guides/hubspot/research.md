@@ -246,8 +246,8 @@ stay valid.
 
 ## Speakeasy setup
 
-Canonical source: `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`),
-observed `2026-09-30`.
+Canonical source: `doctrine/speakeasy-setup.md`, observed
+`2026-12-16T23:46:15Z`.
 
 Per-guide values:
 
@@ -266,20 +266,20 @@ Per-guide values:
   is required
 - Catalog **Identity** default: the entry does not support client
   registration (Pulse records DCR unsupported), so **Add to Project**
-  preselects **No Identity**; readers select **User Identity**. Creation
-  cannot register a client, so the server is kept **Disabled** and the
-  result points to **Settings > Identity**; the Guide says this is expected
-- Registration choice: **Manual** (the dashboard default when no client
-  exists and neither CIMD nor DCR is advertised)
-- Client ID and Client secret: generated in {#copy-client-credentials}
-- Scope: leave **Advanced > Scope** blank. HubSpot determines scopes
-  automatically and the PRM advertises none, so blank requests nothing
-  broader than the connector grants
+  preselects **No Identity**; readers select **User Identity**. The server can
+  remain **Disabled** until an organization admin adds the manual client under
+  **Settings > Sign-in > Credentials**
+- Credential type: **Each person's own account** > **New from scratch**
+- Authorization server: `https://mcp.hubspot.com`
+- Client ID and Client secret: generated in {#copy-client-credentials}; the
+  secret is required because HubSpot supports `client_secret_post`
+- Scopes: leave blank. HubSpot determines scopes automatically and the PRM
+  advertises none, so blank requests nothing broader than the connector grants
 - Redirect callback: `{{ gram.oauth.callback_url }}`, registered in HubSpot's
-  **Redirect URL** field in {#create-mcp-auth-app}. The **Identity** section
-  does not display the redirect URI, so the Guide points back to that step
-- Server Availability: required, because creation left the server
-  **Disabled**
+  **Redirect URL** field in {#create-mcp-auth-app} and confirmed against the
+  **Redirect URI** displayed while adding the credential
+- Availability: if the server remains **Disabled**, use **Settings > General >
+  Availability**, choose **Enabled**, save, and continue if prompted
 - Further reading:
   `https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server`
 
@@ -291,31 +291,28 @@ catalog**. On the **MCP Catalog** page, find **HubSpot** using **Search MCP
 servers...**, open its catalog entry, and click **Add**. In **Add to
 Project**, switch **Identity** from **No Identity** to **User Identity**,
 then click **Add to Project** (click **Skip for now** if a **Guardrails**
-step appears). After **Server added successfully**, click **Configure MCP
-settings**. The server is kept **Disabled** until identity setup finishes;
-this is expected.
+step appears). If the server is added but kept disabled, click **Finish
+setup**; otherwise, after **Added to your project** appears, click **View
+server**. The server can remain **Disabled** until an organization admin adds
+the manual client.
 
 Screenshot note: the **HubSpot** catalog entry with the **Identity** choice
 set to **User Identity**.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section:
+An organization admin opens **Settings > Sign-in > Credentials** and keeps
+or turns on an enabled matching credential. If none exists, the admin selects
+**Add credential** > **Each person's own account** > **New from scratch**,
+confirms `https://mcp.hubspot.com` as the authorization server, enters the
+client ID and required client secret from {#copy-client-credentials}, leaves
+scopes blank, confirms the displayed redirect URI matches
+`{{ gram.oauth.callback_url }}`, and adds the credential. If the server is
+still disabled, the admin opens **Settings > General > Availability**, chooses
+**Enabled**, saves, and continues if prompted.
 
-1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm the preselected provider
-   is `https://mcp.hubspot.com` (badged **Will be created** when new).
-3. Select **Manual**.
-4. Paste the **Client ID** and **Client secret** copied in
-   {#copy-client-credentials}. The secret is required despite the
-   "Optional" placeholder.
-5. Leave **Advanced > Scope** blank.
-6. Click **Save**.
-7. Open **Settings > Danger Zone > Server Availability** and turn on
-   **Enable MCP server** so it shows **Enabled**.
-
-Screenshot note: **Settings > Identity** with **User Identity** selected,
-the HubSpot provider, and **Manual**; all credential values redacted.
+Screenshot note: **Settings > Sign-in > Credentials** showing the configured
+HubSpot credential with all values redacted.
 
 When HubSpot authorization opens, use the intended account, grant the
 permissions offered, and authorize the connection. HubSpot documents the
