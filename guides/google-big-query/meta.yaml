@@ -5,6 +5,7 @@ title: Google BigQuery
 summary: Query and manage BigQuery data through Google's hosted BigQuery MCP server.
 speakeasy_add_server: catalog
 aliases:
+  - com.googleapis.bigquery/mcp
   - com.pulsemcp.mirror/google-bigquery
 credential_setup:
   options:
