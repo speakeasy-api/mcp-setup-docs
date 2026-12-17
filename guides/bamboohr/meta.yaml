@@ -3,6 +3,8 @@ schema_version: 1
 slug: bamboohr
 title: BambooHR
 summary: Connect BambooHR's hosted MCP server so each user can work with the HR data and actions their existing permissions allow.
+aliases:
+  - com.bamboohr/mcp
 speakeasy_add_server: custom-remote
 credential_setup:
   options:
