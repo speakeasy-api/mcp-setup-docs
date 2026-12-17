@@ -229,3 +229,10 @@ jobs:
             gh pr edit "$BUMP_BRANCH" --repo "$CONSUMER_REPO" \
               --add-label dependencies --add-label go --add-label automation || true
           fi
+
+          # Saves the second click only: a human still has to approve, and the
+          # consumer's required checks and merge queue still apply. Re-armed on
+          # every release because the force-push above can disarm it. Needs
+          # "Allow auto-merge" on the consumer repo; without it this is a notice.
+          gh pr merge "$BUMP_BRANCH" --repo "$CONSUMER_REPO" --auto \
+            || echo "::notice::Could not arm auto-merge on ${CONSUMER_REPO}; merge the bump PR by hand once it is approved."

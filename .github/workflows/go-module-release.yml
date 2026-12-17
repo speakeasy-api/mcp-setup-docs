@@ -108,16 +108,27 @@ jobs:
           echo "module_ver=$module_ver" >> "$GITHUB_OUTPUT"
           echo "Next tag: $next (module @${module_ver})"
 
-      - name: Verify module before tagging
+      # Guides often merge while a regen PR is in flight, so main can be ahead of
+      # its embed. Never tag that, but don't fail either: go-module-regen has
+      # already refreshed its PR with the newer guides, and merging it releases.
+      - name: Check the embed matches main
+        id: sync
         if: steps.ver.outputs.skip != 'true'
         run: |
           set -euo pipefail
           (cd go/internal/gen && go run .)
           if [ -n "$(git status --porcelain -- go/)" ]; then
-            echo "go/ drift on main; refusing to tag:"
+            echo "::notice::go/ is behind guides/ on main, so not tagging. The open regen PR carries the newer guides and releases when it merges."
             git status --porcelain -- go/
-            exit 1
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Verify module before tagging
+        if: steps.ver.outputs.skip != 'true' && steps.sync.outputs.current == 'true'
+        run: |
+          set -euo pipefail
           (cd go && gofmt -l . | tee /tmp/gofmt.out)
           if [ -s /tmp/gofmt.out ]; then
             echo "gofmt needed before release"
@@ -127,7 +138,7 @@ jobs:
           (cd go/internal/gen && go test .)
 
       - name: Create tag and GitHub Release
-        if: steps.ver.outputs.skip != 'true'
+        if: steps.ver.outputs.skip != 'true' && steps.sync.outputs.current == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           TAG: ${{ steps.ver.outputs.tag }}
@@ -209,7 +220,7 @@ jobs:
           gh release create "$TAG" --title "$TAG" --notes-file "$notes_file"
 
       - name: Prime module proxy
-        if: steps.ver.outputs.skip != 'true'
+        if: steps.ver.outputs.skip != 'true' && steps.sync.outputs.current == 'true'
         env:
           MODULE_VER: ${{ steps.ver.outputs.module_ver }}
         run: |

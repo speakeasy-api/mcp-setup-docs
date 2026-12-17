@@ -3,7 +3,8 @@ name: Go module regen
 # After guides (or schema) land on main, regenerate go/ and open/update a PR.
 # The regen branch is machine-owned — do not push human fixes there; fix on a
 # follow-up commit via a new guide change or workflow_dispatch after main is fixed.
-# Humans merge the PR; go-module-release then cuts go/vX.Y.Z.
+# go-module-regen-merge merges the PR once Go module CI passes on it; then
+# go-module-release cuts go/vX.Y.Z.
 on:
   push:
     branches: [main]
@@ -153,11 +154,7 @@ jobs:
             cat <<'EOF'
 
           ## Release
-          Merging this PR triggers `go-module-release` (patch bump of `go/vX.Y.Z` + GitHub Release), once `go/v0.1.0` exists.
-
-          ## Test plan
-          - [ ] `Go module CI` is green on this PR
-          - [ ] Spot-check `go/generated` / `index_gen.go` for the guides that changed
+          `go-module-regen-merge` merges this PR once `Go module CI` passes on it, as long as it only changes generated files. The merge triggers `go-module-release` (patch bump of `go/vX.Y.Z` + GitHub Release).
           EOF
           } > "$body_file"
 
