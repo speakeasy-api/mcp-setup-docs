@@ -172,11 +172,13 @@ jobs:
           fi
 
       # GITHUB_TOKEN (issues: write above) so a failure to mint the App token
-      # is still reported.
+      # is still reported. That failure also skips checkout, so GH_REPO names
+      # the repository instead of the working tree.
       - name: Report failure
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
