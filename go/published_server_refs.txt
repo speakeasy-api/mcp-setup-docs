@@ -41,6 +41,7 @@ google-drive/hosted
 google-people/hosted
 google-sheets/hosted
 google-slides/hosted
+grafana-cloud/hosted
 granola/hosted
 greenhouse/hosted
 hackerrank/hosted

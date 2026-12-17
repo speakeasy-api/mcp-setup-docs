@@ -36,6 +36,7 @@ var generatedSlugs = []GuideSlug{
 	"google-people",
 	"google-sheets",
 	"google-slides",
+	"grafana-cloud",
 	"granola",
 	"greenhouse",
 	"hackerrank",
@@ -154,9 +155,9 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 	},
 	"atlassian": {
 		Slug:               "atlassian",
-		Title:              "Atlassian Rovo",
-		Summary:            "Connect Atlassian Rovo so users can access their permitted Jira, Confluence, and Compass work through the hosted MCP server.",
-		SpeakeasyAddServer: "custom-remote",
+		Title:              "Atlassian",
+		Summary:            "Connect Atlassian so users can access permitted work across Jira, Confluence, Bitbucket, and other Atlassian apps through the hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -523,6 +524,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
+	"grafana-cloud": {
+		Slug:               "grafana-cloud",
+		Title:              "Grafana Cloud",
+		Summary:            "Connect Grafana Cloud so users can inspect and query the observability data their Grafana permissions allow through Grafana's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.grafana.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dynamic", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
 		},
 	},
 	"granola": {
@@ -1182,6 +1197,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://mcp.gong.io/mcp": {
 		{Guide: "gong", Remote: "hosted"},
+	},
+	"https://mcp.grafana.com/mcp": {
+		{Guide: "grafana-cloud", Remote: "hosted"},
 	},
 	"https://mcp.granola.ai/mcp": {
 		{Guide: "granola", Remote: "hosted"},
@@ -2020,6 +2038,15 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
+	"Grafana Cloud MCP catalog and setup guide": {
+		{Guide: "grafana-cloud", Remote: "hosted"},
+	},
+	"Grafana Cloud MCP server": {
+		{Guide: "grafana-cloud", Remote: "hosted"},
+	},
+	"Grafana Cloud MCP server for AI agents": {
+		{Guide: "grafana-cloud", Remote: "hosted"},
+	},
 	"Granola": {
 		{Guide: "granola", Remote: "hosted"},
 	},
@@ -2849,10 +2876,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Speakeasy Add a credential sheet": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
-	"Speakeasy MCP Catalog Atlassian bundled version": {
+	"Speakeasy MCP Catalog Atlassian entry publication state": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
-	"Speakeasy MCP Catalog Atlassian entry publication status": {
+	"Speakeasy MCP Catalog Atlassian v2 version": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
 	"Speakeasy MCP server Availability section": {
