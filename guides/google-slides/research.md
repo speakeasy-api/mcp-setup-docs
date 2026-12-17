@@ -68,9 +68,9 @@ Create a **Web application** OAuth client. Enter
 | --- | --- |
 | Client ID | **OAuth 2.0 client created** in {#copy-oauth-credentials} |
 | Client Secret | **Client secrets** in {#copy-oauth-credentials}; copyable once |
-| Scope | The four scopes configured in {#configure-oauth-consent}, space-separated on one line under **Advanced > Scope** |
+| Scopes | The four scopes configured in {#configure-oauth-consent}, space-separated on one line under **Scopes** |
 
-The Speakeasy **Identity** section does not display the redirect URI, so
+The Speakeasy credential form does not display the redirect URI, so
 {#create-oauth-client} carries the callback check by entering
 `{{ gram.oauth.callback_url }}` directly. Each connecting user then authorizes
 with the Google Account whose Slides permissions should apply.
@@ -196,26 +196,28 @@ Per-guide values:
   `client_id_metadata_document_supported`. Discovery works, so the provider
   picker can preselect or create the Google provider; no custom provider
   route is needed.
-- Registration choice: **Manual** (neither CIMD nor DCR advertised; the
-  dashboard default is also Manual unless the provider already has a
-  client). Creation with **User Identity** leaves the server **Disabled**
-  with a note to finish in **Settings > Identity**; this is expected, and
-  **Server Availability** must be turned on afterwards.
+- Registration choice: **Manual** (neither CIMD nor DCR advertised).
+  Creation with **User Identity** leaves the server **Disabled** until a
+  credential is added under **Settings > Sign-in > Credentials** and the
+  server is enabled under **Settings > General > Availability**.
+- For a new credential, choose **Each person's own account** and **New from
+  scratch**, then confirm the **Authorization Server** is
+  `https://accounts.google.com` and the **Client type** is **Manual**.
 - Credential fields: **Client ID** and **Client secret** from
   {#copy-oauth-credentials}; Google requires the secret despite the
   "Optional" placeholder.
-- Scope under **Advanced > Scope**, space-separated on one line:
+- Under **Scopes**, enter this value on one line:
   `https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/presentations.readonly https://www.googleapis.com/auth/presentations`.
   Blank is not safe: the PRM also advertises full
   `https://www.googleapis.com/auth/drive`, which the consent screen does not
   configure.
-- Redirect URI: not displayed on the Identity section; {#create-oauth-client}
+- Redirect URI: not displayed during credential setup; {#create-oauth-client}
   registers `{{ gram.oauth.callback_url }}`.
 - First connection: an account with access to the presentations; an External
   app in **Testing** also needs the account under **Test users**.
 - Screenshot notes: **New remote MCP server** after **Verify connectivity**
-  with **User Identity** selected; **Settings > Identity** with the Google
-  provider and **Manual**, credentials redacted.
+  with **User Identity** selected; **Settings > Sign-in > Credentials** with
+  the Google Authorization Server, **Manual**, and credentials redacted.
 - Further-reading URL:
   `https://developers.google.com/workspace/slides/api/guides/configure-mcp-server`.
 
@@ -226,9 +228,11 @@ values above.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-**Settings > Identity** > **User Identity** > Google provider > **Manual**
-with the values above, **Save**, then **Settings > Danger Zone > Server
-Availability** > **Enable MCP server**.
+Under **Settings > Sign-in > Credentials**, keep a matching enabled credential
+or add one with **Each person's own account**, **New from scratch**, the Google
+Authorization Server, and **Manual** client type. Enter the values above and
+select **Add credential**. If the server remains disabled, use **Settings >
+General > Availability** to select **Enabled**, then save and confirm.
 
 ## Open questions
 
