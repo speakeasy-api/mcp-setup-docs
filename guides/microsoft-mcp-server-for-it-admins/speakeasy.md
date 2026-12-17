@@ -4,16 +4,20 @@
 
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Select **Add new** to open the **Add MCP server** page.
-3. Choose **From the catalog**.
-4. On the **MCP Catalog** page, enter `Microsoft MCP Server for IT Admins` in **Search MCP servers...**.
-5. Open the **Microsoft MCP Server for IT Admins** entry and select **Add**.
+3. Choose **Hosted remotely**.
+4. On **New remote MCP server**, paste this URL into **MCP server URL**:
+
+   ```text
+   https://mcp.svc.cloud.microsoft/admin
+   ```
+
+5. Select **Verify connectivity** if prompted.
 6. Under **Identity**, select **User identity**.
-7. Select **Add to Project**. If the button reads **Continue** instead, select it, then select **Skip** on the **Guardrails** step.
-8. If **Setup** opens automatically, continue there. If the server is added but disabled, select **Finish setup** to open **Settings**. Otherwise, after **Added to your project** appears, select **View server**.
+7. Select **Save**.
 
-The server can remain disabled until its manually registered Microsoft client is configured.
+The server's **Overview** normally opens. If identity setup is incomplete, the server remains disabled and **Settings** opens instead.
 
-<!-- screenshot: the Microsoft MCP Server for IT Admins catalog entry with User identity selected -->
+<!-- screenshot: New remote MCP server after Verify connectivity, with User identity selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
