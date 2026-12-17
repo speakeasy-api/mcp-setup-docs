@@ -2,20 +2,39 @@
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
+First, follow [Identify the workspace region](external.md#identify-workspace-region). Then use the matching path below.
+
+#### US workspace
+
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Select **Add new** to open **Add MCP server**.
 3. Choose **From the catalog**.
 4. On the **MCP Catalog** page, enter `Intercom` in **Search MCP servers...**.
-5. Open the **Intercom** entry.
-6. Under **Select endpoints to include**, select only the endpoint matching the workspace region from [Identify the workspace region](external.md#identify-workspace-region).
-7. Select **Add**.
-8. In **Add to Project**, under **Identity**, keep **User Identity** selected.
-9. Select **Add to Project**. If the button says **Continue**, select it, then select **Skip** on the **Guardrails** step.
-10. After **Added to your project** appears, select **View server**. If the server was added but held disabled until credentials are set up, select **Finish setup** instead.
+5. Open the **Intercom** entry and select **Add**.
+6. In **Add to Project**, under **Identity**, keep **User Identity** selected.
+7. Select **Add to Project**. If the button says **Continue**, select it, then select **Skip** on the **Guardrails** step.
+8. After **Added to your project** appears, select **View server**. If the server was added but held disabled until credentials are set up, select **Finish setup** instead.
 
-Speakeasy discovers Intercom's regional OAuth server and registers a client automatically. There is no client ID or client secret to paste.
+<!-- screenshot: Intercom's catalogue entry and Add to Project with User Identity selected -->
 
-<!-- screenshot: Intercom's endpoint-selection screen with only the workspace's regional endpoint selected -->
+#### EU workspace
+
+1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
+2. Select **Add new** to open **Add MCP server**.
+3. Choose **Hosted remotely**.
+4. On **New remote MCP server**, enter this value in **MCP server URL**:
+
+   ```text
+   https://mcp.eu.intercom.com/mcp
+   ```
+
+5. Select **Verify connectivity**.
+6. Under **Identity**, select **User identity**.
+7. Select **Save**. The server's **Overview** normally opens. If identity setup is incomplete, the server stays disabled and **Settings** opens instead.
+
+<!-- screenshot: New remote MCP server with the EU Intercom URL and User identity selected -->
+
+For either region, Speakeasy discovers Intercom's OAuth server and registers a client automatically. There is no client ID or client secret to paste.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 

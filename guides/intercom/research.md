@@ -6,7 +6,7 @@ researched_at: 2026-12-17T01:53:31Z
 
 # Intercom — Research Dossier
 
-Source ruling for this revision: Intercom's public MCP guide is authoritative for regional server URLs, transport, availability, and OAuth support. Live OAuth discovery is authoritative for the current registration method. Both regional endpoints now publish protected-resource metadata that leads to authorization-server metadata with a registration endpoint. `mise run catalogue:discover` reports complete discovery with `authSetup=dcr` and `supportsDcr=true` for both endpoints. The setup guide therefore uses the catalogue and Dynamic Client Registration (DCR).
+Source ruling for this revision: Intercom's public MCP guide is authoritative for regional server URLs, transport, availability, and OAuth support. Live OAuth discovery is authoritative for the current registration method. Both regional endpoints now publish protected-resource metadata that leads to authorization-server metadata with a registration endpoint. `mise run catalogue:discover` reports complete discovery with `authSetup=dcr` and `supportsDcr=true` for both endpoints. The published catalogue entry contains only the US endpoint, so the guide uses the catalogue for US workspaces and **Hosted remotely** for the EU endpoint. Both paths use Dynamic Client Registration (DCR).
 
 ## Server facts
 
@@ -41,8 +41,8 @@ Canonical source: `doctrine/speakeasy-setup.md`, read 2026-12-17.
 
 Per-guide values:
 
-- Add-server path: **From the catalog**. The Intercom entry is published in the Speakeasy MCP catalogue.
-- Endpoint selection: choose only the US or EU endpoint matching the workspace hostname.
+- US add-server path: **From the catalog**. The published Intercom entry contains `https://mcp.intercom.com/mcp`.
+- EU add-server path: **Hosted remotely** with `https://mcp.eu.intercom.com/mcp`, which is not in the published catalogue entry.
 - Identity: **User Identity** with one credential per person.
 - Registration: **Dynamic Client Registration (DCR)**. Discovery is complete for both endpoints; there is no client ID or secret to paste.
 - Authorization: each person signs in to the intended Intercom workspace and approves access in the browser.
@@ -50,7 +50,7 @@ Per-guide values:
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-Use **MCP** > **Add new** > **From the catalog**, find Intercom, select the endpoint matching the workspace region, and add it with **User Identity**.
+For a US workspace, use **MCP** > **Add new** > **From the catalog**, find Intercom, and add it with **User Identity**. For an EU workspace, choose **Hosted remotely**, enter `https://mcp.eu.intercom.com/mcp`, verify connectivity, select **User identity**, and save.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
