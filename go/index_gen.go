@@ -154,9 +154,9 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 	},
 	"atlassian": {
 		Slug:               "atlassian",
-		Title:              "Atlassian Rovo",
-		Summary:            "Connect Atlassian Rovo so users can access their permitted Jira, Confluence, and Compass work through the hosted MCP server.",
-		SpeakeasyAddServer: "custom-remote",
+		Title:              "Atlassian",
+		Summary:            "Connect Atlassian so users can access permitted work across Jira, Confluence, Bitbucket, and other Atlassian apps through the hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -326,7 +326,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "singapore", URL: "https://api.sg.residency.elevenlabs.io/v1/mcp", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
-			{ID: "oauth-cimd", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+			{ID: "oauth-cimd", Kind: "oauth", ClientRegistration: "cimd", UpstreamSetup: "none", SpeakeasySetup: "cimd"},
 		},
 	},
 	"excalidraw": {
@@ -2849,10 +2849,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Speakeasy Add a credential sheet": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
-	"Speakeasy MCP Catalog Atlassian bundled version": {
+	"Speakeasy MCP Catalog Atlassian entry publication state": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
-	"Speakeasy MCP Catalog Atlassian entry publication status": {
+	"Speakeasy MCP Catalog Atlassian v2 version": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
 	"Speakeasy MCP server Availability section": {

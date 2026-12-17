@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../schema/guide.v1.schema.json
 schema_version: 1
 slug: atlassian
-title: Atlassian Rovo
-summary: Connect Atlassian Rovo so users can access their permitted Jira, Confluence, and Compass work through the hosted MCP server.
-speakeasy_add_server: custom-remote
+title: Atlassian
+summary: Connect Atlassian so users can access permitted work across Jira, Confluence, Bitbucket, and other Atlassian apps through the hosted MCP server.
+speakeasy_add_server: catalog
 credential_setup:
   options:
     - id: oauth-dcr
@@ -12,7 +12,7 @@ credential_setup:
       upstream_setup: provider-steps
   requirements:
     - id: atlassian-cloud-site
-      description: Atlassian Cloud site with Jira, Confluence, and/or Compass
+      description: Atlassian Cloud site with access to the intended supported Atlassian apps
     - id: product-access
       description: Atlassian account with access to the intended Cloud site and products
     - id: organization-policy-approval
@@ -31,28 +31,28 @@ remotes:
         locator: https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/
         name: Get started with the Atlassian MCP server
         classification: official
-        observed_at: "2026-12-09T02:46:54Z"
+        observed_at: "2026-12-14T02:53:01Z"
       - source: endpoint-observation
         locator: https://mcp.atlassian.com/v2/mcp
         classification: official
-        observed_at: "2026-12-09T02:46:54Z"
+        observed_at: "2026-12-14T02:53:01Z"
       - source: endpoint-observation
         locator: https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp
         classification: official
-        observed_at: "2026-12-09T02:46:54Z"
+        observed_at: "2026-12-14T02:53:01Z"
 provenance:
   - source: repository-observation
     locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/entry.json
-    name: Speakeasy MCP Catalog Atlassian entry publication status
+    name: Speakeasy MCP Catalog Atlassian entry publication state
     classification: official
-    status: first-party entry is unpublished
-    observed_at: "2026-12-12T00:30:25Z"
+    status: paired catalogue update publishes version 2.0.0 while retaining version 1.0.0
+    observed_at: "2026-12-14T02:53:01Z"
   - source: repository-observation
-    locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/versions/1.0.0.json
-    name: Speakeasy MCP Catalog Atlassian bundled version
+    locator: speakeasy-api/aicp/server/internal/mcpregistry/catalogue/entries/com.atlassian/mcp/versions/2.0.0.json
+    name: Speakeasy MCP Catalog Atlassian v2 version
     classification: official
-    status: bundled version advertises v1 remotes; guide uses the verified v2 custom remote
-    observed_at: "2026-12-12T00:30:25Z"
+    status: bundled version uses the verified v2 remote and discovered OAuth capabilities
+    observed_at: "2026-12-14T02:53:01Z"
   - source: repository-observation
     locator: speakeasy-api/aicp/client/dashboard/src/pages/mcp/x/tabs/settings/sections/authentication/CredentialsSection.tsx
     name: Speakeasy MCP server Credentials section
