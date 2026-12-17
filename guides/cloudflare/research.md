@@ -32,8 +32,8 @@ The published Speakeasy catalogue entry `com.cloudflare/mcp` establishes the cat
 
 - Protected-resource metadata names `https://mcp.cloudflare.com` as the authorization server and advertises `user:read` and `account:read` as the resource scopes. [Protected-resource metadata]
 - Authorization-server metadata publishes `https://mcp.cloudflare.com/authorize`, `https://mcp.cloudflare.com/token`, and `https://mcp.cloudflare.com/register`. It supports authorization code and refresh token grants and requires PKCE `S256`. [Authorization-server metadata]
-- The authorization server advertises both Client ID Metadata Documents (CIMD) and a Dynamic Client Registration endpoint. The repository probe selected CIMD as the preferred advertised method. The Speakeasy client doctrine currently establishes DCR support, so this guide uses the also-advertised DCR path and does not claim a completed CIMD connection. [Authorization-server metadata; repository probe; Speakeasy OAuth doctrine]
-- Registration choice: **Dynamic Client Registration (DCR)**. Speakeasy can register the client automatically against the advertised registration endpoint; the operator does not supply a client ID or secret. No registration request or authenticated connection was submitted during research. [Authorization-server metadata; Speakeasy doctrine; Speakeasy OAuth doctrine]
+- The authorization server advertises both Client ID Metadata Documents (CIMD) and a Dynamic Client Registration endpoint. Speakeasy prefers CIMD when both are available, while a matching DCR credential also works. [Authorization-server metadata; repository probe; GRW-644 review]
+- Registration choice: **Client ID Metadata Document (CIMD)** by default, with **Dynamic Client Registration (DCR)** also valid. Speakeasy configures the client automatically; the operator does not supply a client ID or secret. Neither registration path was completed during research. [Authorization-server metadata; Speakeasy doctrine; GRW-644 review]
 
 ### Speakeasy path
 
@@ -51,7 +51,7 @@ The fixed hosted endpoint uses the catalogue path. **User identity** is required
 
 #### Connect your credentials {#connect-speakeasy-credentials}
 
-Automatic setup discovers authorization server `https://mcp.cloudflare.com`, **Dynamic Client Registration (DCR)**, and resource scopes `user:read account:read`; there is no client ID or secret to enter. If recovery is needed, use **Settings > Sign-in > Credentials**, match the Cloudflare server, issuer, and **Dynamic Client Registration (DCR)** method, and keep or turn on the matching credential. A new credential uses **Each person's own account**, **Dynamic Client Registration (DCR)**, the documented issuer, and scopes `user:read account:read`. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [Protected-resource metadata; authorization-server metadata; Speakeasy doctrine; Speakeasy OAuth doctrine]
+Automatic setup discovers authorization server `https://mcp.cloudflare.com`, defaults to **Client ID Metadata Document (CIMD)**, and requests resource scopes `user:read account:read`; there is no client ID or secret to enter. A matching **Dynamic Client Registration (DCR)** credential is also valid. Recovery accepts either method for the issuer so it does not create a duplicate credential. Turning on or adding a credential requires Speakeasy organization administrator access; project write access is enough to add the server but does not expose those credential controls. A new credential uses **Each person's own account**, **Client ID Metadata Document (CIMD)**, the documented issuer, and scopes `user:read account:read`. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [Protected-resource metadata; authorization-server metadata; Speakeasy doctrine; GRW-644 review]
 
 The first time each person uses the server, Cloudflare redirects them to sign in and select the permissions to grant to the agent. The exact authenticated Cloudflare screen labels are unpublished, so the guide uses a resilient operation-level instruction. [Provider documentation; provider repository]
 
@@ -74,10 +74,11 @@ The closing pointer sends readers to [Cloudflare's own MCP servers](https://deve
 6. **Authorization-server metadata:** `https://mcp.cloudflare.com/.well-known/oauth-authorization-server`, observed 2026-12-16.
 7. **Speakeasy doctrine:** `doctrine/speakeasy-setup.md`, read 2026-12-16.
 8. **Speakeasy OAuth doctrine:** `doctrine/ai-control-plane-oauth.md`, read 2026-12-16.
+9. **Review evidence:** GRW-644 review, received 2026-12-17.
 
 ## Research limitations and unverified claims
 
 - No authenticated Cloudflare account was used, so the browser sign-in, account-selection, permission-selection, and authenticated tool flow were not exercised.
 - The guide was not walked through in a live Speakeasy environment.
 - OAuth registration support is based on live discovery metadata and Speakeasy doctrine. No registration request was submitted and no authenticated connection was completed.
-- CIMD is advertised and preferred by the repository probe, but a Speakeasy CIMD connection was not verified. This guide uses the also-advertised DCR method supported by the Speakeasy client doctrine.
+- Both CIMD and DCR are advertised, but neither registration method was verified with an authenticated Speakeasy connection. The guide uses Speakeasy's preferred CIMD default and accepts an existing DCR credential.

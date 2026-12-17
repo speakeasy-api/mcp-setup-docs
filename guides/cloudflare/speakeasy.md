@@ -18,17 +18,17 @@ When it adds the server, Speakeasy discovers Cloudflare's authorization server a
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Speakeasy normally configures the Cloudflare credential while adding the server. It should use **Each person's own account**, authorization server `https://mcp.cloudflare.com`, **Dynamic Client Registration (DCR)**, and scopes `user:read account:read`. There is no client ID or secret to enter.
+Speakeasy normally configures the Cloudflare credential while adding the server. It should use **Each person's own account**, authorization server `https://mcp.cloudflare.com`, **Client ID Metadata Document (CIMD)**, and scopes `user:read account:read`. A matching **Dynamic Client Registration (DCR)** credential also works. There is no client ID or secret to enter.
 
-If automatic setup did not finish:
+If automatic setup did not finish, ask a Speakeasy organization administrator to complete these steps. Project write access lets you add the server, but only an organization administrator can turn on or add a credential.
 
 1. Open **Settings > Sign-in > Credentials**.
-2. Find the credential that matches the Cloudflare server, `https://mcp.cloudflare.com`, and **Dynamic Client Registration (DCR)**.
-3. Keep an enabled match. If the match is disabled, select **Turn on**.
-4. If there is no match, select **Add credential**.
+2. Find a credential that matches the Cloudflare server and `https://mcp.cloudflare.com`, using either **Client ID Metadata Document (CIMD)** or **Dynamic Client Registration (DCR)**.
+3. If a match is enabled, skip to step 9. If the match is disabled, select **Turn on**, then skip to step 9.
+4. Only if there is no matching CIMD or DCR credential, select **Add credential**.
 5. Choose **Each person's own account**, then **New from scratch**.
 6. Confirm the authorization server is `https://mcp.cloudflare.com`.
-7. Choose **Dynamic Client Registration (DCR)** and enter `user:read account:read` in **Scopes**. No client ID or secret is required.
+7. Choose **Client ID Metadata Document (CIMD)** and enter `user:read account:read` in **Scopes**. No client ID or secret is required.
 8. Finish adding the credential.
 9. If the server is still disabled, open **Settings > General > Availability**.
 10. Choose **Enabled**, select **Save**, then select **Continue** if prompted.
