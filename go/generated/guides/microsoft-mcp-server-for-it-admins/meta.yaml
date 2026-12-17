@@ -6,7 +6,7 @@ summary: Connect Microsoft's hosted MCP server to manage Microsoft Entra users a
 aliases:
   - com.microsoft/mcp
   - microsoft-graph-it-admins
-speakeasy_add_server: catalog
+speakeasy_add_server: custom-remote
 credential_setup:
   options:
     - id: delegated-oauth
