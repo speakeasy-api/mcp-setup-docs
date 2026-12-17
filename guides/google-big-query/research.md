@@ -346,70 +346,69 @@ the selected project.
 
 ## Speakeasy setup
 
-Transcluded from `doctrine/speakeasy-setup.md` (product source
-`speakeasy-api/gram`, `client/dashboard`, `main` @ `68b3f78`), observed
-`2026-09-30T21:25:43Z`. Anchors `{#add-server-in-speakeasy}` and
-`{#connect-speakeasy-credentials}` are fixed and carried verbatim.
+The fixed anchors `{#add-server-in-speakeasy}` and
+`{#connect-speakeasy-credentials}` are carried verbatim from
+`doctrine/speakeasy-setup.md`. The guided setup behavior below was verified
+against `speakeasy-api/aicp#880` at `1f0b0a2d481dc0ba7ef2bbdcabc7e5a6b9473a35`
+on `2026-12-17`.
 
-Per-guide values:
+Per-guide values and behavior:
 
 - Remote URL: `https://bigquery.googleapis.com/mcp` (not tenanted).
 - Add-server path: **From the catalog** only; `meta.yaml` sets
-  `speakeasy_add_server: catalog`. Correction: the earlier lookup recorded
-  the catalog as absent because it searched `google-big-query` and
-  `google big query`. A Speakeasy MCP Catalog search for `BigQuery` on
-  `2026-09-30` returned the entry **BigQuery** (`com.pulsemcp.mirror/google-bigquery`,
-  the guide's existing alias), "Google-managed MCP server for BigQuery".
-  Search term: `BigQuery`.
-- Authentication Option: `oauth-client` → **User Identity**.
-- Probe outcome: `initialize` POST (with
-  `Accept: application/json, text/event-stream`) returned **200
-  unauthenticated**, protocol `2026-07-28`. The catalog entry has no OAuth
-  client registration, so **Add to Project** preselects **No Identity**; the
-  reader selects **User Identity**.
-- PRM: `https://bigquery.googleapis.com/.well-known/oauth-protected-resource/mcp`
-  names issuer `https://accounts.google.com/` and advertises only
-  `https://www.googleapis.com/auth/bigquery`.
-- Issuer metadata: `https://accounts.google.com` publishes authorization
-  endpoint `https://accounts.google.com/o/oauth2/v2/auth` and token endpoint
-  `https://oauth2.googleapis.com/token`; no `registration_endpoint` and no
-  `client_id_metadata_document_supported`. Discovery works; no custom
-  provider route is needed.
-- Registration choice: **Manual**. Creation with **User Identity** leaves the
-  server **Disabled** with a note to finish in **Settings > Identity**; this
-  is expected, and **Server Availability** must be turned on afterwards.
-- Credential fields: **Client ID** and **Client secret** from
-  {#copy-client-credentials}; Google requires the secret despite the
-  "Optional" placeholder.
-- Scope under **Advanced > Scope**: `https://www.googleapis.com/auth/bigquery`.
-  It matches the PRM list; the guide still enters it explicitly and says not
-  to leave the field blank.
-- First connection: an account with the roles from
-  {#grant-bigquery-mcp-roles}; an External app in **Testing** also needs the
-  account under **Test users**.
-- Screenshot notes: the **Add to Project** dialog with **User Identity**
-  selected; **Settings > Identity** with the Google provider and **Manual**,
-  credentials redacted.
-- Further-reading URL:
-  `https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp`.
+  `speakeasy_add_server: catalog`. Search for `BigQuery` and open the
+  **BigQuery** entry.
+- A single BigQuery install defaults to **User Identity** in **Add to Project**.
+  After the install and optional **Guardrails** step, Speakeasy opens the
+  server's **Setup** page directly instead of asking the reader to finish
+  identity configuration in **Settings**.
+- The guided setup sequence is **Setup plan**, **Prepare Google Cloud**,
+  **Configure OAuth consent**, **Create OAuth client**, **Enter app
+  credentials**, and **Connect and test**. It shows the callback URL during
+  client creation. In **Enter app credentials**, the reader pastes the Google
+  OAuth values into **Client ID** and **Client Secret**; the BigQuery scope is
+  displayed for confirmation and is saved with the connection.
+- **Connect and test** shows **App credentials**, **Google BigQuery sign-in**,
+  and **Connection test**. After credentials are saved, the reader signs in to
+  Google and then runs the connection test.
+- Manual fallback remains available in **Settings > Identity**. It uses **User
+  Identity**, issuer `https://accounts.google.com`, **Manual** client
+  registration, and scope `https://www.googleapis.com/auth/bigquery`. This is
+  separate from the recommended wizard path and is also the route for editing
+  credentials after setup.
+- Direct endpoint observation returned HTTP 200 for unauthenticated
+  `initialize` and `tools/list`, while unauthenticated `tools/call` returned
+  HTTP 401. Therefore verification must run a tool, not merely list tools.
+  `list_dataset_ids` is the least invasive documented check; `projectId` is
+  required and a successful response can contain an empty list.
 
-### Add the server in Speakeasy {#add-server-in-speakeasy}
+### Guided setup (recommended) {#guided-setup}
 
-Catalog path with **User Identity** selected in **Add to Project**, per the
-values above. Sequence condition: follows {#copy-client-credentials}.
+#### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-### Connect your credentials {#connect-speakeasy-credentials}
+- Open **MCP Gateway** > **MCP** and click **Add new**.
+- Choose **From the catalog**, search for `BigQuery`, and open **BigQuery**.
+- Click **Add**. For a single BigQuery install, **Add to Project** defaults to
+  **User Identity**; confirm it and click **Add to Project**.
+- Complete **Guardrails** or click **Skip for now** if that step appears.
+- The server opens on **Setup**.
 
-**Settings > Identity** > **User Identity** > Google provider > **Manual**
-with the values above, **Save**, then **Settings > Danger Zone > Server
-Availability** > **Enable MCP server**.
+#### Complete the setup wizard {#complete-guided-setup}
 
-After Google authorization, use a read-only tool call to verify the
-connection. Google’s [BigQuery MCP guide](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp#available-tools)
-maps `list_dataset_ids` to `datasets.list` and says `tools/list` does not
-require authentication. The [`list_dataset_ids` tool reference](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids)
-documents `projectId`; a returned list, even if empty, verifies that the
-call succeeded. Listing tools alone does not verify credentials.
+Continue through the guided Google Cloud, consent, and OAuth client tasks. In
+**Enter app credentials**, paste the Google OAuth values into **Client ID** and
+**Client Secret**. Continue to **Connect and test**, sign in to Google, and run
+**Connection test**.
+
+### Manual setup {#manual-setup}
+
+#### Connect your credentials {#connect-speakeasy-credentials}
+
+Open **Settings > Identity**, select **User Identity**, choose issuer
+`https://accounts.google.com`, select **Manual**, enter the client ID and
+secret, and set **Advanced > Scope** to
+`https://www.googleapis.com/auth/bigquery`. Save, then enable the server under
+**Settings > Danger Zone > Server Availability**.
 
 ## Open questions
 
