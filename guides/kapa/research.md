@@ -39,7 +39,7 @@ Use the catalogue-only path selected by `speakeasy_add_server: catalog`: open **
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Automatic setup should discover authorization server `https://mcp.kapa.ai/mcp` and **Dynamic Client Registration (DCR)**. No client ID or secret is entered. If recovery is needed, use **Settings > Sign-in > Credentials**, match the Kapa server, issuer, and DCR method, and keep or enable the matching credential before continuing to the availability check. Only when there is no match, add a new credential using **Each person's own account**, **New from scratch**, the discovered authorization server, and DCR. Leave **Scopes** empty so Speakeasy requests the issuer-advertised `openid` scope, then select **Add credential**. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [OAuth observations; Speakeasy doctrine; Speakeasy OAuth doctrine]
+Automatic setup should discover authorization server `https://mcp.kapa.ai/mcp` and **Dynamic Client Registration (DCR)**. No client ID or secret is entered. If recovery is needed, a Speakeasy organization administrator uses **Settings > Sign-in > Credentials**, matches the Kapa server, issuer, and DCR method, and keeps or enables the matching credential before continuing to the availability check. Project write access alone does not expose **Turn on** or **Add credential**. Only when there is no match, the organization administrator adds a new credential using **Each person's own account**, **New from scratch**, the discovered authorization server, and DCR. Leave **Scopes** empty so Speakeasy requests the issuer-advertised `openid` scope, then select **Add credential**. If the completed server remains disabled, use **Settings > General > Availability**, choose **Enabled**, save, and continue if prompted. [OAuth observations; Speakeasy doctrine; Speakeasy OAuth doctrine]
 
 The first time each person uses the server, Kapa opens browser consent and login. The tools then act with that person's Kapa project permissions. [Provider reference]
 
@@ -48,7 +48,7 @@ The first time each person uses the server, Kapa opens browser consent and login
 - `external.md` account and permission requirements, lack of provider-side credential setup, and first-use browser sign-in: Kapa Platform MCP server reference and overview.
 - `speakeasy.md` endpoint, per-user identity, DCR, issuer, scope, and lack of manually supplied OAuth credentials: Kapa documentation plus live endpoint observations.
 - `speakeasy.md` catalogue identity and endpoint: Speakeasy catalogue entry `ai.kapa/mcp`.
-- `speakeasy.md` navigation, identity labels, automatic setup, and disabled-state recovery: `doctrine/speakeasy-setup.md` and `doctrine/ai-control-plane-oauth.md`.
+- `speakeasy.md` navigation, identity labels, automatic setup, and disabled-state recovery: `doctrine/speakeasy-setup.md`, `doctrine/ai-control-plane-oauth.md`, and the organization-administrator permission clarification from maintainer review on PR #319.
 
 ## Sources
 
@@ -61,6 +61,7 @@ The first time each person uses the server, Kapa opens browser consent and login
 7. **Catalogue:** entry `ai.kapa/mcp`, version `1.0.0`, read from the Speakeasy code-driven catalogue on 2026-12-16.
 8. **Speakeasy doctrine:** `doctrine/speakeasy-setup.md`, read 2026-12-16.
 9. **Speakeasy OAuth doctrine:** `doctrine/ai-control-plane-oauth.md`, read 2026-12-16.
+10. **Speakeasy permission clarification:** maintainer review on PR #319 established that an organization administrator must turn on or add credentials; observed 2026-12-17.
 
 ## Research limitations and unverified claims
 

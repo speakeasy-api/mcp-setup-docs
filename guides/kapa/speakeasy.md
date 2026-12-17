@@ -20,7 +20,7 @@ When it adds the server, Speakeasy discovers Kapa's authorization server and con
 
 Speakeasy normally configures the Kapa credential while adding the server. It should use **Each person's own account**, authorization server `https://mcp.kapa.ai/mcp`, and **Dynamic Client Registration (DCR)**. Kapa advertises the `openid` scope. There is no client ID or secret to enter.
 
-If automatic setup did not finish:
+If automatic setup did not finish, ask a Speakeasy organization administrator to complete these steps. Project write access alone does not show **Turn on** or **Add credential**.
 
 1. Open **Settings > Sign-in > Credentials**.
 2. Find the credential that matches the Kapa server, `https://mcp.kapa.ai/mcp`, and **Dynamic Client Registration (DCR)**.
