@@ -237,14 +237,18 @@ for phrase in \
   'PULSE_REGISTRY_KEY: ${{ secrets.PULSE_REGISTRY_KEY }}' \
   'PULSE_REGISTRY_TENANT: ${{ secrets.PULSE_REGISTRY_TENANT }}' \
   'PULSE_REGISTRY_URL: ${{ secrets.PULSE_REGISTRY_URL }}' \
-  'secrets.AGENT_PAT || secrets.GITHUB_TOKEN' \
+  'actions/create-github-app-token@' \
+  'repositories: mcp-setup-docs' \
+  'token: ${{ steps.app-token.outputs.token }}' \
+  'GH_PR_TOKEN: ${{ steps.app-token-late.outputs.token }}' \
+  'FACTORY_PR_AUTHOR: app/gram-bot' \
   '$RUNNER_TEMP/issue.json' '$RUNNER_TEMP/export' \
   '$RUNNER_TEMP/run-report.json' '$RUNNER_TEMP/failure-reason.txt' \
   'RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'; do
   grep -Fq "$phrase" "$WORKFLOW" || fail "missing workflow contract: $phrase"
 done
 
-for forbidden in 'actions/setup-node' 'npm ' 'pipeline/' ' p''i ' 'PI_API_KEY' 'id-token:' 'actions: write'; do
+for forbidden in 'actions/setup-node' 'npm ' 'pipeline/' ' p''i ' 'PI_API_KEY' 'id-token:' 'actions: write' 'AGENT_PAT' 'permission-issues'; do
   if grep -Fiq "$forbidden" "$WORKFLOW"; then fail "forbidden draft workflow content: $forbidden"; fi
 done
 
@@ -364,7 +368,8 @@ for spec in \
   'Cleanup labels:cleanup'; do
   assert_step_contains "${spec%%:*}" "bash \"\$PUBLISHER_PATH\" ${spec#*:}"
 done
-assert_eq '9' "$(grep -Fc "bash \"\$PUBLISHER_PATH\"" "$WORKFLOW")"
+# Report outcome has a fail call per branch, including the push-credential one.
+assert_eq '10' "$(grep -Fc "bash \"\$PUBLISHER_PATH\"" "$WORKFLOW")"
 
 # Confirmed publication must be repaired by notification, never republished.
 # shellcheck disable=SC2016
@@ -476,12 +481,22 @@ for secret in PULSE_REGISTRY_KEY PULSE_REGISTRY_TENANT PULSE_REGISTRY_URL; do
   assert_eq 'Prepare catalog snapshot' "$(steps_with "secrets.$secret")"
 done
 assert_eq 'Run Kit' "$(steps_with 'secrets.OPENROUTER_API_KEY')"
+assert_eq $'Mint a gram-bot token\nMint a fresh gram-bot token' "$(steps_with 'secrets.GRAM_BOT_PRIVATE_KEY')"
+assert_eq $'Mint a gram-bot token\nMint a fresh gram-bot token' "$(steps_with 'secrets.GRAM_BOT_APP_ID')"
+# The App token only checks out, pushes and opens PRs; issue work uses GITHUB_TOKEN.
+assert_eq $'Checkout\nRefresh push credential\nPublish guide' "$(steps_with 'outputs.token')"
+# shellcheck disable=SC2016
+assert_step_contains 'Publish guide' 'GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}'
+# Publishing needs the refreshed push credential; a failed refresh is reported.
+assert_step_contains 'Refresh push credential' 'id: refresh_push_credential'
+assert_step_contains 'Publish guide' "steps.refresh_push_credential.outcome == 'success'"
+assert_step_contains 'Report outcome' 'PUBLISH_CREDENTIAL_FAILED'
 while IFS= read -r step; do
   case "$step" in
-    Checkout|'Set up publisher'|'Preflight existing factory work'|'Refuse non-factory pull request'|'Transition labels'|'Prepare issue input'|'Publish guide'|'Report outcome'|'Cleanup labels'|'Bootstrap failure fallback') ;;
+    'Set up publisher'|'Preflight existing factory work'|'Refuse non-factory pull request'|'Transition labels'|'Prepare issue input'|'Publish guide'|'Report outcome'|'Cleanup labels'|'Bootstrap failure fallback') ;;
     *) fail "GitHub credential escapes host step scope: $step" ;;
   esac
-done < <(steps_with 'secrets.AGENT_PAT || secrets.GITHUB_TOKEN')
+done < <(steps_with 'secrets.GITHUB_TOKEN')
 
 bootstrap="$(step_block 'Bootstrap failure fallback')"
 # Literal shell text is the embedded-script contract under test.

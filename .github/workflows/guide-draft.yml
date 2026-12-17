@@ -18,13 +18,30 @@ jobs:
       pull-requests: write
 
     steps:
+      # Guide branches and PRs must come from an App, not GITHUB_TOKEN: GitHub
+      # does not fire pull_request workflows for GITHUB_TOKEN pushes, so guide CI
+      # would never run on them. The App has no issues permission, so issue
+      # labels and comments use GITHUB_TOKEN. Minting here fails fast before
+      # Kit runs; the token lasts an hour, so publishing mints a fresh one.
+      - name: Mint a gram-bot token
+        id: app-token
+        timeout-minutes: 3
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GRAM_BOT_APP_ID }}
+          private-key: ${{ secrets.GRAM_BOT_PRIVATE_KEY }}
+          owner: speakeasy-api
+          repositories: mcp-setup-docs
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Checkout
         timeout-minutes: 5
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-          token: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Configure runner temp
         timeout-minutes: 3
@@ -36,7 +53,7 @@ jobs:
         timeout-minutes: 3
         id: publisher_setup
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
@@ -52,8 +69,9 @@ jobs:
         timeout-minutes: 3
         id: preflight
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+          FACTORY_PR_AUTHOR: app/gram-bot
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           printf '%s\n' 'Preflight failed.' >"$RUNNER_TEMP/failure-reason.txt"
@@ -64,7 +82,7 @@ jobs:
         id: refusal
         if: success() && steps.preflight.outputs.refused == 'true'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
@@ -90,7 +108,7 @@ jobs:
         id: transition
         if: success() && steps.refusal.outcome != 'success'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
@@ -102,7 +120,7 @@ jobs:
         id: prepare_input
         if: success() && steps.refusal.outcome != 'success'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
           printf '%s\n' 'Issue input preparation failed.' >"$RUNNER_TEMP/failure-reason.txt"
@@ -202,12 +220,42 @@ jobs:
           printf '%s\n' 'Factory export validation failed.' >"$RUNNER_TEMP/failure-reason.txt"
           bash factory/scripts/validate.sh "$RUNNER_TEMP/export" "$GITHUB_WORKSPACE"
 
+      # Kit can outlast the first token, so publish with a fresh one. It also
+      # replaces the push credential checkout stored in the local config.
+      - name: Mint a fresh gram-bot token
+        id: app-token-late
+        timeout-minutes: 3
+        if: always() && !cancelled() && steps.validate.outcome == 'success' && steps.publication_gate.outputs.ready == 'true'
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GRAM_BOT_APP_ID }}
+          private-key: ${{ secrets.GRAM_BOT_PRIVATE_KEY }}
+          owner: speakeasy-api
+          repositories: mcp-setup-docs
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Refresh push credential
+        id: refresh_push_credential
+        timeout-minutes: 1
+        if: always() && !cancelled() && steps.app-token-late.outcome == 'success'
+        env:
+          APP_TOKEN: ${{ steps.app-token-late.outputs.token }}
+        run: |
+          basic=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$basic"
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $basic"
+
       - name: Publish guide
         id: publish
         timeout-minutes: 3
-        if: always() && !cancelled() && steps.validate.outcome == 'success' && steps.publication_gate.outputs.ready == 'true'
+        if: always() && !cancelled() && steps.validate.outcome == 'success' && steps.publication_gate.outputs.ready == 'true' && steps.refresh_push_credential.outcome == 'success'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          # Issue labels and comments; pull request calls use GH_PR_TOKEN.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PR_TOKEN: ${{ steps.app-token-late.outputs.token }}
+          FACTORY_PR_AUTHOR: app/gram-bot
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           RESUME: ${{ steps.preflight.outputs.resume }}
@@ -224,13 +272,18 @@ jobs:
         timeout-minutes: 3
         if: always() && !cancelled() && steps.publisher_setup.outcome == 'success' && steps.refusal.outcome != 'success' && steps.publish.outcome != 'success'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PUBLISH_CREDENTIAL_FAILED: ${{ steps.validate.outcome == 'success' && steps.publication_gate.outputs.ready == 'true' && steps.refresh_push_credential.outcome != 'success' }}
         run: |
           if [[ -e "$FACTORY_PUBLICATION_RECEIPT" || -L "$FACTORY_PUBLICATION_RECEIPT" ]]; then
             bash "$PUBLISHER_PATH" notify-publication "$RUNNER_TEMP/run-report.json" "$FACTORY_PUBLICATION_RECEIPT"
           elif [[ -e "$RUNNER_TEMP/guide-factory-publication/publication-started.json" ]]; then
+            bash "$PUBLISHER_PATH" fail "$RUNNER_TEMP/failure-reason.txt"
+          elif [[ ${PUBLISH_CREDENTIAL_FAILED:-} == true ]]; then
+            # The guide passed validation, but no push credential was set up.
+            printf '%s\n' 'The guide is ready, but the gram-bot push credential could not be set up, so nothing was published.' >"$RUNNER_TEMP/failure-reason.txt"
             bash "$PUBLISHER_PATH" fail "$RUNNER_TEMP/failure-reason.txt"
           elif bash "$RUNNER_TEMP/guide-factory-publisher/factory/scripts/validate-report.sh" "$RUNNER_TEMP/run-report.json" >/dev/null 2>&1; then
             bash "$PUBLISHER_PATH" notify "$RUNNER_TEMP/run-report.json"
@@ -243,7 +296,7 @@ jobs:
         id: cleanup
         if: always() && steps.publisher_setup.outcome == 'success'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: bash "$PUBLISHER_PATH" cleanup
@@ -253,7 +306,7 @@ jobs:
         id: bootstrap_failure
         if: always() && steps.publisher_setup.outcome != 'success'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

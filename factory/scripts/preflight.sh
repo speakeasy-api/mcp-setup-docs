@@ -65,7 +65,9 @@ while IFS= read -r pr; do
   [[ -n "$pr" ]] || continue
   login="$(jq -r '.author.login // empty' <<<"$pr")"
   [[ -n "$login" ]] || continue
-  if is_collaborator "$login"; then
+  # The factory's own App (FACTORY_PR_AUTHOR, e.g. app/gram-bot) is not a
+  # collaborator, so trust it by name; everyone else must be a collaborator.
+  if [[ -n ${FACTORY_PR_AUTHOR:-} && "$login" == "$FACTORY_PR_AUTHOR" ]] || is_collaborator "$login"; then
     head="$(jq -r '.headRefName' <<<"$pr")"
     if [[ "$head" == "$prefix"* ]]; then
       printf '%s\n' "$pr" >>"$factory_prs"
