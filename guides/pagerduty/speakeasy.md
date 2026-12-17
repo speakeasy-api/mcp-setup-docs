@@ -25,26 +25,29 @@ The server can remain disabled until you add the credentials.
 ### Connect your credentials {#connect-speakeasy-credentials}
 
 1. Open **Settings > Sign-in > Credentials**.
-2. Look for a matching PagerDuty credential. Keep it when it is enabled, or
-   select **Turn on** when it is disabled.
-3. If no matching credential exists, select **Add credential**.
-4. Choose **Each person's own account**.
-5. Choose **New from scratch**.
-6. Confirm the Authorization Server is:
+2. Look for a PagerDuty credential that uses **Manual** registration and whose
+   Client ID matches the PagerDuty app you registered. Keep it when it is
+   enabled, or select **Turn on** when it is disabled.
+3. If a PagerDuty credential uses automatic CIMD registration or a different
+   Client ID, turn it off. PagerDuty does not permit Speakeasy to use CIMD.
+4. If no matching manual credential is enabled, select **Add credential**.
+5. Choose **Each person's own account**.
+6. Choose **New from scratch**.
+7. Confirm the Authorization Server is:
 
    ```text
    https://app.pagerduty.com/global/oauth/anonymous
    ```
 
-7. Set **Client Type** to **Manual**.
-8. Paste the [PagerDuty Client ID](external.md#copy-client-credentials) into
-   **Client ID**.
-9. Paste the [PagerDuty Client Secret](external.md#copy-client-credentials)
-   into **Client Secret (optional)**. PagerDuty requires the secret.
-10. Under **Scopes**, enter `write`.
-11. Confirm the displayed **Redirect URI** matches the value you entered when
+8. Set **Client Type** to **Manual**.
+9. Paste the [PagerDuty Client ID](external.md#copy-client-credentials) into
+   **Client ID**. This ID must belong to the PagerDuty app you registered.
+10. Paste the [PagerDuty Client Secret](external.md#copy-client-credentials)
+    into **Client Secret (optional)**. PagerDuty requires the secret.
+11. Under **Scopes**, enter `write`.
+12. Confirm the displayed **Redirect URI** matches the value you entered when
     you [configured OAuth](external.md#configure-oauth).
-12. Select **Add credential**.
+13. Select **Add credential**.
 
 If the server remains disabled after credential setup, open **Settings >
 General > Availability**, choose **Enabled**, select **Save**, then select

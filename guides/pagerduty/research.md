@@ -137,16 +137,19 @@ manual credentials are configured; use **Finish setup** when offered.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open **Settings > Sign-in > Credentials** and look for a matching PagerDuty
-credential. Keep an enabled match or select **Turn on** for a disabled match.
-Only when no match exists, select **Add credential** and configure **Each
-person's own account** against
+Open **Settings > Sign-in > Credentials** and look for a PagerDuty credential
+that uses **Manual** registration and whose Client ID matches the PagerDuty app
+registered in External setup. Keep that credential when enabled, or select
+**Turn on** when disabled. Turn off a PagerDuty credential that uses automatic
+CIMD registration or a different Client ID; PagerDuty does not permit Speakeasy
+to use CIMD. If no matching manual credential is enabled, select **Add
+credential** and configure **Each person's own account** against
 `https://app.pagerduty.com/global/oauth/anonymous` with **New from scratch**,
-**Manual** client type, the **Client ID**, required **Client Secret (optional)**,
-and `write` under **Scopes**. Confirm the displayed **Redirect URI** matches the
-value registered with PagerDuty, then add the credential. If the server remains
-disabled after setup, enable it under **Settings > General > Availability**.
-Each person signs in to PagerDuty when first prompted.
+**Manual** client type, the matching **Client ID**, required **Client Secret
+(optional)**, and `write` under **Scopes**. Confirm the displayed **Redirect
+URI** matches the value registered with PagerDuty, then add the credential. If
+the server remains disabled after setup, enable it under **Settings > General >
+Availability**. Each person signs in to PagerDuty when first prompted.
 
 ## Research limitations and open questions
 
