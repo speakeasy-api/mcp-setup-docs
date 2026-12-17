@@ -530,12 +530,18 @@ Per-guide values:
 - Further-reading URL:
   `https://docs.cloud.google.com/compute/docs/use-compute-engine-mcp`.
 
-### Add the server in Speakeasy {#add-server-in-speakeasy}
+### Guided setup (recommended) {#guided-setup}
+
+The catalog entry opens a guided setup after **User Identity** is selected. It
+walks through Google Cloud access, OAuth consent and client registration, then
+saves the credentials, signs the user in, and tests the connection.
+
+### Manual setup: add the server in Speakeasy {#add-server-in-speakeasy}
 
 Catalog path with **User Identity** selected in **Add to Project**, per the
 values above.
 
-### Connect your credentials {#connect-speakeasy-credentials}
+### Manual setup: connect your credentials {#connect-speakeasy-credentials}
 
 **Settings > Identity** > **User Identity** > Google provider > **Manual**
 with the values above, **Save**, then **Settings > Danger Zone > Server

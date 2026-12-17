@@ -1,5 +1,13 @@
 # Speakeasy setup
 
+## Guided setup (recommended) {#guided-setup}
+
+Speakeasy guides you through preparing Google Cloud access, configuring OAuth, connecting each user, and testing the Compute Engine connection.
+
+In the MCP Catalog, find **Google Compute Engine** and click **Add**. Select **User Identity** to start guided setup.
+
+## Manual setup in Speakeasy
+
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**, then click **Add new** to open **Add MCP server**.
