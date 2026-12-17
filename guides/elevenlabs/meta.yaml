@@ -8,7 +8,7 @@ credential_setup:
   options:
     - id: oauth-cimd
       kind: oauth
-      client_registration: dynamic
+      client_registration: cimd
       upstream_setup: none
   requirements:
     - id: elevenlabs-account

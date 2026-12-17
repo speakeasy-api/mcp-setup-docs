@@ -1,5 +1,23 @@
 # Doctrine changelog
 
+## 2026-12-17 — represent CIMD separately from DCR
+
+Files: `schema/guide.v1.schema.json`, `go/internal/gen/{main.go,main_test.go}`,
+`go/{guides.go,guides_test.go}`, `doctrine/roles/technical-research.md`, and
+`guides/elevenlabs/{meta.yaml,research.md}`.
+
+GRW-616 found that schema version 1 forced ElevenLabs' Client ID Metadata
+Document support into `client_registration: dynamic`, which means DCR to the
+catalogue audit and generated guide consumers. Add `client_registration: cimd`
+and derive `SpeakeasySetup: cimd`, preserving the distinction from DCR while
+keeping the existing manual and DCR mappings unchanged. The live discovery
+for all four ElevenLabs endpoints reports `authSetup=cimd`,
+`supportsCimd=true`, and no DCR registration endpoint.
+
+Invariants I1–I7 are unchanged. I8 — this entry; the provider evidence and
+catalogue discovery result in GRW-616 require an exact metadata value instead
+of the former documented workaround.
+
 One entry per applied doctrine change — role docs, personas, skills, or
 the workflow — newest first: date, files touched, what changed, and the
 evidence (Run Records / Retro Notes) behind it. Required by constitution

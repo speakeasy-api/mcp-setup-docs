@@ -28,7 +28,7 @@ OAuth discovery was probed for all four endpoints on 2026-12-16:
 - Protected-resource metadata advertises these scopes: `convai_read`, `convai_write`, `text_to_speech`, `speech_history_read`, `flows`, `image_video_generation`, `voice_generation`, `ads_read`, `ads_write`, `user_read`, `pronunciation_dictionaries_read`, `pronunciation_dictionaries_write`, and `webhooks_write`. Speakeasy does not require the operator to enter them; ElevenLabs presents the requested permissions during consent.
 - ElevenLabs states that no client registration is needed for clients that support hosted client metadata. The catalogue discovery result was `authSetup=cimd`, `supportsCimd=true`, and `authDiscoveryStatus=complete` for every endpoint.
 
-No provider-side credential or application registration is required. The Metadata uses `client_registration: dynamic` because schema version 1 has no CIMD enum; the Dossier and catalogue entry retain the exact CIMD finding.
+No provider-side credential or application registration is required. The Metadata uses `client_registration: cimd`, matching the Dossier and catalogue entry without implying Dynamic Client Registration support.
 
 ## Console walkthrough
 

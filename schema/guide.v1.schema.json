@@ -81,11 +81,12 @@
           }
         }
       ],
-      "description": "One supported credential-acquisition and credential-presentation path. Consumers derive the Speakeasy-side setup shape from kind + client_registration: open -> none; oauth + dynamic -> dcr; oauth + manual -> manual-oauth; api_key -> headers. That mapping is total (client_registration is required for oauth and forbidden otherwise) and must not be recorded separately.",
+      "description": "One supported credential-acquisition and credential-presentation path. Consumers derive the Speakeasy-side setup shape from kind + client_registration: open -> none; oauth + cimd -> cimd; oauth + dynamic -> dcr; oauth + manual -> manual-oauth; api_key -> headers. That mapping is total (client_registration is required for oauth and forbidden otherwise) and must not be recorded separately.",
       "properties": {
         "client_registration": {
-          "description": "How the OAuth client is registered. Required when kind is oauth; forbidden otherwise.",
+          "description": "How the OAuth client identifies or registers itself. Required when kind is oauth; forbidden otherwise.",
           "enum": [
+            "cimd",
             "dynamic",
             "manual"
           ]

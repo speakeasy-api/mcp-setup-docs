@@ -553,7 +553,7 @@ func TestCredentialOptionsArePopulated(t *testing.T) {
 				t.Errorf("%s/%s: bad UpstreamSetup %q", g.Slug, o.ID, o.UpstreamSetup)
 			}
 			switch o.SpeakeasySetup {
-			case "none", "dcr", "manual-oauth", "headers":
+			case "none", "cimd", "dcr", "manual-oauth", "headers":
 			default:
 				t.Errorf("%s/%s: bad SpeakeasySetup %q", g.Slug, o.ID, o.SpeakeasySetup)
 			}

@@ -203,8 +203,11 @@ Two boundaries to hold:
 - **When in doubt, `provider-steps`.** A wrongly shown guide is noise; a
   wrongly hidden one strands the reader with no instructions.
 
-Do not record what happens inside Speakeasy here — that is derived from
-`kind` + `client_registration` and must never be written by hand. If a DCR
+For OAuth, record `client_registration: cimd` for Client ID Metadata
+Documents, `dynamic` for Dynamic Client Registration, or `manual` for a
+pre-registered client. Do not record what happens inside Speakeasy here — that
+is derived from `kind` + `client_registration` and must never be written by
+hand. If a DCR
 provider requires the reader to paste an **Issuer URL** because the Control
 Plane cannot discover it, the derivation has no way to express the extra
 work: raise an open question rather than filing it as ordinary DCR.

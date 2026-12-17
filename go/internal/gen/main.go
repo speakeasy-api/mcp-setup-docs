@@ -114,13 +114,15 @@ func deriveSpeakeasySetup(slug string, o credentialOptionMeta) (string, error) {
 		return "headers", nil
 	case "oauth":
 		switch o.ClientRegistration {
+		case "cimd":
+			return "cimd", nil
 		case "dynamic":
 			return "dcr", nil
 		case "manual":
 			return "manual-oauth", nil
 		default:
 			return "", fmt.Errorf(
-				"%s: option %s: kind oauth needs client_registration dynamic or manual, got %q",
+				"%s: option %s: kind oauth needs client_registration cimd, dynamic, or manual, got %q",
 				slug, o.ID, o.ClientRegistration)
 		}
 	default:

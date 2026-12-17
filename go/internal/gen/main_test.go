@@ -322,6 +322,7 @@ func TestDeriveSpeakeasySetup(t *testing.T) {
 	}{
 		{"open", credentialOptionMeta{ID: "public", Kind: "open"}, "none"},
 		{"api key", credentialOptionMeta{ID: "token", Kind: "api_key"}, "headers"},
+		{"oauth cimd", credentialOptionMeta{ID: "o", Kind: "oauth", ClientRegistration: "cimd"}, "cimd"},
 		{"oauth dcr", credentialOptionMeta{ID: "o", Kind: "oauth", ClientRegistration: "dynamic"}, "dcr"},
 		{"oauth manual", credentialOptionMeta{ID: "o", Kind: "oauth", ClientRegistration: "manual"}, "manual-oauth"},
 	} {
