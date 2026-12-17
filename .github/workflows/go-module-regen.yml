@@ -25,22 +25,25 @@ jobs:
   regen:
     runs-on: ubuntu-latest
     steps:
-      - name: Require AGENT_PAT
-        env:
-          AGENT_PAT: ${{ secrets.AGENT_PAT }}
-        run: |
-          set -euo pipefail
-          if [ -z "${AGENT_PAT}" ]; then
-            echo "AGENT_PAT is required so chore/go-module-regen PRs trigger Go module CI."
-            echo "GITHUB_TOKEN-authored PRs do not fire pull_request workflows."
-            exit 1
-          fi
+      # The regen PR must be authored by an App, not GITHUB_TOKEN: GitHub does
+      # not fire pull_request workflows for GITHUB_TOKEN pushes, so Go module
+      # CI would never run on it. Scoped to this repo and valid for an hour.
+      - name: Mint a gram-bot token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GRAM_BOT_APP_ID }}
+          private-key: ${{ secrets.GRAM_BOT_PRIVATE_KEY }}
+          owner: speakeasy-api
+          repositories: mcp-setup-docs
+          permission-contents: write
+          permission-pull-requests: write
 
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.AGENT_PAT }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - uses: actions/setup-go@v5
         with:
@@ -68,12 +71,12 @@ jobs:
       - name: Open or update regen PR
         if: steps.drift.outputs.dirty == 'true'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           BRANCH: chore/go-module-regen
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "gram-bot[bot]"
+          git config user.email "gram-bot[bot]@users.noreply.github.com"
 
           git checkout -B "$BRANCH"
           git add -A -- go/
@@ -168,10 +171,14 @@ jobs:
               --body-file "$body_file"
           fi
 
+      # GITHUB_TOKEN (issues: write above) so a failure to mint the App token
+      # is still reported. That failure also skips checkout, so GH_REPO names
+      # the repository instead of the working tree.
       - name: Report failure
         if: failure()
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
