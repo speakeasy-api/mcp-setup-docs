@@ -22,16 +22,16 @@ type Remote struct {
 type CredentialOption struct {
 	ID   string
 	Kind string // "api_key", "oauth", or "open"
-	// ClientRegistration is "dynamic" or "manual" when Kind is "oauth",
-	// and empty otherwise.
+	// ClientRegistration is "cimd", "dynamic", or "manual" when Kind is
+	// "oauth", and empty otherwise.
 	ClientRegistration string
 	// UpstreamSetup is "none" when the reader opens nothing at the provider,
 	// and "provider-steps" when they must do something there — including
 	// lookups, such as finding a region-specific URL, that configure nothing.
 	UpstreamSetup string
 	// SpeakeasySetup is the work this option needs in the Speakeasy AI
-	// Control Plane: "none", "dcr", "manual-oauth", or "headers". Derived
-	// from Kind and ClientRegistration at generation time.
+	// Control Plane: "none", "cimd", "dcr", "manual-oauth", or "headers".
+	// Derived from Kind and ClientRegistration at generation time.
 	SpeakeasySetup string
 }
 

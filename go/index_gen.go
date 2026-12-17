@@ -327,7 +327,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "singapore", URL: "https://api.sg.residency.elevenlabs.io/v1/mcp", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
-			{ID: "oauth-cimd", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+			{ID: "oauth-cimd", Kind: "oauth", ClientRegistration: "cimd", UpstreamSetup: "none", SpeakeasySetup: "cimd"},
 		},
 	},
 	"excalidraw": {
