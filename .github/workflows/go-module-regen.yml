@@ -53,9 +53,13 @@ jobs:
             go/go.mod
             go/internal/gen/go.sum
 
+      # Clean output tree, matching Go module CI, so stale generated files are
+      # deleted here rather than failing CI.
       - name: Regenerate publishable tree
-        working-directory: go/internal/gen
-        run: go run .
+        run: |
+          set -euo pipefail
+          rm -rf go/generated go/index_gen.go
+          (cd go/internal/gen && go run .)
 
       - name: Detect drift
         id: drift

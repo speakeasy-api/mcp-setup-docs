@@ -34,6 +34,7 @@ concurrency:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   release:
@@ -84,6 +85,7 @@ jobs:
             esac
           fi
           echo "Bump: $bump"
+          echo "bump=$bump" >> "$GITHUB_OUTPUT"
 
           latest="$(git tag -l 'go/v*' --sort=-v:refname | grep -E '^go/v[0-9]+\.[0-9]+\.[0-9]+$' | head -1 || true)"
           if [ -z "$latest" ]; then
@@ -109,21 +111,37 @@ jobs:
           echo "Next tag: $next (module @${module_ver})"
 
       # Guides often merge while a regen PR is in flight, so main can be ahead of
-      # its embed. Never tag that, but don't fail either: go-module-regen has
-      # already refreshed its PR with the newer guides, and merging it releases.
+      # its embed. Never tag that. Skip quietly only when the release is sure to
+      # resume: an open regen PR carries the newer guides and releases when it
+      # merges. Fail with instructions when it wouldn't, or when this commit
+      # asked for a minor or major bump the regen merge would turn into a patch.
       - name: Check the embed matches main
         id: sync
         if: steps.ver.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          BUMP: ${{ steps.ver.outputs.bump }}
         run: |
           set -euo pipefail
+          rm -rf go/generated go/index_gen.go
           (cd go/internal/gen && go run .)
-          if [ -n "$(git status --porcelain -- go/)" ]; then
-            echo "::notice::go/ is behind guides/ on main, so not tagging. The open regen PR carries the newer guides and releases when it merges."
-            git status --porcelain -- go/
-            echo "current=false" >> "$GITHUB_OUTPUT"
-          else
+          if [ -z "$(git status --porcelain -- go/)" ]; then
             echo "current=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          git status --porcelain -- go/
+          if [ "$BUMP" != patch ]; then
+            echo "::error::This commit asks for a ${BUMP} release, but go/ is behind guides/ on main. Merge the open regen PR, then run Go module release by hand with bump=${BUMP}."
+            exit 1
+          fi
+          open="$(gh pr list --head chore/go-module-regen --base main --state open --json number --jq length)"
+          if [ "$open" = 0 ]; then
+            echo "::error::go/ is behind guides/ on main and no regen PR is open, so nothing will release it. Run Go module regen by hand (workflow_dispatch)."
+            exit 1
+          fi
+          echo "::notice::go/ is behind guides/ on main, so not tagging. The open regen PR carries the newer guides and releases when it merges."
+          echo "current=false" >> "$GITHUB_OUTPUT"
 
       - name: Verify module before tagging
         if: steps.ver.outputs.skip != 'true' && steps.sync.outputs.current == 'true'

@@ -258,6 +258,14 @@ for secret in GH_TOKEN AGENT_PAT GITHUB_TOKEN PULSE_REGISTRY_KEY PULSE_REGISTRY_
   if grep -Fq "$secret" <<<"$kit_step"; then fail "Kit step receives forbidden secret: $secret"; fi
 done
 if grep -Eq '(^|[[:space:]])gh[[:space:]]' <<<"$kit_step"; then fail 'Kit step runs gh directly'; fi
+# Kit must not inherit the gram-bot credential checkout stored in git config.
+drop_line="$(grep -nF '      - name: Drop the push credential before Kit' "$WORKFLOW" | cut -d: -f1)"
+kit_name_line="$(grep -nF '      - name: Run Kit' "$WORKFLOW" | cut -d: -f1)"
+checkout_line="$(grep -nF '      - name: Checkout resume branch and sync main' "$WORKFLOW" | cut -d: -f1)"
+[[ -n "$drop_line" && "$checkout_line" -lt "$drop_line" && "$drop_line" -lt "$kit_name_line" ]] ||
+  fail 'push credential must be dropped after the last fetch and before Run Kit'
+assert_step_contains 'Drop the push credential before Kit' 'git config --local --unset-all http.https://github.com/.extraheader'
+assert_step_contains 'Drop the push credential before Kit' 'refusing to run Kit'
 
 previous=0
 for script in preflight.sh prepare-input.sh prepare-catalog.sh run-kit.sh validate.sh 'PUBLISHER_PATH" publish' 'PUBLISHER_PATH" cleanup'; do

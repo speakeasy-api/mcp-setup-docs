@@ -211,8 +211,10 @@ jobs:
               echo
               cat "$NOTES_FILE"
             fi
-            # No checklist: aicp's PR lint fails on unticked boxes, and CI
-            # already covers go mod tidy and the setup docs lookups.
+            echo
+            # Plain prose, not a checklist: aicp's PR lint fails on unticked boxes.
+            echo "## Before merging"
+            echo "CI checks \`go mod tidy\` and a sample lookup, not every guide. Open the dashboard Setup tab for one server whose guide this release added or changed, and check the guide still shows."
           } > "$body_file"
 
           existing="$(gh pr list --repo "$CONSUMER_REPO" --head "$BUMP_BRANCH" --state open \
