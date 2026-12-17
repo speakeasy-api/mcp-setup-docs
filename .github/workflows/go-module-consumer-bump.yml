@@ -1,6 +1,6 @@
 name: Go module consumer bump
 
-# After a go/vX.Y.Z tag lands, open (or refresh) a PR on the consumer repo that
+# After a go/vX.Y.Z tag lands, open (or refresh) a PR on each consumer repo that
 # pins the new module version in go.mod and its setup corpus citation. The branch is
 # machine-owned: every release rebuilds it from the consumer default branch and
 # force-pushes, so a single PR always shows the newest version.
@@ -23,15 +23,22 @@ permissions:
   contents: read
 
 env:
-  CONSUMER_REPO: speakeasy-api/gram
   MODULE_PATH: github.com/speakeasy-api/mcp-setup-docs/go
   BUMP_BRANCH: chore/bump-mcp-setup-docs-go
 
 jobs:
   bump:
     runs-on: ubuntu-latest
+    # The dashboard is served from aicp; gram still pins the module too. One
+    # consumer failing must not hold back the other's bump.
+    strategy:
+      fail-fast: false
+      matrix:
+        consumer: [aicp, gram]
+    env:
+      CONSUMER_REPO: speakeasy-api/${{ matrix.consumer }}
     steps:
-      # Scoped to the consumer repo and valid for an hour, unlike a PAT.
+      # Scoped to one consumer repo and valid for an hour, unlike a PAT.
       - name: Mint a gram-bot token
         id: app-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
@@ -39,7 +46,7 @@ jobs:
           app-id: ${{ secrets.GRAM_BOT_APP_ID }}
           private-key: ${{ secrets.GRAM_BOT_PRIVATE_KEY }}
           owner: speakeasy-api
-          repositories: gram
+          repositories: ${{ matrix.consumer }}
           permission-contents: write
           permission-pull-requests: write
 

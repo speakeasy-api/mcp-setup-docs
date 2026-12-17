@@ -39,11 +39,24 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # The tag must be pushed by an App, not GITHUB_TOKEN: GitHub does not
+      # fire workflows for GITHUB_TOKEN pushes, so go-module-consumer-bump
+      # would never run. Scoped to this repo and valid for an hour.
+      - name: Mint a gram-bot token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GRAM_BOT_APP_ID }}
+          private-key: ${{ secrets.GRAM_BOT_PRIVATE_KEY }}
+          owner: speakeasy-api
+          repositories: mcp-setup-docs
+          permission-contents: write
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - uses: actions/setup-go@v5
         with:
@@ -116,7 +129,7 @@ jobs:
       - name: Create tag and GitHub Release
         if: steps.ver.outputs.skip != 'true'
         env:
-          GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           TAG: ${{ steps.ver.outputs.tag }}
           MODULE_VER: ${{ steps.ver.outputs.module_ver }}
           PREV: ${{ steps.ver.outputs.latest }}
@@ -126,8 +139,8 @@ jobs:
             echo "Tag $TAG already exists; nothing to do"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "gram-bot[bot]"
+          git config user.email "gram-bot[bot]@users.noreply.github.com"
           git tag -a "$TAG" -m "mcp-setup-docs Go module ${MODULE_VER}"
           git push origin "$TAG"
 
