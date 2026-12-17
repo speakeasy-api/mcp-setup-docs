@@ -141,7 +141,8 @@ notify_report() {
     || die 'could not inspect outcome comments'
   comment_id=$(jq -er --arg viewer "$viewer" --arg marker "<!-- guide-factory-status:$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT -->" '
     if type != "array" or any(.[]; type != "array") then error("invalid comment pages") else add // [] end |
-    [.[] | select((.user.login | sub("\\[bot\\]$"; "")) == ($viewer | sub("\\[bot\\]$"; "")) and (.body | type == "string") and
+    [.[] | select((.user.login? | type == "string") and
+      (.user.login | sub("\\[bot\\]$"; "")) == ($viewer | sub("\\[bot\\]$"; "")) and (.body | type == "string") and
       (.body | split("\n") | index($marker) != null))] |
     if length == 0 then "" elif length == 1 and
       (.[0].id | type == "number" and floor == . and . > 0) then .[0].id | tostring

@@ -368,7 +368,8 @@ for spec in \
   'Cleanup labels:cleanup'; do
   assert_step_contains "${spec%%:*}" "bash \"\$PUBLISHER_PATH\" ${spec#*:}"
 done
-assert_eq '9' "$(grep -Fc "bash \"\$PUBLISHER_PATH\"" "$WORKFLOW")"
+# Report outcome has a fail call per branch, including the push-credential one.
+assert_eq '10' "$(grep -Fc "bash \"\$PUBLISHER_PATH\"" "$WORKFLOW")"
 
 # Confirmed publication must be repaired by notification, never republished.
 # shellcheck disable=SC2016
@@ -484,7 +485,12 @@ assert_eq $'Mint a gram-bot token\nMint a fresh gram-bot token' "$(steps_with 's
 assert_eq $'Mint a gram-bot token\nMint a fresh gram-bot token' "$(steps_with 'secrets.GRAM_BOT_APP_ID')"
 # The App token only checks out, pushes and opens PRs; issue work uses GITHUB_TOKEN.
 assert_eq $'Checkout\nRefresh push credential\nPublish guide' "$(steps_with 'outputs.token')"
+# shellcheck disable=SC2016
 assert_step_contains 'Publish guide' 'GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}'
+# Publishing needs the refreshed push credential; a failed refresh is reported.
+assert_step_contains 'Refresh push credential' 'id: refresh_push_credential'
+assert_step_contains 'Publish guide' "steps.refresh_push_credential.outcome == 'success'"
+assert_step_contains 'Report outcome' 'PUBLISH_CREDENTIAL_FAILED'
 while IFS= read -r step; do
   case "$step" in
     'Set up publisher'|'Preflight existing factory work'|'Refuse non-factory pull request'|'Transition labels'|'Prepare issue input'|'Publish guide'|'Report outcome'|'Cleanup labels'|'Bootstrap failure fallback') ;;

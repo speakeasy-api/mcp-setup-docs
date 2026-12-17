@@ -445,6 +445,11 @@ test_notify_only_and_trusted_logs() {
   assert_contains 'issues/comments/99' "$(cat "$GH_LOG")"
   assert_not_contains 'issues/comments/98' "$(cat "$GH_LOG")"
   assert_not_contains 'issue comment 42' "$(cat "$GH_LOG")"
+  # A comment with no author (deleted account) is skipped, not fatal.
+  export GH_COMMENTS_JSON='[{"id":97,"user":null,"body":"Old comment"}]'
+  : >"$GH_LOG"
+  bash "$SCRIPT" notify "$report" || fail 'authorless comment blocked the outcome'
+  assert_contains 'issue comment 42' "$(cat "$GH_LOG")"
   unset GH_COMMENTS_JSON
   for url in '' https://github.com/acme/docs/actions/runs/9001/artifacts/raw/123 https://github.com/acme/other/actions/runs/9001/artifacts/123 https://github.com/acme/docs/actions/runs/9002/artifacts/123; do
     : >"$COMMENT_LOG"
