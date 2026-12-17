@@ -1,5 +1,13 @@
 # Speakeasy setup
 
+## Guided setup (recommended) {#guided-setup}
+
+Speakeasy guides you through preparing Google Cloud access, configuring OAuth, connecting each user, and testing the Compute Engine connection.
+
+In the MCP Catalog, find **Google Compute Engine** and click **Add**. Select **User Identity** to start guided setup.
+
+## Manual setup in Speakeasy
+
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**, then click **Add new** to open **Add MCP server**.
@@ -11,15 +19,14 @@ In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**
 5. Under **Identity**, select **User Identity**. The dialog preselects **No Identity** for this entry, so change it.
 6. Click **Add to Project**.
 7. If the dialog offers a **Guardrails** step, finish it or click **Skip for now**.
-8. When the dialog finishes, the result reads "Added, but disabled until identity is set up." Click **Finish setup** to open the server's **Settings**.
 
-Speakeasy keeps the new server **Disabled** and says to finish setup in **Settings > Identity**. This is expected for Compute Engine; continue with the next section.
+Finishing Add opens the server's **Setup** page. Follow the guided setup above, or continue with the manual fallback below. The server remains disabled until its credentials are configured.
 
 <!-- screenshot: the Google Compute Engine catalog entry's Add to Project dialog with User Identity selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section.
+From the server's **Setup** page, open **Settings > Sign-in > Credentials**.
 
 1. Confirm **User Identity** is selected.
 2. Under **Choose an identity provider**, confirm the preselected Google provider (`https://accounts.google.com`). A new provider shows **Will be created**. If a different provider is preselected, open the picker, search in **Search identity providers…**, and choose the Google provider.
@@ -36,11 +43,11 @@ Open the server's **Settings** and find the **Identity** section.
 
 Turn the server on:
 
-1. Open **Settings > Danger Zone > Server Availability**.
-2. Turn on the switch (**Enable MCP server**) so it shows **Enabled**.
+1. Open **Settings > General > Availability**.
+2. Choose **Enabled**, select **Save**, then select **Continue** if prompted.
 
 Each user who then connects signs in with their own Google account. They need the roles from [Grant IAM roles](external.md#grant-iam-roles) and, while an **External** app's publishing status is **Testing**, a listing under **Test users** in [Configure the consent screen](external.md#consent-screen).
 
-<!-- screenshot: Settings > Identity with User Identity, the Google provider, and Manual selected; credentials redacted -->
+<!-- screenshot: Settings > Sign-in > Credentials with User Identity, the Google provider, and Manual selected; credentials redacted -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Google's Compute Engine MCP documentation](https://docs.cloud.google.com/compute/docs/use-compute-engine-mcp).
