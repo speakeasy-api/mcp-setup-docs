@@ -4,6 +4,7 @@ slug: x
 title: X
 summary: Connect the hosted X MCP server for read-only public-data access using an app-only Bearer Token.
 aliases:
+  - com.x/mcp
   - com.pulsemcp.mirror/xdevplatform-xmcp
 speakeasy_add_server: catalog
 credential_setup:

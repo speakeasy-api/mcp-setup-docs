@@ -700,7 +700,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Slug:               "microsoft-mcp-server-for-it-admins",
 		Title:              "Microsoft MCP Server for IT Admins",
 		Summary:            "Connect Microsoft's hosted MCP server to manage Microsoft Entra users and groups and inspect Intune devices, apps, and policies.",
-		SpeakeasyAddServer: "catalog",
+		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{"com.microsoft/mcp", "microsoft-graph-it-admins"},
 		Remotes: []generatedRemote{
@@ -945,7 +945,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Summary:            "Connect the hosted X MCP server for read-only public-data access using an app-only Bearer Token.",
 		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
-		Aliases:            []string{"com.pulsemcp.mirror/xdevplatform-xmcp"},
+		Aliases:            []string{"com.x/mcp", "com.pulsemcp.mirror/xdevplatform-xmcp"},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://api.x.com/mcp", Transport: "streamable-http", Tenanted: false},
 		},
@@ -1018,6 +1018,7 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"com.pulsemcp.mirror/x-docs":            "x-docs",
 	"com.pulsemcp.mirror/xdevplatform-xmcp": "x",
 	"com.pulsemcp.mirror/zapier":            "zapier",
+	"com.x/mcp":                             "x",
 	"io.fly.mcp/fly":                        "fly",
 	"io.github.github/github-mcp-server":    "github",
 	"io.modernloop/mcp":                     "modernloop",
