@@ -201,7 +201,7 @@ jobs:
             echo "- Pin \`${MODULE_PATH}\` to \`${VERSION}\` (was \`${PREVIOUS}\`)"
             echo "- Update setupguides.PinnedVersion so guide citations match the pinned module"
             echo "- Opened by \`go-module-consumer-bump\` in ${GITHUB_REPOSITORY} after the \`${TAG}\` release"
-            echo "- Branch is machine-owned — the next release force-pushes over it"
+            echo "- Branch is machine-owned: the next release force-pushes over it"
             echo "- If this bump breaks CI, branch off \`${BUMP_BRANCH}\`, fix it there, and close this PR."
             echo "  Commits pushed onto this branch are lost on the next release."
             echo
@@ -211,10 +211,8 @@ jobs:
               echo
               cat "$NOTES_FILE"
             fi
-            echo
-            echo "## Test plan"
-            echo "- [ ] Consumer CI is green (\`go mod tidy\` leaves the tree clean)"
-            echo "- [ ] Setup docs lookups still resolve the guides the release changed"
+            # No checklist: aicp's PR lint fails on unticked boxes, and CI
+            # already covers go mod tidy and the setup docs lookups.
           } > "$body_file"
 
           existing="$(gh pr list --repo "$CONSUMER_REPO" --head "$BUMP_BRANCH" --state open \
