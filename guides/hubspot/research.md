@@ -1,29 +1,24 @@
 ---
 research_version: 1
 slug: hubspot
-researched_at: 2026-07-28T18:22:41Z
+researched_at: 2026-12-16T23:46:15Z
 ---
 
 # HubSpot — Research Dossier
 
-Authoritative source ruling for this guide: the developer-docs setup page
-**"Integrate AI tools with the HubSpot MCP server"** on
-developers.hubspot.com is the source of truth for console UI facts
-(navigation, button and field labels, step order) and for endpoint/auth
-facts. The marketing overview at `developers.hubspot.com/ai-tools/mcp`
-(the canonical target of `developers.hubspot.com/mcp`, which 301-redirects
-to it — observed this run) carries partially stale content ("HubSpot MCP
-server supports OAuth 2.0. Later in 2025, we will align with MCP
-specification requirements for OAuth 2.1 support"; "Create a user-level
-application with read scopes" — the pre-MCP-auth-apps flow) and is used
-only for two facts no other source states: the admin-connects-first
-behavior and the Sensitive Data Properties restriction, both flagged
-where used. The developer changelog is used for product status and for
-capability changes newer than the setup page. The primary setup page, its
-newly published documentation index, the permissions guide, and the live
-OAuth metadata were reverified at `2026-07-28T18:22:41Z`; the setup page
-and live OAuth metadata were re-read on `2026-09-30`, when HubSpot's UI
-names had changed from MCP auth app to MCP connector. The operator also
+Authoritative source ruling for this guide: HubSpot now separates its
+remote-server documentation into **Using the HubSpot MCP server**,
+**Overview of the remote HubSpot MCP server**, and **Create a custom MCP
+connector**. The custom-connector page is the source of truth for console UI
+facts (navigation, button and field labels, and step order); the overview and
+live OAuth metadata are the sources of truth for endpoint and authentication
+facts. The current `developers.hubspot.com/ai-tools/mcp` landing page agrees
+with those sources and no longer contains the stale pre-connector setup or
+admin-connects-first claim recorded in the earlier research. The seven ticket
+sources, the current setup pages, and the live OAuth metadata were rechecked
+at `2026-12-16T23:46:15Z`. HubSpot's documented first-connection setup is
+unchanged: create an MCP connector under **Development > MCP Connectors**,
+copy its client ID and secret, and use OAuth with PKCE. The operator previously
 confirmed that the Speakeasy MCP Catalog contains
 `com.pulsemcp.mirror/hubspot`, titled **HubSpot**, so this Guide uses only the
 catalog add-server path.
@@ -51,7 +46,7 @@ catalog add-server path.
   required for authenticating with HubSpot's MCP server." GA changelog:
   "OAuth 2.1 with PKCE is required for all connections." The OAuth
   client (here, the Speakeasy AI Control Plane) presents the **Client
-  ID** and **Client secret** of an **MCP auth app** created in the
+  ID** and **Client secret** of an **MCP connector** created in the
   HubSpot account (see credential flow). PKCE parameters per the setup
   page's troubleshooting section: "Generate a random `code_verifier`
   (43-128 characters)", "Derive the `code_challenge` from the verifier
@@ -83,45 +78,22 @@ catalog add-server path.
     refresh token requires re-running the full OAuth flow. Handled by
     the connecting client, not a console step.
 - **Scopes are automatic** (setup page, verbatim): "you don't explicitly
-  define the app's scopes. Instead, available scopes are automatically
+  define the connector's scopes. Instead, available scopes are automatically
   determined by two factors: The tools available in the MCP server at
   the time of installation. The permissions that the user chooses to
   grant during installation." There is no scope-selection field anywhere
-  in the MCP auth app UI (see {#scopes-are-automatic}).
+  in the MCP connector UI (see {#scopes-are-automatic}).
 - **Plan/licensing**: GA changelog, verbatim: "The remote HubSpot MCP
   server is graduating from beta and is now generally available to all
   HubSpot accounts." No plan-tier gate is documented anywhere for the
   remote server. The **MCP Auth Apps** UI itself was announced as public
   beta (changelog 2026-01-20; beta live 2026-01-13) and was still
-  labeled "Public Beta" in the Spring 2026 Spotlight (2026-04-14), but
-  the current setup page carries no beta badge (checked explicitly this
-  run) — see open questions.
+  labeled "Public Beta" in the Spring 2026 Spotlight (2026-04-14). The
+  current connector documentation carries no beta badge, so the Guide does
+  not describe the connector UI as beta.
 - **Permissions model** (setup page, verbatim): "All actions respect
   your existing HubSpot user permissions. Users can only view and modify
   records they have access to in HubSpot."
-- **Data access** (setup page, "Supported data and permissions",
-  verbatim lists):
-  - Read access — "CRM records: contacts, companies, deals, tickets,
-    users, carts, invoices, orders, line items, products, quotes,
-    subscriptions, and segments (lists)"; "Activities: calls, emails,
-    meetings, notes, and tasks"; "Content and marketing: blog posts,
-    landing pages, site pages, campaigns, and marketing events."
-  - Write access — "CRM records: contacts, companies, deals, tickets,
-    line items, and products"; "Activities: calls, emails, meetings,
-    notes, and tasks."
-  - **Recorded conflict / newer capability**: the June 2026 developer
-    rollup (2026-06-29) adds landing-page write: "Starting from an
-    existing template or a clone of a page you already have, AI
-    assistants can create, edit, and publish landing pages", with "an
-    explicit confirmation step before the page goes live", and adds
-    content analytics for standalone (non-campaign) web assets. The
-    setup page's Supported-data table (observed this run) still lists
-    landing pages under read access only; the changelog is newer and is
-    preferred for this fact. See {#content-write-limits}.
-- **Search behavior** (setup page callout, verbatim): "Behind the
-  scenes, the HubSpot MCP server is based on the CRM search API, which
-  currently doesn't include vector search capabilities." See
-  {#keyword-search-only}.
 - **Sensitive data** (setup page warning, verbatim): "If your HubSpot
   account has Sensitive Data turned on, activity objects (such as calls,
   emails, meetings, notes, and tasks) will be blocked from access
@@ -139,7 +111,7 @@ catalog add-server path.
   cover HubSpot's Breeze agents consuming *other* vendors' MCP servers —
   the reverse direction; also unrelated. The KB's "HubSpot connector for
   Claude" / "for ChatGPT" articles cover HubSpot-managed partner
-  connectors, not the MCP auth app flow this guide documents. The Pulse
+  connectors, not the custom connector flow this guide documents. The Pulse
   mirror also records an npm package `@hubspot/mcp-server` (stdio, a
   `PRIVATE_APP_ACCESS_TOKEN` env var) — the legacy local server, not
   this remote server; not documented in this guide.
@@ -169,13 +141,13 @@ questions).
 What gets created: one **MCP connector** (formerly **MCP auth app**) in
 the account's Development
 workspace. HubSpot generates a **Client ID** and **Client secret** for
-it; both stay viewable on the app's details page (no one-time display).
+it; both stay viewable on the connector's details page (no one-time display).
 
 Values the Speakeasy AI Control Plane needs, and where they come from:
 
 | Value | Origin |
 | --- | --- |
-| Client ID | Generated by HubSpot; shown on the MCP auth app's details page ({#copy-client-credentials}) |
+| Client ID | Generated by HubSpot; shown on the MCP connector's details page ({#copy-client-credentials}) |
 | Client secret | Generated by HubSpot; shown on the same details page ({#copy-client-credentials}) |
 
 Where `{{ gram.oauth.callback_url }}` gets pasted: into the **Redirect
@@ -189,25 +161,22 @@ first (or the only entry). The page's
 `http://localhost:6274/oauth/callback/debug` redirect applies only to
 local testing with the MCP Inspector, not to this flow.
 
-After setup, each end user connects through HubSpot's OAuth flow (setup
-page, verbatim): "1. Select the HubSpot account to connect. 2. Grant
-permissions to the app. These permissions are based on the user's
-permissions in HubSpot and determine what data the app can access. 3.
-Authorize the connection." The overview page states the account admin
-must connect before other users can (see {#admin-connects-first}).
+After setup, each end user connects through HubSpot's OAuth flow: select
+the HubSpot account, grant the connector permissions based on the user's
+HubSpot permissions, and authorize the connection.
 
 ## Console walkthrough
 
-Primary source: the setup page's "Create an MCP auth app" section
+Primary source: the **Create a custom MCP connector** page
 (developers.hubspot.com; fetched live this run). The flow is short: main
 navigation > Development > MCP Connectors > Create MCP connector dialog >
-Create > auto-redirect to the app's details page. Every transition below
+Create > auto-redirect to the connector's details page. Every transition below
 is documented except where flagged.
 
 ### Open MCP Connectors in the Development workspace {#open-mcp-auth-apps}
 
 HubSpot renamed **MCP Auth Apps** to **MCP Connectors** (setup page
-re-read `2026-09-30`). The anchor keeps its original ID so existing links
+confirmed `2026-12-16T23:46:15Z`). The anchor keeps its original ID so existing links
 stay valid.
 
 - Entry: sign in at `app.hubspot.com`. Setup page, verbatim: "In the
@@ -234,12 +203,12 @@ stay valid.
   later as needed" — fields, with the page's own descriptions:
   - **Name**: "the name of your connector" — a recognizable name such as
     `Speakeasy AI Control Plane`.
-  - **Description**: "an optional description of your app."
+  - **Description**: "an optional description of your connector."
   - **Redirect URL**: "the URL to use for OAuth authentication" — paste
     `{{ gram.oauth.callback_url }}` here. Ignore the page's note about
     including `http://localhost:6274/oauth/callback/debug`; that
     redirect is only for local testing with the MCP Inspector.
-  - **Icon**: "an optional icon for your app."
+  - **Icon**: "an optional icon for your connector."
 - "Click **Create**."
 - Multiple redirect URLs (setup page, verbatim): "If you're including
   multiple redirect URLs, the first redirect URL will be used as the
@@ -277,8 +246,8 @@ stay valid.
 
 ## Speakeasy setup
 
-Canonical source: `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`),
-observed `2026-09-30`.
+Canonical source: `doctrine/speakeasy-setup.md`, observed
+`2026-12-16T23:46:15Z`.
 
 Per-guide values:
 
@@ -287,7 +256,7 @@ Per-guide values:
   operator's Pulse lookup: `com.pulsemcp.mirror/hubspot`, title **HubSpot**
 - Authentication Option: OAuth with a manually registered client; HubSpot
   requires PKCE. Identity mode: **User Identity**
-- Probe outcome (`2026-09-30`): JSON-RPC `initialize` POST returns 401 with
+- Probe outcome (`2026-12-16T23:46:15Z`): JSON-RPC `initialize` POST returns 401 with
   `WWW-Authenticate: Bearer
   resource_metadata="https://mcp.hubspot.com/.well-known/oauth-protected-resource"`
 - PRM issuer: `https://mcp.hubspot.com`; PRM `scopes_supported: []`
@@ -297,20 +266,20 @@ Per-guide values:
   is required
 - Catalog **Identity** default: the entry does not support client
   registration (Pulse records DCR unsupported), so **Add to Project**
-  preselects **No Identity**; readers select **User Identity**. Creation
-  cannot register a client, so the server is kept **Disabled** and the
-  result points to **Settings > Identity**; the Guide says this is expected
-- Registration choice: **Manual** (the dashboard default when no client
-  exists and neither CIMD nor DCR is advertised)
-- Client ID and Client secret: generated in {#copy-client-credentials}
-- Scope: leave **Advanced > Scope** blank. HubSpot determines scopes
-  automatically and the PRM advertises none, so blank requests nothing
-  broader than the connector grants
+  preselects **No Identity**; readers select **User Identity**. The server can
+  remain **Disabled** until an organization admin adds the manual client under
+  **Settings > Sign-in > Credentials**
+- Credential type: **Each person's own account** > **New from scratch**
+- Authorization server: `https://mcp.hubspot.com`
+- Client ID and Client secret: generated in {#copy-client-credentials}; the
+  secret is required because HubSpot supports `client_secret_post`
+- Scopes: leave blank. HubSpot determines scopes automatically and the PRM
+  advertises none, so blank requests nothing broader than the connector grants
 - Redirect callback: `{{ gram.oauth.callback_url }}`, registered in HubSpot's
-  **Redirect URL** field in {#create-mcp-auth-app}. The **Identity** section
-  does not display the redirect URI, so the Guide points back to that step
-- Server Availability: required, because creation left the server
-  **Disabled**
+  **Redirect URL** field in {#create-mcp-auth-app} and confirmed against the
+  **Redirect URI** displayed while adding the credential
+- Availability: if the server remains **Disabled**, use **Settings > General >
+  Availability**, choose **Enabled**, save, and continue if prompted
 - Further reading:
   `https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server`
 
@@ -322,31 +291,28 @@ catalog**. On the **MCP Catalog** page, find **HubSpot** using **Search MCP
 servers...**, open its catalog entry, and click **Add**. In **Add to
 Project**, switch **Identity** from **No Identity** to **User Identity**,
 then click **Add to Project** (click **Skip for now** if a **Guardrails**
-step appears). After **Server added successfully**, click **Configure MCP
-settings**. The server is kept **Disabled** until identity setup finishes;
-this is expected.
+step appears). If the server is added but kept disabled, click **Finish
+setup**; otherwise, after **Added to your project** appears, click **View
+server**. The server can remain **Disabled** until an organization admin adds
+the manual client.
 
 Screenshot note: the **HubSpot** catalog entry with the **Identity** choice
 set to **User Identity**.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section:
+An organization admin opens **Settings > Sign-in > Credentials** and keeps
+or turns on an enabled matching credential. If none exists, the admin selects
+**Add credential** > **Each person's own account** > **New from scratch**,
+confirms `https://mcp.hubspot.com` as the authorization server, enters the
+client ID and required client secret from {#copy-client-credentials}, leaves
+scopes blank, confirms the displayed redirect URI matches
+`{{ gram.oauth.callback_url }}`, and adds the credential. If the server is
+still disabled, the admin opens **Settings > General > Availability**, chooses
+**Enabled**, saves, and continues if prompted.
 
-1. Select **User Identity**.
-2. Under **Choose an identity provider**, confirm the preselected provider
-   is `https://mcp.hubspot.com` (badged **Will be created** when new).
-3. Select **Manual**.
-4. Paste the **Client ID** and **Client secret** copied in
-   {#copy-client-credentials}. The secret is required despite the
-   "Optional" placeholder.
-5. Leave **Advanced > Scope** blank.
-6. Click **Save**.
-7. Open **Settings > Danger Zone > Server Availability** and turn on
-   **Enable MCP server** so it shows **Enabled**.
-
-Screenshot note: **Settings > Identity** with **User Identity** selected,
-the HubSpot provider, and **Manual**; all credential values redacted.
+Screenshot note: **Settings > Sign-in > Credentials** showing the configured
+HubSpot credential with all values redacted.
 
 When HubSpot authorization opens, use the intended account, grant the
 permissions offered, and authorize the connection. HubSpot documents the
@@ -360,8 +326,8 @@ https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate
 
 ### No scope selection — access follows tools and user permissions {#scopes-are-automatic}
 
-There is no scopes step anywhere in the MCP auth app flow; do not hunt
-for one. Setup page, verbatim: "you don't explicitly define the app's
+There is no scopes step anywhere in the MCP connector flow; do not hunt
+for one. Setup page, verbatim: "you don't explicitly define the connector's
 scopes. Instead, available scopes are automatically determined by two
 factors: The tools available in the MCP server at the time of
 installation. The permissions that the user chooses to grant during
@@ -374,7 +340,7 @@ app never widens what an individual user can see or edit.
 
 Setup page, verbatim: "As the MCP server's tools are updated, the
 available scopes may change. In the event of scope updates, users who
-have already installed the app will need to re-install to grant any new
+have already installed the connector will need to re-install to grant any new
 scopes." This happens in practice: when HubSpot shipped landing-page
 tools (June 2026 rollup), existing connected users had to "reconnect or
 re-authorize to grant the new permission scope. New connections prompt
@@ -391,68 +357,17 @@ Information and other forms of Highly Sensitive Data." An account using
 HubSpot's Sensitive Data features loses MCP access to all activity
 records.
 
-### Most content and marketing objects are read-only {#content-write-limits}
-
-Campaigns, website pages, blog posts, and marketing events can be read
-but not modified through the MCP server (setup page: content and
-marketing objects appear only under read access). The one exception,
-added June 2026: landing pages — "AI assistants can create, edit, and
-publish landing pages", starting "from an existing template or a clone
-of a page you already have", with "an explicit confirmation step before
-the page goes live". The landing-page release excludes "bulk operations,
-custom module creation, A/B test setup, or first-time site/account
-setup." (The setup page's supported-data table still lists landing pages
-as read-only; the June 2026 changelog is newer and preferred.)
-
-### Keyword search only {#keyword-search-only}
-
-Setup page callout, verbatim: "Behind the scenes, the HubSpot MCP server
-is based on the CRM search API, which currently doesn't include vector
-search capabilities." Searches match keywords and property filters, not
-semantic similarity — set expectations accordingly.
-
-### Admin connects first {#admin-connects-first}
-
-Overview page, verbatim: "The admin of the HubSpot account needs to
-connect first, to allow other users in the account to connect
-thereafter." Plan for an account admin to complete the first OAuth
-connection before rolling the connection out to other users.
-Single-source fact: only the overview page states this, and that page
-carries stale content elsewhere (see the source ruling above); the
-mechanics — which admin role qualifies, what a non-admin sees if no
-admin has connected — are undocumented (see open questions).
-
 ## Open questions
 
 - **Which permission gates the Development workspace / MCP Auth Apps.**
   No HubSpot source names the permission required to see **Development**
-  in the main navigation or to create an MCP auth app. The KB
+  in the main navigation or to create an MCP connector. The KB
   user-permissions guide's **Developer tools access** (Account tab >
   Settings access; covers "app management" among "developer features")
   is the closest documented candidate — recorded as a flagged inference.
   The guide's only Super Admin requirement in this area is scoped to
   private apps, a different app type; whether Super Admin is required
-  for MCP auth apps is unknown.
-- **MCP Connectors (formerly MCP Auth Apps) beta status.** The MCP Auth
-  Apps UI was announced as
-  public beta (changelog 2026-01-20) and still labeled "Public Beta" in
-  the Spring 2026 Spotlight (2026-04-14), but the current setup page
-  shows no beta badge or label anywhere (checked explicitly this run),
-  and no MCP-auth-apps GA announcement was found in the changelog
-  through July 2026 (targeted search this run; newest MCP entry remains
-  the June 2026 rollup, 2026-06-29). Current status is ambiguous; the
-  draft should not assert "public beta" as current fact.
-- **Admin-connects-first mechanics.** Only the overview page states the
-  admin must connect first; no source defines which admin role
-  qualifies, or what error/experience a non-admin user gets when
-  connecting before any admin has. Needs console verification or
-  provider confirmation.
-- **"New HubSpot Developer Platform" prerequisite.** The overview page
-  says "To use the HubSpot MCP Server, you must be on the new HubSpot
-  Developer Platform"; the setup page and GA changelog state no such
-  prerequisite ("generally available to all HubSpot accounts"). Whether
-  older, non-migrated accounts lack the **Development** navigation entry
-  is undocumented. The overview's statement may be stale beta-era text.
+  for MCP connectors is unknown.
 - **End-user authorization control labels.** HubSpot documents that the
   user selects an account, grants permissions, and authorizes the
   connection, but the public setup page does not name the current buttons
@@ -465,14 +380,14 @@ Source inventory from the sweep. HubSpot publishes three documentation
 properties, all checked this run:
 
 - **Developer docs — developers.hubspot.com** (source of truth for this
-  guide): the setup page, the `ai-tools/mcp` overview, and the developer
+  guide): the connector and overview pages, the `ai-tools/mcp` landing page, and the developer
   changelog. `https://developers.hubspot.com/docs/llms.txt` now exists and
-  was searched this run; it lists the remote-server setup page and the
+  was searched this run; it lists the remote-server guide and the
   separate local developer-server pages.
 - **Product/admin KB — knowledge.hubspot.com**: no remote-MCP-server
   setup article exists; the MCP-adjacent articles there cover different
   products (HubSpot MCP Client for Breeze agents; HubSpot connectors for
-  Claude/ChatGPT/Copilot — partner connectors, not the MCP auth app
+  Claude/ChatGPT/Copilot — partner connectors, not the custom connector
   flow). Drawn from only for the user-permissions guide. No `/llms.txt`
   (404, observed this run).
 - **Community forums — community.hubspot.com**: announcement mirror
@@ -482,96 +397,53 @@ properties, all checked this run:
 
 One entry per source drawn from:
 
+- `https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-a-custom-mcp-connector`
+  ("Create a custom MCP connector") — observed `2026-12-16T23:46:15Z`.
+  Backs the current **Development > MCP Connectors** path, **Create MCP
+  connector** control, **Name** / **Description** / **Redirect URL** /
+  **Icon** fields, generated client credentials, automatic scopes, PKCE,
+  Streamable HTTP transport, redirect-URL behavior, and end-user OAuth flow.
 - `https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server`
-  ("Integrate AI tools with the HubSpot MCP server") — reobserved at
-  `2026-07-28T18:22:41Z` and re-read `2026-09-30` for the MCP Connectors
-  labels (**MCP Connectors**, **Create MCP connector**, **Name**), the
-  unchanged direct link `https://app.hubspot.com/l/mcp-auth-apps/`, and
-  unchanged endpoint, PKCE, and automatic-scope statements. The former alternate path
-  `.../build-apps/integrate-with-hubspot-mcp-server` now 308-redirects
-  here (redirect observed this run; the prior run saw it serve the page
-  verbatim). Backs: endpoint `https://mcp.hubspot.com`, PKCE
-  requirement and troubleshooting detail, the full MCP-auth-app creation
-  flow (navigation "main navigation bar ... **Development**", "left
-  sidebar menu ... **MCP Connectors**", "**Create MCP connector**", dialog
-  fields **Name** / **Description** / **Redirect URL** / **Icon**,
-  "**Create**"), multiple-redirect default behavior, details-page
-  redirect and **Edit info**, general client connection values (Client
-  ID / Client secret / Redirect URL) and the three-step end-user OAuth
-  flow, supported-data read/write lists, permissions model, automatic
-  scopes and re-install behavior, Sensitive Data warning, CRM-search/no
-  vector search callout, developer-MCP-server distinction note,
-  Streamable HTTP transport (MCP Inspector section), token
-  refresh/expiry behavior. Explicitly checked this run: no beta badge
-  anywhere on the page.
+  ("Overview of the remote HubSpot MCP server") — observed
+  `2026-12-16T23:46:15Z`. HubSpot repurposed this URL from the former combined
+  setup page to the server overview. Backs the endpoint, OAuth with PKCE,
+  permission model, Sensitive Data restrictions, and the distinction from the
+  local developer MCP server.
+- `https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server`
+  ("Using the HubSpot MCP server") — observed `2026-12-16T23:46:15Z`.
+  Backs the builder-oriented connection sequence and points to the custom
+  connector page for full setup instructions.
 - `https://developers.hubspot.com/docs/llms.txt` — observed
-  `2026-07-28T18:22:41Z`. Backs the developer-documentation sweep and
-  confirms the current remote-server setup page as the indexed MCP guide.
-- `https://developers.hubspot.com/ai-tools/mcp` ("HubSpot MCP Server"
-  overview; canonical target of `https://developers.hubspot.com/mcp`,
-  which 301-redirects here — redirect observed this run) — observed this
-  run. Backs (flagged, single-source): "The admin of the HubSpot account
-  needs to connect first, to allow other users in the account to connect
-  thereafter"; "The HubSpot MCP server doesn't allow access to custom
-  Sensitive Data Properties, including Personal Health Information and
-  other forms of Highly Sensitive Data"; remote-vs-developer server
-  split. **Conflict**: page elsewhere says "HubSpot MCP server supports
-  OAuth 2.0. Later in 2025, we will align with MCP specification
-  requirements for OAuth 2.1 support" and describes creating "a
-  user-level application with read scopes" — stale relative to the setup
-  page and GA changelog; not used for auth or console-UI facts.
+  `2026-12-16T23:46:15Z`. The index now lists **Using the HubSpot MCP server**
+  as its remote-server guide and separates it from the local developer MCP
+  server documentation.
+- `https://developers.hubspot.com/ai-tools/mcp` ("HubSpot MCP Server") —
+  observed `2026-12-16T23:46:15Z`. It now gives the current connector path,
+  `https://mcp.hubspot.com`, OAuth with PKCE, and per-user permissions. The
+  earlier pre-connector and admin-connects-first text is no longer present.
 - `https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available`
-  (2026-04-13, updated 2026-04-15) — observed this run. Backs: "The
-  remote HubSpot MCP server is graduating from beta and is now generally
-  available to all HubSpot accounts"; "OAuth 2.1 with PKCE is required
-  for all connections"; "Connect any MCP client that supports OAuth with
-  PKCE to `https://mcp.hubspot.com` using your app's client ID and
-  secret"; GA-era read/write lists.
+  (2026-04-13, updated 2026-04-15) — observed `2026-12-16T23:46:15Z`.
+  Backs general availability to all HubSpot accounts and OAuth 2.1 with PKCE.
 - `https://developers.hubspot.com/changelog/public-beta-self-service-mcp-auth-apps-for-the-hubspot-remote-mcp-server`
-  (2026-01-20; beta live 2026-01-13; initial remote server launch
-  2025-09-01) — observed this run. Backs: MCP Auth Apps UI launch as
-  public beta, self-service lifecycle management, "End-user installation
-  permissions for these apps are now managed automatically."
+  (2026-01-20) — observed `2026-12-16T23:46:15Z`. Historical source for the
+  self-service MCP Auth Apps launch and automatic installation permissions.
 - `https://developers.hubspot.com/changelog/spring-2026-spotlight`
-  (2026-04-14) — observed this run. Backs: remote MCP server GA and
-  write-capability list; **MCP Auth Apps still labeled "Public Beta"**
-  as of this post (the beta-status ambiguity in open questions).
+  (2026-04-14) — observed `2026-12-16T23:46:15Z`. Historical source for the
+  remote server's GA launch and the then-current MCP Auth Apps public beta.
 - `https://developers.hubspot.com/changelog/june-2026-rollup`
-  (2026-06-29) — observed this run. Backs: landing-page create/edit/
-  publish ("an explicit confirmation step before the page goes live"),
-  standalone content analytics, exclusions ("bulk operations, custom
-  module creation, A/B test setup, or first-time site/account setup"),
-  and existing users needing to "reconnect or re-authorize to grant the
-  new permission scope. New connections prompt for it automatically."
-  Confirmed this run (targeted changelog search) to still be the newest
-  MCP-related changelog entry as of 2026-07-23.
+  (2026-06-29) — observed `2026-12-16T23:46:15Z`. Backs the need for existing
+  users to reconnect or reauthorize when newly released tools add scopes.
 - `https://knowledge.hubspot.com/user-management/hubspot-user-permissions-guide`
-  — observed this run. Backs (flagged inference only): the **Developer
-  tools access** permission (Account tab > Settings access) covering
-  "app management" and other developer features; MCP Auth Apps not
-  named; "you must be a Super Admin to access private apps" (private
-  apps only — a different app type). Also backs, as a direct fact: the
-  **Account** tab sits within the per-user permissions editing screen
-  ("On the Account tab, you can set more granular permissions for
-  account administration"), reached via the settings icon > **Users &
-  Teams** > selecting a user.
+  — observed `2026-12-16T23:46:15Z`. The **Developer tools access** permission
+  still covers app management, but MCP Connectors is not named; the Guide does
+  not claim that this permission is the exact gate.
 - Pulse catalog record `com.pulsemcp.mirror/hubspot`, title **HubSpot** —
   observed `2026-07-28T18:22:41Z` from the operator's Speakeasy MCP Catalog
-  lookup. Backs catalog presence and the catalog-only add-server path. Prior
-  research on this record also corroborated the remote URL,
-  `streamable-http`, and absence of dynamic client registration.
-- `https://mcp.hubspot.com` +
-  `https://mcp.hubspot.com/.well-known/oauth-protected-resource` +
-  `https://mcp.hubspot.com/.well-known/oauth-authorization-server` —
-  direct endpoint observation reverified at
-  `2026-09-30` (unchanged; no CIMD advertised). Backs:
-  401/Bearer behavior with `resource_metadata` pointer, protected-
-  resource metadata (resource `https://mcp.hubspot.com`, authorization
-  server `https://mcp.hubspot.com`, `scopes_supported: []`,
-  `resource_documentation: https://developers.hubspot.com/mcp`), and
-  authorization-server metadata (endpoints, grant types, S256,
-  `client_secret_post`, no `registration_endpoint`).
-- `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`) — observed
-  `2026-09-30`. Backs the catalog add-server path, the **Identity** section
-  with **Manual** registration and **Advanced > Scope**, Server
-  Availability, fixed Speakeasy anchors, and closing pointer.
+  lookup. Backs catalog presence and the catalog-only add-server path.
+- `https://mcp.hubspot.com/.well-known/oauth-protected-resource` and
+  `https://mcp.hubspot.com/.well-known/oauth-authorization-server` — observed
+  `2026-12-16T23:46:15Z`. The metadata remains unchanged: no dynamic client
+  registration endpoint, no advertised scopes, and S256 PKCE support.
+- `doctrine/speakeasy-setup.md` — observed `2026-12-16T23:46:15Z`. Backs the
+  catalog add-server path, manual client registration, identity setup, and
+  server availability steps.
