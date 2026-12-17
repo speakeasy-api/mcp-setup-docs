@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: grafana-cloud
+title: Grafana Cloud
+summary: Connect Grafana Cloud so users can inspect and query the observability data their Grafana permissions allow through Grafana's hosted MCP server.
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dynamic
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: grafana-cloud-stack
+      description: Hosted Grafana Cloud stack with Grafana Assistant available and its terms accepted
+    - id: assistant-role
+      description: Assistant Cloud MCP User role for each person who connects; Assistant Admin is required to grant write access
+    - id: user-access
+      description: Each person signs in with their own Grafana account and can access only resources their Grafana permissions allow
+
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.grafana.com/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dynamic
+    provenance:
+      - source: provider-documentation
+        locator: https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/
+        name: Grafana Cloud MCP server
+        classification: official
+        observed_at: "2026-12-17T15:02:20Z"
+      - source: endpoint-observation
+        locator: https://mcp.grafana.com/mcp
+        classification: official
+        observed_at: "2026-12-17T15:02:20Z"
+      - source: endpoint-observation
+        locator: https://mcp.grafana.com/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-17T15:02:20Z"
+      - source: endpoint-observation
+        locator: https://mcp.grafana.com/.well-known/oauth-authorization-server/mcp
+        classification: official
+        observed_at: "2026-12-17T15:02:20Z"
+provenance:
+  - source: ticket
+    locator: GRW-689
+    name: Grafana Cloud MCP catalog and setup guide
+    status: paired catalogue entry proposed for https://mcp.grafana.com/mcp
+    observed_at: "2026-12-17T15:02:20Z"
+  - source: provider-documentation
+    locator: https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/
+    name: Grafana Cloud MCP server
+    classification: official
+    observed_at: "2026-12-17T15:02:20Z"
+  - source: provider-documentation
+    locator: https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/configure/cloud-mcp/
+    name: Grafana Cloud MCP server for AI agents
+    classification: official
+    observed_at: "2026-12-17T15:02:20Z"
+  - source: endpoint-observation
+    locator: https://mcp.grafana.com/mcp
+    classification: official
+    status: unauthenticated POST returned 401 with protected-resource metadata challenge
+    observed_at: "2026-12-17T15:02:20Z"
+  - source: endpoint-observation
+    locator: https://mcp.grafana.com/.well-known/oauth-protected-resource/mcp
+    classification: official
+    observed_at: "2026-12-17T15:02:20Z"
+  - source: endpoint-observation
+    locator: https://mcp.grafana.com/.well-known/oauth-authorization-server/mcp
+    classification: official
+    status: CIMD and DCR advertised; registration not attempted
+    observed_at: "2026-12-17T15:02:20Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-17T15:02:20Z"
+  - source: doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    observed_at: "2026-12-17T15:02:20Z"
