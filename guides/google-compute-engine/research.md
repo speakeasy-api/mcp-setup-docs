@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: google-compute-engine
-researched_at: 2026-07-31T19:17:08Z
+researched_at: 2026-12-17T23:12:30Z
 ---
 
 # Google Compute Engine — Research Dossier
@@ -637,10 +637,11 @@ run:
   from Supported products), and the `/mcp` product landing page
   (marketing shell over the doc links above).
 
-One entry per source drawn from. The complete sweep below was performed in
-the prior run; this run re-fetched the primary Compute MCP page, shared MCP
-authentication setup page, and live protected-resource metadata. Metadata
-provenance uses this run's workflow timestamp, `2026-07-31T19:17:08Z`:
+One entry per source drawn from. This revalidation re-fetched every provider
+source listed in the ticket. The current documentation adds Personal mode as
+an audience option and records backward-compatible MCP protocol updates, but
+neither changes this organization-focused first-connection flow. Metadata
+provenance uses this run's workflow timestamp, `2026-12-17T23:12:30Z`:
 
 - `https://docs.cloud.google.com/compute/docs/use-compute-engine-mcp`
   ("Use the Compute Engine MCP server"; page footer "Last updated
@@ -667,7 +668,7 @@ provenance uses this run's workflow timestamp, `2026-07-31T19:17:08Z`:
   `debian-12` from `debian-cloud`), no toolsets listed.
 - `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers`
   ("Set up authentication for Google and Google Cloud MCP servers";
-  footer "Last updated 2026-07-17 UTC") — backs: DCR/Client-ID-
+  footer "Last updated 2026-12-10 UTC") — backs: DCR/Client-ID-
   Metadata-Documents limitation, MCP Tool User requirement, the
   authentication-methods table, full Web-application client creation
   steps ("Google Auth Platform > Clients > Create client",
@@ -693,7 +694,7 @@ provenance uses this run's workflow timestamp, `2026-07-31T19:17:08Z`:
   guide links) with no "(Preview)" marker; the sibling-row Preview
   markers that make that absence meaningful.
 - `https://docs.cloud.google.com/mcp/release-notes` ("Google Cloud MCP
-  servers release notes"; footer "Last updated 2026-07-22 UTC") —
+  servers release notes"; footer "Last updated 2026-12-10 UTC") —
   backs: GA announcement (May 1, 2026), automatic enablement with the
   product API (Feb 17 / Mar 17, 2026), IAM `tool.name` control
   (July 2, 2026), the Cursor custom-URI-scheme redirect issue and fix
@@ -716,7 +717,7 @@ provenance uses this run's workflow timestamp, `2026-07-31T19:17:08Z`:
   recommendation.
 - `https://developers.google.com/workspace/guides/configure-oauth-consent`
   ("Configure the OAuth consent screen and choose scopes"; footer
-  "Last updated 2026-04-20 UTC") — backs: the full Google Auth
+  "Last updated 2026-11-18 UTC") — backs: the full Google Auth
   platform wizard (Branding entry, "Google Auth platform not
   configured yet" / **Get Started**, App Information / Audience /
   Contact Information / Finish labels and clicks), the
