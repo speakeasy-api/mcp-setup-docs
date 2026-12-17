@@ -240,14 +240,15 @@ for phrase in \
   'actions/create-github-app-token@' \
   'repositories: mcp-setup-docs' \
   'token: ${{ steps.app-token.outputs.token }}' \
-  'GH_TOKEN: ${{ steps.app-token-late.outputs.token }}' \
+  'GH_PR_TOKEN: ${{ steps.app-token-late.outputs.token }}' \
+  'FACTORY_PR_AUTHOR: app/gram-bot' \
   '$RUNNER_TEMP/issue.json' '$RUNNER_TEMP/export' \
   '$RUNNER_TEMP/run-report.json' '$RUNNER_TEMP/failure-reason.txt' \
   'RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'; do
   grep -Fq "$phrase" "$WORKFLOW" || fail "missing workflow contract: $phrase"
 done
 
-for forbidden in 'actions/setup-node' 'npm ' 'pipeline/' ' p''i ' 'PI_API_KEY' 'id-token:' 'actions: write' 'AGENT_PAT'; do
+for forbidden in 'actions/setup-node' 'npm ' 'pipeline/' ' p''i ' 'PI_API_KEY' 'id-token:' 'actions: write' 'AGENT_PAT' 'permission-issues'; do
   if grep -Fiq "$forbidden" "$WORKFLOW"; then fail "forbidden draft workflow content: $forbidden"; fi
 done
 
@@ -481,12 +482,15 @@ done
 assert_eq 'Run Kit' "$(steps_with 'secrets.OPENROUTER_API_KEY')"
 assert_eq $'Mint a gram-bot token\nMint a fresh gram-bot token' "$(steps_with 'secrets.GRAM_BOT_PRIVATE_KEY')"
 assert_eq $'Mint a gram-bot token\nMint a fresh gram-bot token' "$(steps_with 'secrets.GRAM_BOT_APP_ID')"
+# The App token only checks out, pushes and opens PRs; issue work uses GITHUB_TOKEN.
+assert_eq $'Checkout\nRefresh push credential\nPublish guide' "$(steps_with 'outputs.token')"
+assert_step_contains 'Publish guide' 'GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}'
 while IFS= read -r step; do
   case "$step" in
-    Checkout|'Set up publisher'|'Preflight existing factory work'|'Refuse non-factory pull request'|'Transition labels'|'Prepare issue input'|'Refresh push credential'|'Publish guide'|'Report outcome'|'Cleanup labels'|'Bootstrap failure fallback') ;;
+    'Set up publisher'|'Preflight existing factory work'|'Refuse non-factory pull request'|'Transition labels'|'Prepare issue input'|'Publish guide'|'Report outcome'|'Cleanup labels'|'Bootstrap failure fallback') ;;
     *) fail "GitHub credential escapes host step scope: $step" ;;
   esac
-done < <(steps_with 'outputs.token'; steps_with 'secrets.GITHUB_TOKEN')
+done < <(steps_with 'secrets.GITHUB_TOKEN')
 
 bootstrap="$(step_block 'Bootstrap failure fallback')"
 # Literal shell text is the embedded-script contract under test.
