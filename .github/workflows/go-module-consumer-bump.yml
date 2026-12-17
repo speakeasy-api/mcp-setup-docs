@@ -29,12 +29,13 @@ env:
 jobs:
   bump:
     runs-on: ubuntu-latest
-    # The dashboard is served from aicp; gram still pins the module too. One
-    # consumer failing must not hold back the other's bump.
+    # The dashboard is served from aicp. speakeasy-api/gram is aicp's public
+    # mirror, so it picks the bump up from aicp and must not be bumped itself.
+    # Add a consumer here only if it is its own source of truth.
     strategy:
       fail-fast: false
       matrix:
-        consumer: [aicp, gram]
+        consumer: [aicp]
     env:
       CONSUMER_REPO: speakeasy-api/${{ matrix.consumer }}
     steps:
@@ -230,9 +231,3 @@ jobs:
               --add-label dependencies --add-label go --add-label automation || true
           fi
 
-          # Saves the second click only: a human still has to approve, and the
-          # consumer's required checks and merge queue still apply. Re-armed on
-          # every release because the force-push above can disarm it. Needs
-          # "Allow auto-merge" on the consumer repo; without it this is a notice.
-          gh pr merge "$BUMP_BRANCH" --repo "$CONSUMER_REPO" --auto \
-            || echo "::notice::Could not arm auto-merge on ${CONSUMER_REPO}; merge the bump PR by hand once it is approved."

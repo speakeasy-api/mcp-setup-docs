@@ -12,7 +12,7 @@ Consumer/dev API: [`go/README.md`](go/README.md).
 | [`go-module-regen.yml`](.github/workflows/go-module-regen.yml) | Push to `main` on `guides/**` or `schema/**` | Regenerate embed; open/update `chore/go-module-regen` |
 | [`go-module-regen-merge.yml`](.github/workflows/go-module-regen-merge.yml) | `Go module CI` passes on the regen PR | Merge it if it only changes generated files and its head is the one CI checked |
 | [`go-module-release.yml`](.github/workflows/go-module-release.yml) | Publishable `go/` lands on `main` | Verify, then tag `go/vX.Y.Z` + GitHub Release; skip (not fail) if guides moved on |
-| [`go-module-consumer-bump.yml`](.github/workflows/go-module-consumer-bump.yml) | A `go/v*` tag is pushed | Open/update a `go.mod` bump PR on each consumer repo (`speakeasy-api/aicp`, which serves the dashboard, and `speakeasy-api/gram`) |
+| [`go-module-consumer-bump.yml`](.github/workflows/go-module-consumer-bump.yml) | A `go/v*` tag is pushed | Open/update a `go.mod` bump PR on `speakeasy-api/aicp`, which serves the dashboard. `speakeasy-api/gram` is aicp's public mirror and gets the bump from aicp |
 
 ## One-time setup
 
@@ -26,7 +26,7 @@ Consumer/dev API: [`go/README.md`](go/README.md).
 The module workflows use `gram-bot` rather than `GITHUB_TOKEN` because GitHub
 does not fire workflows for `GITHUB_TOKEN` pushes: a regen PR would get no
 `Go module CI`, and a release tag would not start the consumer bump. The App
-must be installed on `mcp-setup-docs`, `aicp` and `gram`, with **Contents** and
+must be installed on `mcp-setup-docs` and `aicp`, with **Contents** and
 **Pull requests** read and write.
 
 ### First tag (manual)
@@ -58,7 +58,7 @@ Created automatically on regen failure if missing:
 4. **Automatic merge** — when `Go module CI` passes on the regen PR, `go-module-regen-merge` merges it. Branch is **machine-owned**; don’t push fixes there (they’ll be overwritten on the next regen).
    No human review is needed because the PR can only hold generator output. CI regenerates `go/` from the reviewed guides, schema and generator on the PR's merge result and fails on any difference. The merge workflow refuses, and leaves the PR for a human, when the PR is not from `app/gram-bot` on the in-repo branch, is a draft, changes anything outside `go/generated/**` and `go/index_gen.go`, or has moved since CI ran. It reads the PR through the API and never runs its code.
 5. **Release** — `go-module-release` checks that `go/` matches `guides/` on `main`. If a guide merged after the regen PR was cut, it skips with a notice instead of tagging: the regen PR already carries the newer guides, and its merge releases. Otherwise it re-verifies the module, bumps to the next `go/vX.Y.Z` (patch, unless the merge commit message carries `[minor]` or `[major]`), creates a GitHub Release (notes list guide-level added/updated/removed since the previous tag), and best-effort primes `proxy.golang.org`.
-6. **Consumer bump** — the `go/vX.Y.Z` tag fires `go-module-consumer-bump`. For each consumer (`speakeasy-api/aicp` and `speakeasy-api/gram`) it waits for the module proxy, runs `go get` + `go mod tidy`, and opens or refreshes `chore/bump-mcp-setup-docs-go` there. That branch is **machine-owned** too: the next release rebuilds it from the consumer default branch and force-pushes. A human on each repo reviews it. The workflow arms auto-merge, so once it is approved and the consumer's required checks and merge queue pass, it merges without a second click. That needs **Allow auto-merge** on the consumer repo; without it the workflow leaves a notice and the PR is merged by hand. The dashboard only shows guides from the version aicp pins, so a guide is not live for users until aicp's bump merges and deploys.
+6. **Consumer bump** — the `go/vX.Y.Z` tag fires `go-module-consumer-bump`. For `speakeasy-api/aicp` it waits for the module proxy, runs `go get` + `go mod tidy`, and opens or refreshes `chore/bump-mcp-setup-docs-go` there. That branch is **machine-owned** too: the next release rebuilds it from the consumer default branch and force-pushes. A human on aicp reviews and merges it; aicp's required checks and merge queue apply. `speakeasy-api/gram` mirrors aicp, so it picks the bump up when aicp's mirror runs. The dashboard only shows guides from the version aicp pins, so a guide is not live for users until aicp's bump merges and deploys.
 
 ```text
 guides PR ──validate──► main ──regen──► chore/go-module-regen PR
@@ -70,7 +70,7 @@ guides PR ──validate──► main ──regen──► chore/go-module-rege
                                          go/vX.Y.Z + GitHub Release
                                               │
                                               ▼ consumer bump
-                              aicp and gram go.mod PRs (human approval, then auto-merge)
+                              aicp go.mod PR (human review and merge)
 ```
 
 ## Local develop
