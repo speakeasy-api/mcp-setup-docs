@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: pagerduty
+title: PagerDuty
+summary: Connect the Speakeasy AI Control Plane to PagerDuty's hosted MCP server with a manually registered OAuth app.
+aliases:
+  - com.pagerduty/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: pagerduty-oauth
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: Client ID
+          setup:
+            - external.md#copy-client-credentials
+        - id: client-secret
+          label: Client Secret
+          setup:
+            - external.md#copy-client-credentials
+  requirements:
+    - id: pagerduty-app-admin
+      description: PagerDuty Manager, Global Admin, or Account Owner access to App Registration
+    - id: pagerduty-user-access
+      description: A valid PagerDuty account and the permissions needed for each person who will use the server
+
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted-us
+    url: https://mcp.pagerduty.com/mcp
+    transport: streamable-http
+    authentication:
+      - pagerduty-oauth
+    tenanted: false
+    provenance:
+      - source: speakeasy-catalogue
+        locator: com.pagerduty/mcp
+        name: PagerDuty
+        classification: official
+        status: present
+        scope: Speakeasy MCP Catalogue exact match
+        observed_at: "2026-12-17T01:52:15Z"
+      - source: provider-documentation
+        locator: https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server
+        name: PagerDuty MCP Server
+        classification: official
+        observed_at: "2026-12-17T01:52:15Z"
+      - source: endpoint-observation
+        locator: https://mcp.pagerduty.com/mcp
+        name: PagerDuty MCP Server
+        classification: official
+        observed_at: "2026-12-17T01:52:15Z"
+provenance:
+  - source: speakeasy-catalogue
+    locator: com.pagerduty/mcp
+    name: PagerDuty
+    classification: official
+    status: present
+    scope: Speakeasy MCP Catalogue exact match
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: provider-documentation
+    locator: https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server
+    name: PagerDuty MCP Server
+    classification: official
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: provider-documentation
+    locator: https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server/cimd-clients
+    name: MCP CIMD Clients
+    classification: official
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: provider-documentation
+    locator: https://docs.pagerduty.com/developer/register-an-app
+    name: Register an App
+    classification: official
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: provider-documentation
+    locator: https://docs.pagerduty.com/developer/oauth-functionality
+    name: OAuth Functionality
+    classification: official
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: endpoint-observation
+    locator: https://mcp.pagerduty.com/mcp
+    name: PagerDuty MCP Server
+    classification: official
+    status: 401 with resource_metadata challenge
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: endpoint-observation
+    locator: https://mcp.pagerduty.com/.well-known/oauth-protected-resource/mcp
+    name: PagerDuty MCP protected-resource metadata
+    classification: official
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: endpoint-observation
+    locator: https://app.pagerduty.com/.well-known/oauth-authorization-server/global/oauth/anonymous
+    name: PagerDuty authorization-server metadata
+    classification: official
+    status: CIMD advertised; DCR registration endpoint absent
+    observed_at: "2026-12-17T01:52:15Z"
+  - source: repository-doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Canonical Speakeasy setup
+    classification: official
+    observed_at: "2026-12-17T01:52:15Z"

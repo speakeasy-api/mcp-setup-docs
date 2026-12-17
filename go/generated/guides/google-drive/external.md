@@ -115,7 +115,8 @@ Testing authorizations expire after seven days. For durable External use, hand p
 
 Do not add **Authorized JavaScript origins**. Before the next action, prepare an approved secret store: the next dialog permits the client secret to be copied only once.
 
-6. Click **Create**.
+6. Select **Use this client for an AI-powered agent**.
+7. Click **Create**.
 
 <!-- screenshot: Create client with the Web application type and redirect URI populated -->
 

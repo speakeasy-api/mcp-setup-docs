@@ -12,18 +12,21 @@ Follow these steps after [creating your own Salesforce app](external.md#create-y
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-1. In Speakeasy sidebar, under **MCP Gateway**, select **MCP**.
+1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
 2. Click **Add new** to open **Add MCP server**.
-3. Choose **Hosted remotely**.
-4. On **New remote MCP server**, paste the URL recorded in [Enable the selected MCP server](external.md#enable-sobject-server) into **MCP server URL**.
-5. Leave **User session issuer** at its default.
-6. Click **Verify connectivity**.
-7. Under **Identity**, select **User Identity**. The page preselects **No Identity** for Salesforce URLs, so change it.
-8. Click **Save**.
+3. Choose **From the catalog**.
+4. On the **MCP Catalog** page, enter `Salesforce` in **Search MCP servers...**.
+5. Open the **Salesforce** entry.
+6. Under **Select endpoints to include**, select only the URL recorded in [Enable the selected MCP server](external.md#enable-sobject-server). Clear every other endpoint so the project gets only the approved production or sandbox server.
+7. Keep or change the **Server name**, then click **Continue**.
+8. In **Add to Project**, select **User Identity**.
+9. Click **Add to Project**.
+10. If a **Guardrails** step appears, finish it or click **Skip for now**.
+11. When the server is added, click **View server**. If the result reads **Added, but disabled until identity is set up.**, click **Finish setup** instead.
 
-Speakeasy cannot register a Salesforce client automatically. It keeps the server **Disabled** and says to finish setup in **Settings > Identity**. This is expected.
+Automatic registration may leave the server **Disabled** until you finish setup in **Settings > Identity**. This is expected.
 
-<!-- screenshot: New remote MCP server after Verify connectivity, with User Identity selected under Identity -->
+<!-- screenshot: Salesforce catalog endpoint selector with only the approved production or sandbox URL selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 

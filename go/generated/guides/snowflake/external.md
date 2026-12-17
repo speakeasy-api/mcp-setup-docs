@@ -8,7 +8,12 @@ You’ll need:
 
 - An existing Cortex Agent and its database, schema, and name.
 - A Snowflake warehouse and the usernames of the people who will connect.
-- Permission to create an MCP server, configure OAuth, and grant user access, or teammates who can complete those steps.
+- `USERADMIN`, or a delegated role with account-level `CREATE ROLE`, to create the MCP access role.
+- `ACCOUNTADMIN`, or a role authorized to grant Snowflake database roles, to grant `SNOWFLAKE.CORTEX_AGENT_USER` to the MCP access role.
+- A role with `CREATE MCP SERVER` on the target schema, namespace access, and `USAGE` on the existing Cortex Agent to create the MCP server.
+- `ACCOUNTADMIN`, or a delegated role with the global `CREATE INTEGRATION` privilege, to create the OAuth integration.
+- A role authorized to alter each connecting user and set their `DEFAULT_ROLE` to the non-privileged MCP access role. Snowflake blocks `ACCOUNTADMIN`, `SECURITYADMIN`, `GLOBALORGADMIN`, and `ORGADMIN` from custom Snowflake OAuth by default.
+- If you do not hold all these roles or privileges, teammates who do can complete the corresponding steps.
 
 This setup is not supported in China or government regions.
 

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: kapa
+title: Kapa
+summary: Connect Kapa so users can manage Kapa projects through Kapa's platform MCP server.
+aliases:
+  - ai.kapa/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: kapa-account
+      description: Kapa account for each person who connects to the server
+    - id: project-permissions
+      description: Each connecting person needs the Kapa project permissions required for their work
+
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: platform
+    url: https://mcp.kapa.ai/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://docs.kapa.ai/platform-mcp-server/reference
+        name: Kapa Platform MCP server reference
+        classification: official
+        observed_at: "2026-12-16T23:48:45Z"
+      - source: endpoint-observation
+        locator: https://mcp.kapa.ai/mcp
+        classification: official
+        observed_at: "2026-12-16T23:48:45Z"
+      - source: endpoint-observation
+        locator: https://mcp.kapa.ai/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-16T23:48:45Z"
+      - source: endpoint-observation
+        locator: https://mcp.kapa.ai/.well-known/oauth-authorization-server/mcp
+        classification: official
+        observed_at: "2026-12-16T23:48:45Z"
+provenance:
+  - source: speakeasy-native-catalog
+    locator: ai.kapa/mcp
+    name: Kapa
+    classification: official
+    status: catalogue entry present for https://mcp.kapa.ai/mcp
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: provider-documentation
+    locator: https://docs.kapa.ai/platform-mcp-server/reference
+    name: Kapa Platform MCP server reference
+    classification: official
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: provider-documentation
+    locator: https://docs.kapa.ai/platform-mcp-server
+    name: Kapa Platform MCP server
+    classification: official
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: provider-documentation
+    locator: https://docs.kapa.ai/account/role-based-permissions
+    name: Kapa role-based permissions
+    classification: official
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: endpoint-observation
+    locator: https://mcp.kapa.ai/mcp
+    classification: official
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: endpoint-observation
+    locator: https://mcp.kapa.ai/.well-known/oauth-protected-resource/mcp
+    classification: official
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: endpoint-observation
+    locator: https://mcp.kapa.ai/.well-known/oauth-authorization-server/mcp
+    classification: official
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-16T23:48:45Z"
+  - source: doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    observed_at: "2026-12-16T23:48:45Z"

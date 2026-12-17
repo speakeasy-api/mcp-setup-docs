@@ -4,7 +4,11 @@ setup_version: 1
 
 # Set up Gong
 
-Sign in to Gong as a **tech admin**. The MCP server is available on any Gong plan, but each person who connects needs a paid Gong seat. Collaborator seats cannot connect. Make sure your organization has Gong credits if users will run [tools that consume credits](https://help.gong.io/docs/how-mcp-server-tools-and-apis-consume-credits).
+The Gong MCP server is available on any Gong plan. Before you start, confirm:
+
+- [ ] You are a Gong **tech admin**.
+- [ ] Each person who will connect has a paid Gong seat. Collaborator seats cannot connect.
+- [ ] Your organization has enough Gong credits for any [tools that consume credits](https://help.gong.io/docs/how-mcp-server-tools-and-apis-consume-credits).
 
 You create an integration in Gong to approve the Speakeasy redirect URI. Speakeasy registers its OAuth client automatically, so you do not have to copy a client ID or secret.
 

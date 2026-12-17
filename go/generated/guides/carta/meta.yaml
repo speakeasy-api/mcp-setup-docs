@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: carta
+title: Carta
+summary: Connect Carta so users can work with permitted cap table, investor, and CRM data through Carta's hosted MCP server.
+aliases:
+  - com.carta/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: carta-account
+      description: Carta account with access to the Carta products and data the user needs
+
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.app.carta.com/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://docs.carta.com/api-platform/guides/guides/claude-mcp-setup/
+        name: Setting up Carta Plugins
+        classification: official
+        observed_at: "2026-12-11T02:20:59Z"
+      - source: provider-documentation
+        locator: https://docs.carta.com/crm/guides/overview/carta-crm-mcp/
+        name: Carta CRM MCP
+        classification: official
+        observed_at: "2026-12-11T02:20:59Z"
+      - source: endpoint-observation
+        locator: https://mcp.app.carta.com/mcp
+        classification: official
+        status: unauthenticated initialize returned 401 with a resource_metadata challenge
+        observed_at: "2026-12-11T02:21:28Z"
+provenance:
+  - source: speakeasy-native-catalog
+    locator: com.carta/mcp
+    name: Carta
+    classification: official
+    status: paired catalogue entry proposed in GRW-562
+    observed_at: "2026-12-11T02:20:59Z"
+  - source: provider-documentation
+    locator: https://docs.carta.com/api-platform/guides/guides/claude-mcp-setup/
+    name: Setting up Carta Plugins
+    classification: official
+    observed_at: "2026-12-11T02:20:59Z"
+  - source: provider-documentation
+    locator: https://docs.carta.com/crm/guides/overview/carta-crm-mcp/
+    name: Carta CRM MCP
+    classification: official
+    observed_at: "2026-12-11T02:20:59Z"
+  - source: endpoint-observation
+    locator: https://mcp.app.carta.com/mcp
+    classification: official
+    status: unauthenticated initialize returned 401 with a resource_metadata challenge
+    observed_at: "2026-12-11T02:21:28Z"
+  - source: endpoint-observation
+    locator: https://mcp.app.carta.com/.well-known/oauth-protected-resource/mcp
+    name: Carta MCP protected-resource metadata
+    classification: official
+    observed_at: "2026-12-11T02:21:28Z"
+  - source: endpoint-observation
+    locator: https://mcp.app.carta.com/.well-known/oauth-authorization-server
+    name: Carta MCP authorization-server metadata
+    classification: official
+    status: DCR and client ID metadata documents advertised
+    observed_at: "2026-12-11T02:21:28Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-11T02:20:59Z"

@@ -103,7 +103,8 @@ An **External** app in **Testing** supports no more than 100 test users. Use thi
 
 Prepare an approved secret store before the next step. The next dialog allows the client secret to be copied only once.
 
-7. Click **Create**. This opens **OAuth 2.0 client created**.
+7. Select **Use this client for an AI-powered agent**.
+8. Click **Create**. This opens **OAuth 2.0 client created**.
 
 <!-- screenshot: Create client with Web application and the callback template under Authorized redirect URIs -->
 

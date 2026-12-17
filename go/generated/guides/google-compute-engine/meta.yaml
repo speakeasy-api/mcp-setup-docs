@@ -66,6 +66,11 @@ remotes:
         classification: official
         observed_at: "2026-09-30T21:25:43Z"
 provenance:
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257#agentic-client
+    name: Configure OAuth Clients for AI Agents
+    classification: official
+    observed_at: "2026-12-10T18:21:24Z"
   - source: pulsemcp
     locator: com.googleapis.compute/mcp
     name: Google Compute Engine

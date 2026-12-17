@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: elevenlabs
+title: ElevenLabs
+summary: Connect the Speakeasy AI Control Plane to ElevenLabs' hosted MCP server using each person's workspace access.
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-cimd
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: elevenlabs-account
+      description: An ElevenLabs account with access to the workspace the user needs
+    - id: regional-environment
+      description: An Enterprise isolated workspace only when selecting an EU, India, or Singapore data-residency endpoint
+remotes:
+  - id: global
+    url: https://api.elevenlabs.io/v1/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-cimd
+    tenanted: false
+    provenance:
+      - source: provider-documentation
+        locator: https://elevenlabs.io/docs/eleven-api/resources/mcp-server
+        name: ElevenLabs MCP server
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+      - source: endpoint-observation
+        locator: https://api.elevenlabs.io/v1/mcp
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+  - id: europe
+    url: https://api.eu.residency.elevenlabs.io/v1/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-cimd
+    tenanted: false
+    provenance:
+      - source: provider-documentation
+        locator: https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp#data-residency-regions
+        name: Hosted MCP server data residency regions
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+      - source: endpoint-observation
+        locator: https://api.eu.residency.elevenlabs.io/v1/mcp
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+  - id: india
+    url: https://api.in.residency.elevenlabs.io/v1/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-cimd
+    tenanted: false
+    provenance:
+      - source: provider-documentation
+        locator: https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp#data-residency-regions
+        name: Hosted MCP server data residency regions
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+      - source: endpoint-observation
+        locator: https://api.in.residency.elevenlabs.io/v1/mcp
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+  - id: singapore
+    url: https://api.sg.residency.elevenlabs.io/v1/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-cimd
+    tenanted: false
+    provenance:
+      - source: provider-documentation
+        locator: https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp#data-residency-regions
+        name: Hosted MCP server data residency regions
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+      - source: endpoint-observation
+        locator: https://api.sg.residency.elevenlabs.io/v1/mcp
+        classification: official
+        observed_at: "2026-12-16T01:20:22Z"
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+provenance:
+  - source: provider-documentation
+    locator: https://elevenlabs.io/docs/eleven-api/resources/mcp-server
+    name: ElevenLabs MCP server
+    classification: official
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: provider-documentation
+    locator: https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp
+    name: Hosted MCP server
+    classification: official
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: provider-documentation
+    locator: https://elevenlabs.io/docs/eleven-creative/mcp
+    name: ElevenCreative MCP
+    classification: official
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: provider-documentation
+    locator: https://elevenlabs.io/docs/overview/administration/data-residency
+    name: Data residency
+    classification: official
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: provider-repository
+    locator: https://github.com/elevenlabs/elevenlabs-mcp
+    name: Official ElevenLabs MCP repository
+    classification: official
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: endpoint-observation
+    locator: https://api.us.elevenlabs.io/.well-known/oauth-authorization-server
+    name: Global authorization-server metadata
+    classification: official
+    status: CIMD advertised; registration not attempted
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: speakeasy-product-source
+    locator: https://github.com/speakeasy-api/gram/tree/c03dc45ad4/client/dashboard/src/pages/mcp/x/tabs
+    name: Speakeasy dashboard Inspect labels and tool-list behavior
+    classification: official
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: operator-context
+    locator: GRW-595
+    name: Paired catalogue entry requirement
+    classification: official
+    status: pending
+    observed_at: "2026-12-16T01:20:22Z"
+  - source: repository-doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-16T01:20:22Z"

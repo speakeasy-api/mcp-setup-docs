@@ -107,7 +107,8 @@ An **External** audience in **Testing** supports up to 100 test users. Each auth
 
 Before you click **Create**, prepare an approved secret store. The next dialog displays a client secret that can be copied only once.
 
-7. Click **Create**.
+7. Select **Use this client for an AI-powered agent**.
+8. Click **Create**.
 
 This opens **OAuth 2.0 client created**.
 

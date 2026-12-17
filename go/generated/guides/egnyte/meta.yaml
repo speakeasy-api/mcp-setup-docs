@@ -5,10 +5,10 @@ title: Egnyte
 summary: Connect an Egnyte domain so users can search, read, and manage their permitted Egnyte files and folders through Egnyte's hosted MCP server.
 aliases:
   - com.egnyte/mcp-server
-speakeasy_add_server: custom-remote
+speakeasy_add_server: catalog
 credential_setup:
   options:
-    - id: oauth-dcr
+    - id: oauth-dynamic
       kind: oauth
       client_registration: dynamic
       upstream_setup: provider-steps
@@ -27,7 +27,7 @@ remotes:
     url: https://mcp-server.egnyte.com/mcp
     transport: streamable-http
     authentication:
-      - oauth-dcr
+      - oauth-dynamic
     provenance:
       - source: provider-documentation
         locator: https://developers.egnyte.com/integration/cfs/api-docs/remote-mcp-server
@@ -44,11 +44,11 @@ remotes:
         observed_at: "2026-11-11T00:13:00Z"
 provenance:
   - source: speakeasy-native-catalog
-    locator: server/internal/mcpregistry/oktaseed/oktaseed.go
+    locator: server/internal/mcpregistry/catalogue/entries/com.egnyte.mcp-server/egnyte
     name: Egnyte
     classification: official
-    status: no seeded Egnyte entry on gram main; Pulse catalog not looked up
-    observed_at: "2026-11-11T00:13:00Z"
+    status: published; fixed remote https://mcp-server.egnyte.com/mcp
+    observed_at: "2026-12-15T05:27:56Z"
   - source: mcp-registry
     locator: com.egnyte/mcp-server
     name: Egnyte Remote MCP Server
@@ -101,7 +101,8 @@ provenance:
   - source: endpoint-observation
     locator: https://mcp-oauth.egnyte.com/.well-known/oauth-authorization-server/egnyte-connect
     classification: official
-    observed_at: "2026-11-11T00:13:00Z"
+    status: CIMD and DCR advertised; public-client token authentication supported
+    observed_at: "2026-12-15T23:01:47Z"
   - source: repository-doctrine
     locator: doctrine/speakeasy-setup.md
     name: Speakeasy setup canonical section

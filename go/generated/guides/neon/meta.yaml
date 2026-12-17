@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: neon
+title: Neon
+summary: Connect Neon so users can inspect permitted development and test projects through Neon's hosted MCP server.
+speakeasy_add_server: catalog
+aliases:
+  - com.neon/mcp
+credential_setup:
+  options:
+    - id: oauth-dynamic
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: neon-account
+      description: A Neon account with access to the projects each user needs
+    - id: disposable-project
+      description: A disposable non-production Neon project with no production or sensitive data for connection verification
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.neon.tech/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dynamic
+    provenance:
+      - source: provider-documentation
+        locator: https://neon.com/docs/ai/neon-mcp-server
+        name: Neon MCP Server overview
+        classification: official
+        observed_at: "2026-12-14T01:05:42Z"
+      - source: endpoint-observation
+        locator: https://mcp.neon.tech/mcp
+        classification: official
+        observed_at: "2026-12-14T01:05:42Z"
+      - source: endpoint-observation
+        locator: https://mcp.neon.tech/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-14T01:05:42Z"
+      - source: endpoint-observation
+        locator: https://mcp.neon.tech/.well-known/oauth-authorization-server
+        classification: official
+        observed_at: "2026-12-14T01:05:42Z"
+provenance:
+  - source: provider-documentation
+    locator: https://neon.com/docs/ai/neon-mcp-server
+    name: Neon MCP Server overview
+    classification: official
+    observed_at: "2026-12-14T01:05:42Z"
+  - source: endpoint-observation
+    locator: https://mcp.neon.tech/mcp
+    name: Neon hosted MCP endpoint
+    classification: official
+    status: unauthenticated requests require OAuth; no authenticated tool call was made
+    observed_at: "2026-12-14T01:05:42Z"
+  - source: endpoint-observation
+    locator: https://mcp.neon.tech/.well-known/oauth-protected-resource/mcp
+    name: Neon protected-resource metadata
+    classification: official
+    observed_at: "2026-12-14T01:05:42Z"
+  - source: endpoint-observation
+    locator: https://mcp.neon.tech/.well-known/oauth-authorization-server
+    name: Neon authorization-server metadata
+    classification: official
+    status: authorization code and refresh token grants, S256 PKCE, CIMD, and dynamic client registration are advertised
+    observed_at: "2026-12-14T01:05:42Z"
+  - source: speakeasy-native-catalog
+    locator: com.neon/mcp
+    name: Neon
+    classification: official
+    status: paired catalogue entry with remote https://mcp.neon.tech/mcp; guide must be live before the catalogue documentation link merges
+    observed_at: "2026-12-14T01:05:42Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-14T01:05:42Z"

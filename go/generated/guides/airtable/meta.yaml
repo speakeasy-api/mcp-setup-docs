@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: airtable
+title: Airtable
+summary: Connect Airtable so each user can work with the bases, apps, and workspaces they select and are permitted to access.
+speakeasy_add_server: auto
+credential_setup:
+  options:
+    - id: oauth
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: provider-steps
+  requirements:
+    - id: airtable-account
+      description: An Airtable account with access to at least one base, app, or workspace to connect
+    - id: third-party-integrations
+      description: Permission to use third-party integrations, or an Airtable administrator who can allowlist the integration in a restricted organization
+    - id: base-permissions
+      description: Base-level or supported interface access appropriate to the Airtable data and actions each user needs
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.airtable.com/mcp
+    transport: streamable-http
+    authentication:
+      - oauth
+    provenance:
+      - source: provider-documentation
+        locator: https://airtable.com/developers/agents/mcp/getting-started
+        name: Airtable MCP server overview and setup
+        classification: official
+        observed_at: "2026-12-12T05:55:06Z"
+      - source: endpoint-observation
+        locator: https://mcp.airtable.com/mcp
+        classification: official
+        observed_at: "2026-12-12T05:55:06Z"
+      - source: endpoint-observation
+        locator: https://mcp.airtable.com/.well-known/oauth-protected-resource
+        classification: official
+        observed_at: "2026-12-12T05:55:06Z"
+      - source: endpoint-observation
+        locator: https://airtable.com/.well-known/oauth-authorization-server/oauth2/v1
+        classification: official
+        observed_at: "2026-12-12T05:55:06Z"
+provenance:
+  - source: provider-documentation
+    locator: https://support.airtable.com/articles/9897799762-using-the-airtable-mcp-server
+    name: Using the Airtable MCP server
+    classification: official
+    observed_at: "2026-12-12T05:55:06Z"
+  - source: provider-documentation
+    locator: https://airtable.com/developers/agents/mcp/getting-started
+    name: Airtable MCP server overview and setup
+    classification: official
+    observed_at: "2026-12-12T05:55:06Z"
+  - source: provider-documentation
+    locator: https://support.airtable.com/articles/6412360049-Troubleshooting-disconnected-OAuth-integrations-in-Airtable
+    name: Troubleshooting disconnected OAuth integrations in Airtable
+    classification: official
+    observed_at: "2026-12-12T05:55:06Z"
+  - source: endpoint-observation
+    locator: https://mcp.airtable.com/mcp
+    classification: official
+    observed_at: "2026-12-12T05:55:06Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-12T05:55:06Z"

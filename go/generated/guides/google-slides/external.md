@@ -4,27 +4,9 @@ setup_version: 1
 
 # Set up Google Slides
 
-The Google Slides MCP Server is in Developer Preview. Google requires membership in the Google Workspace Developer Preview Program, with the Google Cloud project registered in the program. Google does not document a Google Slides MCP-specific paid plan or license requirement.
+The Google Slides MCP server is generally available. Google does not document a Google Slides MCP-specific paid plan or license requirement.
 
-Use a Google Cloud project where you can enable services, grant project roles, configure **Google Auth platform**, and create OAuth credentials. Each connecting user needs access to the intended presentations. An application or security owner must also configure prompt and response screening for malicious content or prompt injection.
-
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-Skip this step if Google has already registered the project in the program.
-
-1. Open [developers.google.com/workspace/preview](https://developers.google.com/workspace/preview).
-2. Review the **Developer Preview Program Terms** with the application or security owner.
-3. Click **Apply to join the Developer Preview Program**.
-4. In the current application form, enter the requested Google Workspace account and Google Cloud project information. The submitted email must accept being added to Google Groups.
-5. Agree to the terms only with organizational approval.
-6. Submit the form with the visible or equivalent submission control.
-7. Wait for the final project-registration confirmation at the submitted email address. Google says this should complete within a couple of days.
-8. After confirmation, sign in to the [Google Cloud console](https://console.cloud.google.com).
-9. In the console toolbar, select the registered project.
-
-Keep that project selected throughout the Google Cloud steps.
-
-<!-- screenshot: the Developer Preview Program page with the Apply to join button -->
+Use a Google Cloud project where you can enable services, configure **Google Auth platform**, and create OAuth credentials. Sign in to the [Google Cloud console](https://console.cloud.google.com), select that project in the console toolbar, and keep it selected throughout the Google Cloud steps. Each connecting user needs access to the intended presentations. An application or security owner must also configure prompt and response screening for malicious content or prompt injection.
 
 ### Enable the Google Slides APIs {#enable-google-slides-apis}
 
@@ -40,24 +22,6 @@ Keep that project selected throughout the Google Cloud steps.
 You need `serviceusage.services.enable`, normally through **Service Usage Admin** or **Owner**.
 
 <!-- screenshot: Google Slides MCP API showing its enabled state -->
-
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-You need **Project IAM Admin** to grant project roles.
-
-1. Open [**IAM**](https://console.cloud.google.com/iam-admin/iam).
-2. Confirm that the same project is selected.
-3. Click **Grant access**.
-4. In **New principals**, enter a connecting user's Google Account email.
-5. Click **Select a role**.
-6. Search for `MCP Tool User`.
-7. Select **MCP Tool User**.
-8. Click **Save**.
-9. Repeat these steps for each connecting user.
-
-The server will apply each user's existing Slides and Drive permissions and governance controls.
-
-<!-- screenshot: Grant access with New principals and MCP Tool User visible -->
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
@@ -122,7 +86,8 @@ Do not add an **Authorized JavaScript origins** value.
 
 Before clicking **Create**, prepare an approved secret store. The next dialog permits the client secret to be copied only once.
 
-Click **Create**. This opens **OAuth 2.0 client created**.
+7. Select **Use this client for an AI-powered agent**.
+8. Click **Create**. This opens **OAuth 2.0 client created**.
 
 <!-- screenshot: Create client with Web application and the callback template under Authorized redirect URIs -->
 

@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: fly
+title: Fly.io
+summary: Connect Fly.io so users can inspect and manage permitted apps, Machines, Managed Postgres, and Sprites through Fly MCP.
+aliases:
+  - io.fly.mcp/fly
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: fly-account
+      description: A Fly.io account with membership in the intended organization and access to the apps or Sprites the user will authorize
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.fly.io
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://mcp.fly.io/guide.md
+        name: Fly MCP guide
+        classification: official
+        observed_at: "2026-12-15T03:24:12Z"
+      - source: provider-documentation
+        locator: https://docs.fly.io/model-context-protocol/setup-agent
+        name: Fly agent setup
+        classification: official
+        observed_at: "2026-12-15T03:24:12Z"
+      - source: endpoint-observation
+        locator: https://mcp.fly.io/.well-known/oauth-protected-resource
+        classification: official
+        observed_at: "2026-12-15T03:24:12Z"
+      - source: endpoint-observation
+        locator: https://fly.io/.well-known/oauth-authorization-server/mcp/oauth
+        classification: official
+        observed_at: "2026-12-15T03:24:12Z"
+provenance:
+  - source: provider-documentation
+    locator: https://mcp.fly.io/guide.md
+    name: Fly MCP guide
+    classification: official
+    observed_at: "2026-12-15T03:24:12Z"
+  - source: provider-documentation
+    locator: https://docs.fly.io/model-context-protocol/setup-agent
+    name: Fly agent setup
+    classification: official
+    observed_at: "2026-12-15T03:24:12Z"
+  - source: endpoint-observation
+    locator: https://mcp.fly.io/.well-known/oauth-protected-resource
+    name: Fly MCP protected-resource metadata
+    classification: official
+    status: resource https://mcp.fly.io uses authorization server https://fly.io/mcp/oauth and header bearer tokens
+    observed_at: "2026-12-15T03:24:12Z"
+  - source: endpoint-observation
+    locator: https://fly.io/.well-known/oauth-authorization-server/mcp/oauth
+    name: Fly MCP authorization-server metadata
+    classification: official
+    status: DCR, authorization code and refresh token grants, and S256 PKCE advertised; CIMD not advertised
+    observed_at: "2026-12-15T03:24:12Z"
+  - source: speakeasy-native-catalog
+    locator: io.fly.mcp/fly
+    name: Fly.io
+    classification: official
+    status: paired catalogue entry with fixed remote https://mcp.fly.io
+    observed_at: "2026-12-15T03:24:12Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-15T03:24:12Z"
