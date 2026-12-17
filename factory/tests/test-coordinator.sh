@@ -576,7 +576,7 @@ historical_exclusions=(
 retired_reference_scan() {
   local repo=$1 output=$2 pattern
   pattern='(^|[^[:alnum:]_])P''i([^[:alnum:]_]|$)'
-  if git -C "$repo" grep -niE "$pattern" -- . "${historical_exclusions[@]}" >"$output"; then
+  if git -C "$repo" grep -IniE "$pattern" -- . "${historical_exclusions[@]}" >"$output"; then
     return 0
   fi
   for pattern in \
@@ -585,7 +585,7 @@ retired_reference_scan() {
     "pipeline/""src" \
     "spawn.*p""i" \
     "runtime-p""i"; do
-    if git -C "$repo" grep -nE "$pattern" -- . "${historical_exclusions[@]}" >"$output"; then
+    if git -C "$repo" grep -InE "$pattern" -- . "${historical_exclusions[@]}" >"$output"; then
       return 0
     fi
   done
