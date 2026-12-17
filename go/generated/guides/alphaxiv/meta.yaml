@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: alphaxiv
+title: alphaXiv
+summary: Connect alphaXiv so users can discover and read research papers through alphaXiv's hosted MCP server.
+aliases:
+  - org.alphaxiv/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: alphaxiv-account
+      description: alphaXiv account for each person who connects to the server
+    - id: user-access
+      description: Each connecting user signs in with their own alphaXiv account
+
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://api.alphaxiv.org/mcp/v1
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://www.alphaxiv.org/docs/mcp
+        name: alphaXiv MCP Server Documentation
+        classification: official
+        observed_at: "2026-12-15T06:04:13Z"
+      - source: endpoint-observation
+        locator: https://api.alphaxiv.org/mcp/v1
+        classification: official
+        observed_at: "2026-12-15T06:04:13Z"
+      - source: endpoint-observation
+        locator: https://api.alphaxiv.org/.well-known/oauth-protected-resource/mcp/v1
+        classification: official
+        observed_at: "2026-12-15T06:04:13Z"
+      - source: endpoint-observation
+        locator: https://api.alphaxiv.org/.well-known/oauth-authorization-server/auth
+        classification: official
+        observed_at: "2026-12-15T06:04:13Z"
+provenance:
+  - source: speakeasy-native-catalog
+    locator: org.alphaxiv/mcp
+    name: alphaXiv
+    classification: official
+    status: paired catalogue entry proposed for https://api.alphaxiv.org/mcp/v1
+    observed_at: "2026-12-15T06:04:13Z"
+  - source: provider-documentation
+    locator: https://www.alphaxiv.org/docs/mcp
+    name: alphaXiv MCP Server Documentation
+    classification: official
+    observed_at: "2026-12-15T06:04:13Z"
+  - source: provider-documentation
+    locator: https://www.alphaxiv.org/terms
+    name: alphaXiv Terms of Service
+    classification: official
+    observed_at: "2026-12-15T06:04:13Z"
+  - source: endpoint-observation
+    locator: https://api.alphaxiv.org/mcp/v1
+    classification: official
+    observed_at: "2026-12-15T06:04:13Z"
+  - source: endpoint-observation
+    locator: https://api.alphaxiv.org/.well-known/oauth-protected-resource/mcp/v1
+    classification: official
+    observed_at: "2026-12-15T06:04:13Z"
+  - source: endpoint-observation
+    locator: https://api.alphaxiv.org/.well-known/oauth-authorization-server/auth
+    classification: official
+    observed_at: "2026-12-15T06:04:13Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-15T06:04:13Z"
+  - source: doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    observed_at: "2026-12-15T23:02:29Z"

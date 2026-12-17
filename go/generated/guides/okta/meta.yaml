@@ -2,7 +2,7 @@
 schema_version: 1
 slug: okta
 title: Okta
-summary: Connect to Okta Managed MCP Server with a user-authorized OIDC app for Core Identity or Identity Governance tools.
+summary: Connect to Okta Managed MCP Server with a manually configured, user-authorized OIDC app.
 aliases:
   - com.okta/managed-mcp
 speakeasy_add_server: custom-remote
@@ -32,7 +32,7 @@ credential_setup:
             - external.md#copy-client-credentials
   requirements:
     - id: eligible-subscription
-      description: An Okta org with an eligible subscription and access to enable the relevant Managed MCP Server features
+      description: An eligible Okta org where the Okta account team has enabled Managed MCP Server
     - id: oidc-app-access
       description: Authority to manage an OIDC app, assign users or groups, and grant Okta API scopes in the org
 documentation:
@@ -48,22 +48,27 @@ remotes:
       - native-app
     provenance:
       - source: provider-documentation
-        locator: https://help.okta.com/mcp/en-us/content/topics/mcpserver/oidc-pkce-browser-based.htm
+        locator: https://help.okta.com/mcp/en-us/content/topics/mcpserver/mcp-client-configuration-overview.htm
         classification: official
-        observed_at: "2026-11-17T00:00:00Z"
+        observed_at: "2026-12-16T00:00:00Z"
 provenance:
   - source: provider-documentation
     locator: https://help.okta.com/mcp/en-us/content/topics/mcpserver/oidc-pkce-browser-based.htm
     name: OpenID Connect with Proof Key for Code Exchange
     classification: official
-    observed_at: "2026-11-17T00:00:00Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
     locator: https://help.okta.com/mcp/en-us/content/topics/mcpserver/scope-based-tool-loading.htm
     name: Scope-based tool loading
     classification: official
-    observed_at: "2026-11-17T00:00:00Z"
+    observed_at: "2026-12-16T00:00:00Z"
   - source: provider-documentation
-    locator: https://help.okta.com/oie/en-us/content/Topics/security/manage-ea-and-beta-features.htm
-    name: Enable self-service features
+    locator: https://help.okta.com/mcp/en-us/content/topics/mcpserver/mcpserver.htm
+    name: Okta Managed MCP Server overview
     classification: official
-    observed_at: "2026-11-17T00:00:00Z"
+    observed_at: "2026-12-16T00:00:00Z"
+  - source: provider-documentation
+    locator: https://help.okta.com/mcp/en-us/content/topics/mcpserver/mcp-client-configuration-overview.htm
+    name: Configure the Okta Managed MCP Server
+    classification: official
+    observed_at: "2026-12-16T00:00:00Z"

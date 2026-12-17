@@ -6,13 +6,25 @@ package guides
 const SchemaVersion = 1
 
 var generatedSlugs = []GuideSlug{
+	"airtable",
+	"alphaxiv",
 	"amplitude",
 	"asana",
 	"atlassian",
+	"august",
 	"azure-devops",
+	"bamboohr",
 	"box",
+	"carta",
+	"clay",
+	"cloudflare",
 	"datadog",
+	"dreamdata",
 	"egnyte",
+	"elevenlabs",
+	"excalidraw",
+	"fathom",
+	"fly",
 	"github",
 	"gmail",
 	"gong",
@@ -24,16 +36,32 @@ var generatedSlugs = []GuideSlug{
 	"google-people",
 	"google-sheets",
 	"google-slides",
+	"granola",
+	"greenhouse",
+	"hackerrank",
+	"higgsfield",
 	"hubspot",
 	"intercom",
+	"juicebox",
+	"kapa",
+	"lattice",
+	"mermaid-chart",
 	"microsoft-365",
+	"microsoft-mcp-server-for-it-admins",
 	"mintlify",
+	"modernloop",
+	"neon",
 	"netsuite",
 	"okta",
+	"pagerduty",
+	"plain",
+	"postman",
 	"salesforce",
 	"sentry",
 	"slack",
 	"snowflake",
+	"vanta",
+	"wiz",
 	"work-iq",
 	"x",
 	"x-docs",
@@ -67,6 +95,34 @@ type generatedGuide struct {
 }
 
 var generatedGuides = map[GuideSlug]generatedGuide{
+	"airtable": {
+		Slug:               "airtable",
+		Title:              "Airtable",
+		Summary:            "Connect Airtable so each user can work with the bases, apps, and workspaces they select and are permitted to access.",
+		SpeakeasyAddServer: "auto",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.airtable.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+		},
+	},
+	"alphaxiv": {
+		Slug:               "alphaxiv",
+		Title:              "alphaXiv",
+		Summary:            "Connect alphaXiv so users can discover and read research papers through alphaXiv's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"org.alphaxiv/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://api.alphaxiv.org/mcp/v1", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
 	"amplitude": {
 		Slug:               "amplitude",
 		Title:              "Amplitude",
@@ -88,7 +144,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Summary:            "Connect an Asana workspace so users can access and manage their permitted Asana work through the hosted Asana MCP server.",
 		SpeakeasyAddServer: "",
 		SetupRequired:      true,
-		Aliases:            []string{"com.pulsemcp.mirror/asana-mcp"},
+		Aliases:            []string{"com.asana/mcp", "com.pulsemcp.mirror/asana-mcp"},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://mcp.asana.com/v2/mcp", Transport: "streamable-http", Tenanted: false},
 		},
@@ -100,7 +156,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Slug:               "atlassian",
 		Title:              "Atlassian Rovo",
 		Summary:            "Connect Atlassian Rovo so users can access their permitted Jira, Confluence, and Compass work through the hosted MCP server.",
-		SpeakeasyAddServer: "auto",
+		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -108,6 +164,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+		},
+	},
+	"august": {
+		Slug:               "august",
+		Title:              "August",
+		Summary:            "Connect August so users can interview Digital Twins and run audience research through August's hosted MCP server.",
+		SpeakeasyAddServer: "auto",
+		SetupRequired:      true,
+		Aliases:            []string{"ai.getaugust/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.getaugust.ai/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
 		},
 	},
 	"azure-devops": {
@@ -124,18 +194,74 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "delegated-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"bamboohr": {
+		Slug:               "bamboohr",
+		Title:              "BambooHR",
+		Summary:            "Connect BambooHR's hosted MCP server so each user can work with the HR data and actions their existing permissions allow.",
+		SpeakeasyAddServer: "custom-remote",
+		SetupRequired:      true,
+		Aliases:            []string{"com.bamboohr/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "tenant", URL: "https://{subdomain}.bamboohr.com/api/mcp", Transport: "streamable-http", Tenanted: true},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-developer-app", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"box": {
 		Slug:               "box",
 		Title:              "Box",
 		Summary:            "Connect the Speakeasy AI Control Plane to Box's hosted MCP server with credentials created by a Box Admin or Co-Admin.",
 		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
-		Aliases:            []string{"com.pulsemcp.mirror/box"},
+		Aliases:            []string{"com.box/mcp", "com.pulsemcp.mirror/box"},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://mcp.box.com", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-integration", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
+	"carta": {
+		Slug:               "carta",
+		Title:              "Carta",
+		Summary:            "Connect Carta so users can work with permitted cap table, investor, and CRM data through Carta's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.carta/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.app.carta.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"clay": {
+		Slug:               "clay",
+		Title:              "Clay",
+		Summary:            "Connect Clay so each workspace member can use Clay through its hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://api.clay.com/v3/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"cloudflare": {
+		Slug:               "cloudflare",
+		Title:              "Cloudflare",
+		Summary:            "Connect Cloudflare so each user can work with the Cloudflare accounts and API permissions they authorize.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.cloudflare/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.cloudflare.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dynamic", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
 		},
 	},
 	"datadog": {
@@ -158,18 +284,91 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
 		},
 	},
+	"dreamdata": {
+		Slug:               "dreamdata",
+		Title:              "Dreamdata",
+		Summary:            "Connect Dreamdata's hosted MCP server so users can work with the Dreamdata accounts and capabilities they are authorized to access.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.dreamdata.io/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
 	"egnyte": {
 		Slug:               "egnyte",
 		Title:              "Egnyte",
 		Summary:            "Connect an Egnyte domain so users can search, read, and manage their permitted Egnyte files and folders through Egnyte's hosted MCP server.",
-		SpeakeasyAddServer: "custom-remote",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
 		Aliases:            []string{"com.egnyte/mcp-server"},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://mcp-server.egnyte.com/mcp", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
-			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+			{ID: "oauth-dynamic", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+		},
+	},
+	"elevenlabs": {
+		Slug:               "elevenlabs",
+		Title:              "ElevenLabs",
+		Summary:            "Connect the Speakeasy AI Control Plane to ElevenLabs' hosted MCP server using each person's workspace access.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "global", URL: "https://api.elevenlabs.io/v1/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "europe", URL: "https://api.eu.residency.elevenlabs.io/v1/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "india", URL: "https://api.in.residency.elevenlabs.io/v1/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "singapore", URL: "https://api.sg.residency.elevenlabs.io/v1/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-cimd", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"excalidraw": {
+		Slug:               "excalidraw",
+		Title:              "Excalidraw",
+		Summary:            "Connect Excalidraw's public MCP App for creating and editing hand-drawn diagrams.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      false,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.excalidraw.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "public", Kind: "open", ClientRegistration: "", UpstreamSetup: "none", SpeakeasySetup: "none"},
+		},
+	},
+	"fathom": {
+		Slug:               "fathom",
+		Title:              "Fathom",
+		Summary:            "Connect Fathom's hosted MCP server so users can access meeting data from their Fathom account.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"ai.fathom/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://api.fathom.ai/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"fly": {
+		Slug:               "fly",
+		Title:              "Fly.io",
+		Summary:            "Connect Fly.io so users can inspect and manage permitted apps, Machines, Managed Postgres, and Sprites through Fly MCP.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"io.fly.mcp/fly"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.fly.io", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
 		},
 	},
 	"github": {
@@ -220,7 +419,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Summary:            "Query and manage BigQuery data through Google's hosted BigQuery MCP server.",
 		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
-		Aliases:            []string{"com.pulsemcp.mirror/google-bigquery"},
+		Aliases:            []string{"com.googleapis.bigquery/mcp", "com.pulsemcp.mirror/google-bigquery"},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://bigquery.googleapis.com/mcp", Transport: "streamable-http", Tenanted: false},
 		},
@@ -232,7 +431,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Slug:               "google-calendar",
 		Title:              "Google Calendar",
 		Summary:            "Connect Google Calendar through Google's hosted Calendar MCP server with a Google Cloud OAuth client.",
-		SpeakeasyAddServer: "auto",
+		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -274,7 +473,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Slug:               "google-drive",
 		Title:              "Google Drive",
 		Summary:            "Connect Google's hosted Drive MCP server to read and create files under each user's existing Drive permissions.",
-		SpeakeasyAddServer: "",
+		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -288,7 +487,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Slug:               "google-people",
 		Title:              "Google People",
 		Summary:            "Connect Google profile, contacts, and directory data through Google's hosted People API MCP server.",
-		SpeakeasyAddServer: "auto",
+		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -302,7 +501,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Slug:               "google-sheets",
 		Title:              "Google Sheets",
 		Summary:            "Connect Google Sheets data through Google's hosted Sheets MCP server.",
-		SpeakeasyAddServer: "",
+		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -326,6 +525,62 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"granola": {
+		Slug:               "granola",
+		Title:              "Granola",
+		Summary:            "Connect Granola so users can search and work with their meeting notes through Granola's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"ai.granola/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.granola.ai/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"greenhouse": {
+		Slug:               "greenhouse",
+		Title:              "Greenhouse",
+		Summary:            "Connect Greenhouse so users can work with recruiting data allowed by their permissions and organization scopes.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.greenhouse.io/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+		},
+	},
+	"hackerrank": {
+		Slug:               "hackerrank",
+		Title:              "HackerRank",
+		Summary:            "Connect HackerRank so users can access supported HackerRank for Work resources through its hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://www.hackerrank.com/work/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+		},
+	},
+	"higgsfield": {
+		Slug:               "higgsfield",
+		Title:              "Higgsfield",
+		Summary:            "Connect the Speakeasy AI Control Plane to Higgsfield's hosted MCP server so users can create images, videos, and other media with their own Higgsfield accounts.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"ai.higgsfield/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.higgsfield.ai/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dynamic", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
 	"hubspot": {
 		Slug:               "hubspot",
 		Title:              "HubSpot",
@@ -343,16 +598,73 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 	"intercom": {
 		Slug:               "intercom",
 		Title:              "Intercom",
-		Summary:            "Connect a US- or EU-hosted Intercom workspace through Intercom's hosted MCP server using a manually registered OAuth app.",
-		SpeakeasyAddServer: "",
+		Summary:            "Connect a US- or EU-hosted Intercom workspace through Intercom's hosted MCP server using automatic OAuth setup.",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
 		Aliases:            []string{"com.pulsemcp.mirror/intercom"},
 		Remotes: []generatedRemote{
-			{ID: "us", URL: "https://mcp.intercom.com/mcp", Transport: "streamable-http", Tenanted: true},
-			{ID: "eu", URL: "https://mcp.eu.intercom.com/mcp", Transport: "streamable-http", Tenanted: true},
+			{ID: "us", URL: "https://mcp.intercom.com/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "eu", URL: "https://mcp.eu.intercom.com/mcp", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
-			{ID: "oauth-manual", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"juicebox": {
+		Slug:               "juicebox",
+		Title:              "Juicebox",
+		Summary:            "Connect Juicebox's hosted MCP server so users can work with recruiting data their Juicebox account can access.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"ai.juicebox/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.juicebox.ai/v1", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"kapa": {
+		Slug:               "kapa",
+		Title:              "Kapa",
+		Summary:            "Connect Kapa so users can manage Kapa projects through Kapa's platform MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"ai.kapa/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "platform", URL: "https://mcp.kapa.ai/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"lattice": {
+		Slug:               "lattice",
+		Title:              "Lattice",
+		Summary:            "Connect Lattice's hosted MCP server so each user can work with the Lattice data and actions their existing permissions allow.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://api.latticehq.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-custom-server", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
+	"mermaid-chart": {
+		Slug:               "mermaid-chart",
+		Title:              "Mermaid Chart",
+		Summary:            "Connect Mermaid Chart so users can create, render, and manage diagrams through its hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted-http", URL: "https://mcp.mermaid.ai/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "hosted-sse", URL: "https://mcp.mermaid.ai/sse", Transport: "sse", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
 		},
 	},
 	"microsoft-365": {
@@ -369,11 +681,25 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "delegated-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"microsoft-mcp-server-for-it-admins": {
+		Slug:               "microsoft-mcp-server-for-it-admins",
+		Title:              "Microsoft MCP Server for IT Admins",
+		Summary:            "Connect Microsoft's hosted MCP server to manage Microsoft Entra users and groups and inspect Intune devices, apps, and policies.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.microsoft/mcp", "microsoft-graph-it-admins"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.svc.cloud.microsoft/admin", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "delegated-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"mintlify": {
 		Slug:               "mintlify",
 		Title:              "Mintlify",
 		Summary:            "Connect Mintlify's hosted admin MCP server so users can read, edit, and publish their Mintlify docs and manage project settings within their dashboard role.",
-		SpeakeasyAddServer: "custom-remote",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
 		Aliases:            []string{"com.mintlify/adminmcp"},
 		Remotes: []generatedRemote{
@@ -383,15 +709,44 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
 		},
 	},
+	"modernloop": {
+		Slug:               "modernloop",
+		Title:              "ModernLoop",
+		Summary:            "Connect ModernLoop's hosted MCP server with read-only access or approved read and write access to recruiting data.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"io.modernloop/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted-readonly", URL: "https://api.modernloop.io/mcp/readonly", Transport: "streamable-http", Tenanted: false},
+			{ID: "hosted-write-capable", URL: "https://api.modernloop.io/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"neon": {
+		Slug:               "neon",
+		Title:              "Neon",
+		Summary:            "Connect Neon so users can inspect permitted development and test projects through Neon's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.neon/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.neon.tech/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dynamic", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
 	"netsuite": {
 		Slug:               "netsuite",
 		Title:              "NetSuite",
 		Summary:            "Connect the account-specific NetSuite AI Connector Service with MCP Standard Tools and a scoped public OAuth client.",
-		SpeakeasyAddServer: "custom-remote",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
-		Aliases:            []string{},
+		Aliases:            []string{"com.netsuite/mcp"},
 		Remotes: []generatedRemote{
-			{ID: "mcp-standard-tools", URL: "https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools", Transport: "streamable-http", Tenanted: true},
+			{ID: "mcp-standard-tools", URL: "https://{account-id}.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools", Transport: "streamable-http", Tenanted: true},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-public-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
@@ -400,7 +755,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 	"okta": {
 		Slug:               "okta",
 		Title:              "Okta",
-		Summary:            "Connect to Okta Managed MCP Server with a user-authorized OIDC app for Core Identity or Identity Governance tools.",
+		Summary:            "Connect to Okta Managed MCP Server with a manually configured, user-authorized OIDC app.",
 		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{"com.okta/managed-mcp"},
@@ -412,11 +767,54 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "native-app", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"pagerduty": {
+		Slug:               "pagerduty",
+		Title:              "PagerDuty",
+		Summary:            "Connect the Speakeasy AI Control Plane to PagerDuty's hosted MCP server with a manually registered OAuth app.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.pagerduty/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted-us", URL: "https://mcp.pagerduty.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "pagerduty-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
+	"plain": {
+		Slug:               "plain",
+		Title:              "Plain",
+		Summary:            "Connect Plain so each workspace member can use Plain through its hosted MCP server with their own account and permissions.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.plain.mcp/plain"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.plain.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dynamic", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"postman": {
+		Slug:               "postman",
+		Title:              "Postman",
+		Summary:            "Connect Postman so users can work with permitted workspaces, collections, APIs, mocks, and monitors through Postman's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.postman/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "us-minimal", URL: "https://mcp.postman.com/minimal", Transport: "streamable-http", Tenanted: false},
+			{ID: "us-full", URL: "https://mcp.postman.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dynamic", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
 	"salesforce": {
 		Slug:               "salesforce",
 		Title:              "Salesforce",
 		Summary:            "Connect to Salesforce hosted MCP servers using the Speakeasy application with a required support handoff or your own External Client App, selecting the appropriate endpoint and org type.",
-		SpeakeasyAddServer: "custom-remote",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
 		Aliases:            []string{"com.pulsemcp.mirror/gram-salesforce"},
 		Remotes: []generatedRemote{
@@ -458,7 +856,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Slug:               "slack",
 		Title:              "Slack",
 		Summary:            "Connect Slack to your agents with guided setup or manual configuration.",
-		SpeakeasyAddServer: "custom-remote",
+		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
@@ -480,6 +878,36 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
+	"vanta": {
+		Slug:               "vanta",
+		Title:              "Vanta",
+		Summary:            "Connect the Speakeasy AI Control Plane to Vanta's regional hosted MCP server using each person's existing Vanta access.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "united-states", URL: "https://mcp.vanta.com/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "europe", URL: "https://mcp.eu.vanta.com/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "australia", URL: "https://mcp.aus.vanta.com/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"wiz": {
+		Slug:               "wiz",
+		Title:              "Wiz",
+		Summary:            "Connect Wiz so each person can investigate cloud security findings through Wiz's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.app.wiz.io", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
 		},
 	},
 	"work-iq": {
@@ -541,12 +969,30 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 }
 
 var generatedAliasToSlug = map[string]GuideSlug{
+	"ai.fathom/mcp":                         "fathom",
+	"ai.getaugust/mcp":                      "august",
+	"ai.granola/mcp":                        "granola",
+	"ai.higgsfield/mcp":                     "higgsfield",
+	"ai.juicebox/mcp":                       "juicebox",
+	"ai.kapa/mcp":                           "kapa",
 	"com.amplitude/mcp":                     "amplitude",
+	"com.asana/mcp":                         "asana",
+	"com.bamboohr/mcp":                      "bamboohr",
+	"com.box/mcp":                           "box",
+	"com.carta/mcp":                         "carta",
+	"com.cloudflare/mcp":                    "cloudflare",
 	"com.datadoghq/mcp":                     "datadog",
 	"com.egnyte/mcp-server":                 "egnyte",
+	"com.googleapis.bigquery/mcp":           "google-big-query",
 	"com.googleapis.compute/mcp":            "google-compute-engine",
+	"com.microsoft/mcp":                     "microsoft-mcp-server-for-it-admins",
 	"com.mintlify/adminmcp":                 "mintlify",
+	"com.neon/mcp":                          "neon",
+	"com.netsuite/mcp":                      "netsuite",
 	"com.okta/managed-mcp":                  "okta",
+	"com.pagerduty/mcp":                     "pagerduty",
+	"com.plain.mcp/plain":                   "plain",
+	"com.postman/mcp":                       "postman",
 	"com.pulsemcp.mirror/asana-mcp":         "asana",
 	"com.pulsemcp.mirror/box":               "box",
 	"com.pulsemcp.mirror/google-bigquery":   "google-big-query",
@@ -557,16 +1003,47 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"com.pulsemcp.mirror/x-docs":            "x-docs",
 	"com.pulsemcp.mirror/xdevplatform-xmcp": "x",
 	"com.pulsemcp.mirror/zapier":            "zapier",
+	"io.fly.mcp/fly":                        "fly",
 	"io.github.github/github-mcp-server":    "github",
+	"io.modernloop/mcp":                     "modernloop",
 	"io.sentry/mcp":                         "sentry",
 	"m365":                                  "microsoft-365",
 	"microsoft-graph":                       "microsoft-365",
+	"microsoft-graph-it-admins":             "microsoft-mcp-server-for-it-admins",
+	"org.alphaxiv/mcp":                      "alphaxiv",
 	"outlook":                               "microsoft-365",
 }
 
 var generatedURLToRefs = map[string][]ServerRef{
+	"https://api.alphaxiv.org/mcp/v1": {
+		{Guide: "alphaxiv", Remote: "hosted"},
+	},
+	"https://api.clay.com/v3/mcp": {
+		{Guide: "clay", Remote: "hosted"},
+	},
+	"https://api.elevenlabs.io/v1/mcp": {
+		{Guide: "elevenlabs", Remote: "global"},
+	},
+	"https://api.eu.residency.elevenlabs.io/v1/mcp": {
+		{Guide: "elevenlabs", Remote: "europe"},
+	},
+	"https://api.fathom.ai/mcp": {
+		{Guide: "fathom", Remote: "hosted"},
+	},
 	"https://api.githubcopilot.com/mcp": {
 		{Guide: "github", Remote: "hosted"},
+	},
+	"https://api.in.residency.elevenlabs.io/v1/mcp": {
+		{Guide: "elevenlabs", Remote: "india"},
+	},
+	"https://api.latticehq.com/mcp": {
+		{Guide: "lattice", Remote: "hosted"},
+	},
+	"https://api.modernloop.io/mcp": {
+		{Guide: "modernloop", Remote: "hosted-write-capable"},
+	},
+	"https://api.modernloop.io/mcp/readonly": {
+		{Guide: "modernloop", Remote: "hosted-readonly"},
 	},
 	"https://api.salesforce.com/platform/mcp/v1/analytics/tableau-next": {
 		{Guide: "salesforce", Remote: "tableau-next-production"},
@@ -610,6 +1087,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads": {
 		{Guide: "salesforce", Remote: "sobject-reads-sandbox"},
 	},
+	"https://api.sg.residency.elevenlabs.io/v1/mcp": {
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
 	"https://api.x.com/mcp": {
 		{Guide: "x", Remote: "hosted"},
 	},
@@ -640,6 +1120,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://mcp-server.egnyte.com/mcp": {
 		{Guide: "egnyte", Remote: "hosted"},
 	},
+	"https://mcp.airtable.com/mcp": {
+		{Guide: "airtable", Remote: "hosted"},
+	},
 	"https://mcp.amplitude.com/mcp": {
 		{Guide: "amplitude", Remote: "us"},
 	},
@@ -649,14 +1132,26 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://mcp.ap2.datadoghq.com/v1/mcp": {
 		{Guide: "datadog", Remote: "ap2"},
 	},
+	"https://mcp.app.carta.com/mcp": {
+		{Guide: "carta", Remote: "hosted"},
+	},
+	"https://mcp.app.wiz.io": {
+		{Guide: "wiz", Remote: "hosted"},
+	},
 	"https://mcp.asana.com/v2/mcp": {
 		{Guide: "asana", Remote: "hosted"},
 	},
 	"https://mcp.atlassian.com/v2/mcp": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
+	"https://mcp.aus.vanta.com/mcp": {
+		{Guide: "vanta", Remote: "australia"},
+	},
 	"https://mcp.box.com": {
 		{Guide: "box", Remote: "hosted"},
+	},
+	"https://mcp.cloudflare.com/mcp": {
+		{Guide: "cloudflare", Remote: "hosted"},
 	},
 	"https://mcp.datadoghq.com/v1/mcp": {
 		{Guide: "datadog", Remote: "us1"},
@@ -664,14 +1159,38 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://mcp.datadoghq.eu/v1/mcp": {
 		{Guide: "datadog", Remote: "eu1"},
 	},
+	"https://mcp.dreamdata.io/mcp": {
+		{Guide: "dreamdata", Remote: "hosted"},
+	},
 	"https://mcp.eu.amplitude.com/mcp": {
 		{Guide: "amplitude", Remote: "eu"},
 	},
 	"https://mcp.eu.intercom.com/mcp": {
 		{Guide: "intercom", Remote: "eu"},
 	},
+	"https://mcp.eu.vanta.com/mcp": {
+		{Guide: "vanta", Remote: "europe"},
+	},
+	"https://mcp.excalidraw.com/mcp": {
+		{Guide: "excalidraw", Remote: "hosted"},
+	},
+	"https://mcp.fly.io": {
+		{Guide: "fly", Remote: "hosted"},
+	},
+	"https://mcp.getaugust.ai/mcp": {
+		{Guide: "august", Remote: "hosted"},
+	},
 	"https://mcp.gong.io/mcp": {
 		{Guide: "gong", Remote: "hosted"},
+	},
+	"https://mcp.granola.ai/mcp": {
+		{Guide: "granola", Remote: "hosted"},
+	},
+	"https://mcp.greenhouse.io/mcp": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"https://mcp.higgsfield.ai/mcp": {
+		{Guide: "higgsfield", Remote: "hosted"},
 	},
 	"https://mcp.hubspot.com": {
 		{Guide: "hubspot", Remote: "hosted"},
@@ -679,14 +1198,44 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://mcp.intercom.com/mcp": {
 		{Guide: "intercom", Remote: "us"},
 	},
+	"https://mcp.juicebox.ai/v1": {
+		{Guide: "juicebox", Remote: "hosted"},
+	},
+	"https://mcp.kapa.ai/mcp": {
+		{Guide: "kapa", Remote: "platform"},
+	},
+	"https://mcp.mermaid.ai/mcp": {
+		{Guide: "mermaid-chart", Remote: "hosted-http"},
+	},
+	"https://mcp.mermaid.ai/sse": {
+		{Guide: "mermaid-chart", Remote: "hosted-sse"},
+	},
 	"https://mcp.mintlify.com": {
 		{Guide: "mintlify", Remote: "hosted"},
+	},
+	"https://mcp.neon.tech/mcp": {
+		{Guide: "neon", Remote: "hosted"},
+	},
+	"https://mcp.pagerduty.com/mcp": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"https://mcp.plain.com/mcp": {
+		{Guide: "plain", Remote: "hosted"},
+	},
+	"https://mcp.postman.com/mcp": {
+		{Guide: "postman", Remote: "us-full"},
+	},
+	"https://mcp.postman.com/minimal": {
+		{Guide: "postman", Remote: "us-minimal"},
 	},
 	"https://mcp.sentry.dev/mcp": {
 		{Guide: "sentry", Remote: "hosted"},
 	},
 	"https://mcp.slack.com/mcp": {
 		{Guide: "slack", Remote: "hosted"},
+	},
+	"https://mcp.svc.cloud.microsoft/admin": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
 	},
 	"https://mcp.uk1.datadoghq.com/v1/mcp": {
 		{Guide: "datadog", Remote: "uk1"},
@@ -696,6 +1245,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://mcp.us5.datadoghq.com/v1/mcp": {
 		{Guide: "datadog", Remote: "us5"},
+	},
+	"https://mcp.vanta.com/mcp": {
+		{Guide: "vanta", Remote: "united-states"},
 	},
 	"https://mcp.zapier.com/api/v1/connect": {
 		{Guide: "zapier", Remote: "hosted"},
@@ -711,6 +1263,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://workiq.svc.cloud.microsoft/mcp": {
 		{Guide: "work-iq", Remote: "unified"},
+	},
+	"https://www.hackerrank.com/work/mcp": {
+		{Guide: "hackerrank", Remote: "hosted"},
 	},
 }
 
@@ -732,6 +1287,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"About Gong MCP server": {
 		{Guide: "gong", Remote: "hosted"},
+	},
+	"About the Postman MCP server": {
+		{Guide: "postman", Remote: "us-full"},
+		{Guide: "postman", Remote: "us-minimal"},
 	},
 	"Account identifiers": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
@@ -764,6 +1323,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Admin Model Context Protocol (MCP) server": {
 		{Guide: "mintlify", Remote: "hosted"},
 	},
+	"Airtable MCP server overview and setup": {
+		{Guide: "airtable", Remote: "hosted"},
+	},
 	"Amplitude MCP Server": {
 		{Guide: "amplitude", Remote: "eu"},
 		{Guide: "amplitude", Remote: "us"},
@@ -793,6 +1355,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Assign users and groups to an application": {
 		{Guide: "microsoft-365", Remote: "hosted"},
 	},
+	"Assigning Roles to an Employee": {
+		{Guide: "netsuite", Remote: "mcp-standard-tools"},
+	},
 	"Atlassian Rovo MCP server": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
@@ -801,6 +1366,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Atlassian path-issuer authorization-server metadata (https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3)": {
 		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"August": {
+		{Guide: "august", Remote: "hosted"},
 	},
 	"Authenticate to Google and Google Cloud MCP servers": {
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -811,8 +1379,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "github", Remote: "hosted"},
 	},
 	"Authentication": {
-		{Guide: "intercom", Remote: "eu"},
-		{Guide: "intercom", Remote: "us"},
 		{Guide: "x", Remote: "hosted"},
 	},
 	"Authentication and authorization": {
@@ -824,11 +1390,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Authorizing OAuth apps": {
 		{Guide: "github", Remote: "hosted"},
 	},
-	"Available Atlassian Rovo MCP server domains": {
+	"Available Atlassian MCP server domains": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
 	"Available tools": {
 		{Guide: "box", Remote: "hosted"},
+	},
+	"BambooHR MCP Server": {
+		{Guide: "bamboohr", Remote: "tenant"},
 	},
 	"BigQuery IAM roles and permissions": {
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -840,9 +1409,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"BigQuery MCP protected-resource metadata": {
-		{Guide: "google-big-query", Remote: "hosted"},
-	},
-	"BigQuery MCP reference": {
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"Box": {
@@ -871,6 +1437,25 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Canonical Speakeasy setup": {
 		{Guide: "box", Remote: "hosted"},
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"Carta": {
+		{Guide: "carta", Remote: "hosted"},
+	},
+	"Carta CRM MCP": {
+		{Guide: "carta", Remote: "hosted"},
+	},
+	"Carta MCP authorization-server metadata": {
+		{Guide: "carta", Remote: "hosted"},
+	},
+	"Carta MCP protected-resource metadata": {
+		{Guide: "carta", Remote: "hosted"},
+	},
+	"Catalogue presence observation": {
+		{Guide: "dreamdata", Remote: "hosted"},
+	},
+	"ChatGPT Connector": {
+		{Guide: "bamboohr", Remote: "tenant"},
 	},
 	"Choose Google Docs API scopes": {
 		{Guide: "google-docs", Remote: "hosted"},
@@ -883,6 +1468,21 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Claude Code": {
 		{Guide: "box", Remote: "hosted"},
+	},
+	"Clay": {
+		{Guide: "clay", Remote: "hosted"},
+	},
+	"Clay catalogue setup wizard": {
+		{Guide: "clay", Remote: "hosted"},
+	},
+	"Cloudflare": {
+		{Guide: "cloudflare", Remote: "hosted"},
+	},
+	"Cloudflare MCP Server": {
+		{Guide: "cloudflare", Remote: "hosted"},
+	},
+	"Cloudflare's own MCP servers": {
+		{Guide: "cloudflare", Remote: "hosted"},
 	},
 	"Code Security MCP Server": {
 		{Guide: "datadog", Remote: "ap1"},
@@ -926,6 +1526,16 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Configure OAuth 2.1": {
 		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"Configure OAuth Clients for AI Agents": {
+		{Guide: "gmail", Remote: "gmail"},
+		{Guide: "google-calendar", Remote: "hosted"},
+		{Guide: "google-compute-engine", Remote: "hosted"},
+		{Guide: "google-docs", Remote: "hosted"},
+		{Guide: "google-drive", Remote: "hosted"},
+		{Guide: "google-people", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Configure Postman": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -984,6 +1594,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
+	"Configure the Okta Managed MCP Server": {
+		{Guide: "okta", Remote: "managed"},
+	},
 	"Configure the People API MCP server": {
 		{Guide: "google-people", Remote: "hosted"},
 	},
@@ -1019,8 +1632,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "amplitude", Remote: "eu"},
 		{Guide: "amplitude", Remote: "us"},
 	},
+	"Connect to Clay MCP": {
+		{Guide: "clay", Remote: "hosted"},
+	},
 	"Connect to the NetSuite AI Connector Service": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
+	},
+	"Connect to the Remote Wiz MCP Server": {
+		{Guide: "wiz", Remote: "hosted"},
 	},
 	"Connecting Coding Clients to Asana's V2 server": {
 		{Guide: "asana", Remote: "hosted"},
@@ -1041,7 +1660,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
-	"Control Atlassian Rovo MCP server settings": {
+	"Control Atlassian MCP server settings": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
 	"Control which apps access Google Workspace data": {
@@ -1057,6 +1676,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Create Integration Records for Applications to Use OAuth 2.0": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
+	},
+	"Create a custom MCP connector": {
+		{Guide: "hubspot", Remote: "hosted"},
 	},
 	"Create a new account": {
 		{Guide: "amplitude", Remote: "eu"},
@@ -1114,6 +1736,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
+	"Data residency": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
 	"Datadog": {
 		{Guide: "datadog", Remote: "ap1"},
 		{Guide: "datadog", Remote: "ap2"},
@@ -1150,15 +1778,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "datadog", Remote: "us3"},
 		{Guide: "datadog", Remote: "us5"},
 	},
-	"Datadog docs site region selector script (loaded by docs.datadoghq.com/mcp_server/setup/)": {
-		{Guide: "datadog", Remote: "ap1"},
-		{Guide: "datadog", Remote: "ap2"},
-		{Guide: "datadog", Remote: "eu1"},
-		{Guide: "datadog", Remote: "uk1"},
-		{Guide: "datadog", Remote: "us1"},
-		{Guide: "datadog", Remote: "us3"},
-		{Guide: "datadog", Remote: "us5"},
-	},
 	"Developer Console": {
 		{Guide: "x", Remote: "hosted"},
 	},
@@ -1167,6 +1786,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Developing a sample app with the Slack MCP Server": {
 		{Guide: "slack", Remote: "hosted"},
+	},
+	"Dreamdata MCP Server": {
+		{Guide: "dreamdata", Remote: "hosted"},
 	},
 	"Drive MCP file eligibility": {
 		{Guide: "google-drive", Remote: "hosted"},
@@ -1183,6 +1805,18 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Egnyte Remote MCP Server": {
 		{Guide: "egnyte", Remote: "hosted"},
 	},
+	"ElevenCreative MCP": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
+	"ElevenLabs MCP server": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
 	"Enable Google Workspace APIs": {
 		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
@@ -1196,9 +1830,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
-	},
-	"Enable self-service features": {
-		{Guide: "okta", Remote: "managed"},
 	},
 	"End-to-end sign-in and tool calls through a locally run control plane": {
 		{Guide: "microsoft-365", Remote: "hosted"},
@@ -1216,6 +1847,42 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Entra multi-tenant OpenID configuration": {
 		{Guide: "azure-devops", Remote: "organization"},
 	},
+	"Excalidraw MCP App README": {
+		{Guide: "excalidraw", Remote: "hosted"},
+	},
+	"Excalidraw Streamable HTTP implementation": {
+		{Guide: "excalidraw", Remote: "hosted"},
+	},
+	"Excalidraw hosted MCP App": {
+		{Guide: "excalidraw", Remote: "hosted"},
+	},
+	"Excalidraw hosted routing": {
+		{Guide: "excalidraw", Remote: "hosted"},
+	},
+	"Fathom MCP Overview": {
+		{Guide: "fathom", Remote: "hosted"},
+	},
+	"Fathom MCP for Claude": {
+		{Guide: "fathom", Remote: "hosted"},
+	},
+	"Fathom MCP: Connect Claude & ChatGPT": {
+		{Guide: "fathom", Remote: "hosted"},
+	},
+	"Fly MCP authorization-server metadata": {
+		{Guide: "fly", Remote: "hosted"},
+	},
+	"Fly MCP guide": {
+		{Guide: "fly", Remote: "hosted"},
+	},
+	"Fly MCP protected-resource metadata": {
+		{Guide: "fly", Remote: "hosted"},
+	},
+	"Fly agent setup": {
+		{Guide: "fly", Remote: "hosted"},
+	},
+	"Fly.io": {
+		{Guide: "fly", Remote: "hosted"},
+	},
 	"GRANT DATABASE ROLE": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
 	},
@@ -1228,6 +1895,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Get Started with the NetSuite AI Connector Service": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
+	"Get started with Microsoft MCP Server for IT Admins": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
+	},
+	"Get started with Microsoft MCP Server for IT Admins (ms.date 2026-12-09)": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
+	},
 	"Get started with the Atlassian MCP server": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
@@ -1236,6 +1909,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Getting Access": {
 		{Guide: "x", Remote: "hosted"},
+	},
+	"Getting Started With The API": {
+		{Guide: "bamboohr", Remote: "tenant"},
 	},
 	"Getting Started with Datadog Sites": {
 		{Guide: "datadog", Remote: "ap1"},
@@ -1261,6 +1937,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Giving an Employee Access to NetSuite": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
+	"Global authorization-server metadata": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
 	"Gmail MCP protected-resource metadata": {
 		{Guide: "gmail", Remote: "gmail"},
 	},
@@ -1269,9 +1951,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Google Calendar catalog lookup": {
 		{Guide: "google-calendar", Remote: "hosted"},
-	},
-	"Google Cloud MCP quotas and system limits": {
-		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"Google Cloud MCP servers overview": {
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -1324,7 +2003,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
-		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Google Workspace developer release notes": {
 		{Guide: "google-sheets", Remote: "hosted"},
@@ -1342,6 +2020,15 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
+	"Granola": {
+		{Guide: "granola", Remote: "hosted"},
+	},
+	"Granola MCP": {
+		{Guide: "granola", Remote: "hosted"},
+	},
+	"Granola MCP overview": {
+		{Guide: "granola", Remote: "hosted"},
+	},
 	"Grant an IAM role by using the Google Cloud console": {
 		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
@@ -1353,6 +2040,39 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Grant tenant-wide admin consent to an application": {
 		{Guide: "microsoft-365", Remote: "hosted"},
+	},
+	"Greenhouse": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Greenhouse MCP": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Greenhouse MCP authorization-server metadata": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Greenhouse MCP endpoint": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Greenhouse MCP protected-resource metadata": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Greenhouse MCP security FAQ": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Greenhouse OAuth authorization-server metadata": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Greenhouse catalogue setup wizard": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"HackerRank": {
+		{Guide: "hackerrank", Remote: "hosted"},
+	},
+	"HackerRank MCP": {
+		{Guide: "hackerrank", Remote: "hosted"},
+	},
+	"HackerRank catalogue setup wizard": {
+		{Guide: "hackerrank", Remote: "hosted"},
 	},
 	"Headless 360 MCP Server (Beta)": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -1370,11 +2090,37 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
+	"Higgsfield": {
+		{Guide: "higgsfield", Remote: "hosted"},
+	},
+	"Higgsfield MCP": {
+		{Guide: "higgsfield", Remote: "hosted"},
+	},
+	"Higgsfield authorization-server metadata": {
+		{Guide: "higgsfield", Remote: "hosted"},
+	},
+	"Higgsfield protected-resource metadata": {
+		{Guide: "higgsfield", Remote: "hosted"},
+	},
+	"Hosted MCP server": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
+	"Hosted MCP server data residency regions": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
 	"How MCP server tools and APIs consume credits": {
 		{Guide: "gong", Remote: "hosted"},
 	},
 	"How To: Generate renewed access_token using Refresh_Token in OAuth2": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
+	},
+	"How to install our MCP": {
+		{Guide: "august", Remote: "hosted"},
 	},
 	"HubSpot MCP Server": {
 		{Guide: "hubspot", Remote: "hosted"},
@@ -1397,19 +2143,35 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Installing the MCP Standard Tools SuiteApp": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
-	"Integrate AI tools with the HubSpot MCP server": {
-		{Guide: "hubspot", Remote: "hosted"},
-	},
 	"Integrating with Asana's MCP Server": {
 		{Guide: "asana", Remote: "hosted"},
 	},
-	"Intercom developer documentation index": {
-		{Guide: "intercom", Remote: "eu"},
-		{Guide: "intercom", Remote: "us"},
+	"Juicebox MCP": {
+		{Guide: "juicebox", Remote: "hosted"},
 	},
-	"Intercom sign-in page": {
-		{Guide: "intercom", Remote: "eu"},
-		{Guide: "intercom", Remote: "us"},
+	"Kapa": {
+		{Guide: "kapa", Remote: "platform"},
+	},
+	"Kapa Platform MCP server": {
+		{Guide: "kapa", Remote: "platform"},
+	},
+	"Kapa Platform MCP server reference": {
+		{Guide: "kapa", Remote: "platform"},
+	},
+	"Kapa role-based permissions": {
+		{Guide: "kapa", Remote: "platform"},
+	},
+	"Lattice MCP OAuth protected-resource metadata": {
+		{Guide: "lattice", Remote: "hosted"},
+	},
+	"Lattice MCP Server FAQs": {
+		{Guide: "lattice", Remote: "hosted"},
+	},
+	"Lattice MCP protected-resource metadata": {
+		{Guide: "lattice", Remote: "hosted"},
+	},
+	"Lattice OAuth authorization-server metadata": {
+		{Guide: "lattice", Remote: "hosted"},
 	},
 	"Log In to Your Org": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -1427,14 +2189,33 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
-	"MCP Server Activity Report": {
-		{Guide: "box", Remote: "hosted"},
+	"MCP Access & Limits": {
+		{Guide: "fathom", Remote: "hosted"},
+	},
+	"MCP CIMD Clients": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"MCP Reference: bigquery.googleapis.com": {
+		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"MCP Standard Tools SuiteApp": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
+	"MCP Tool Calls Report": {
+		{Guide: "box", Remote: "hosted"},
+	},
+	"MCP Tools Reference: bigquery.googleapis.com": {
+		{Guide: "google-big-query", Remote: "hosted"},
+	},
+	"MCP Toolsets": {
+		{Guide: "modernloop", Remote: "hosted-readonly"},
+		{Guide: "modernloop", Remote: "hosted-write-capable"},
+	},
 	"MCP frequently asked questions": {
 		{Guide: "box", Remote: "hosted"},
+	},
+	"MCP server": {
+		{Guide: "plain", Remote: "hosted"},
 	},
 	"MCP servers for the X API and X developer docs": {
 		{Guide: "x-docs", Remote: "docs"},
@@ -1473,6 +2254,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-compute-engine", Remote: "hosted"},
 	},
 	"Manage OAuth Clients": {
+		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
 	"Manage tool access": {
@@ -1484,8 +2266,21 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Managing Box MCP Servers": {
 		{Guide: "box", Remote: "hosted"},
 	},
+	"Mermaid MCP Server": {
+		{Guide: "mermaid-chart", Remote: "hosted-http"},
+		{Guide: "mermaid-chart", Remote: "hosted-sse"},
+	},
 	"Microsoft Graph permissions reference": {
 		{Guide: "microsoft-365", Remote: "hosted"},
+	},
+	"Microsoft MCP Server for IT Admins overview": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
+	},
+	"Microsoft MCP protected resource metadata": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
+	},
+	"Microsoft identity platform OpenID configuration for organizations": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
 	},
 	"Mintlify CLI command reference": {
 		{Guide: "mintlify", Remote: "hosted"},
@@ -1494,11 +2289,31 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "intercom", Remote: "eu"},
 		{Guide: "intercom", Remote: "us"},
 	},
+	"ModernLoop": {
+		{Guide: "modernloop", Remote: "hosted-readonly"},
+		{Guide: "modernloop", Remote: "hosted-write-capable"},
+	},
+	"ModernLoop MCP": {
+		{Guide: "modernloop", Remote: "hosted-readonly"},
+		{Guide: "modernloop", Remote: "hosted-write-capable"},
+	},
+	"Neon": {
+		{Guide: "neon", Remote: "hosted"},
+	},
+	"Neon MCP Server overview": {
+		{Guide: "neon", Remote: "hosted"},
+	},
+	"Neon authorization-server metadata": {
+		{Guide: "neon", Remote: "hosted"},
+	},
+	"Neon hosted MCP endpoint": {
+		{Guide: "neon", Remote: "hosted"},
+	},
+	"Neon protected-resource metadata": {
+		{Guide: "neon", Remote: "hosted"},
+	},
 	"NetSuite AI Connector Service FAQ": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
-	},
-	"No exact current Atlassian Rovo title/name match": {
-		{Guide: "atlassian", Remote: "rovo"},
 	},
 	"OAuth": {
 		{Guide: "asana", Remote: "hosted"},
@@ -1512,9 +2327,20 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"OAuth Architecture: MCP OAuth vs Sentry OAuth": {
 		{Guide: "sentry", Remote: "hosted"},
 	},
-	"OAuth Scopes": {
-		{Guide: "intercom", Remote: "eu"},
-		{Guide: "intercom", Remote: "us"},
+	"OAuth Functionality": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"OAuth protected resource metadata": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
+	},
+	"Official ElevenLabs MCP repository": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
+	"Okta Managed MCP Server overview": {
+		{Guide: "okta", Remote: "managed"},
 	},
 	"OpenID Connect with Proof Key for Code Exchange": {
 		{Guide: "okta", Remote: "managed"},
@@ -1528,11 +2354,52 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "datadog", Remote: "us3"},
 		{Guide: "datadog", Remote: "us5"},
 	},
+	"Overview of the remote HubSpot MCP server": {
+		{Guide: "hubspot", Remote: "hosted"},
+	},
+	"PagerDuty": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"PagerDuty MCP Server": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"PagerDuty MCP protected-resource metadata": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"PagerDuty authorization-server metadata": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"Paired catalogue entry requirement": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+		{Guide: "vanta", Remote: "australia"},
+		{Guide: "vanta", Remote: "europe"},
+		{Guide: "vanta", Remote: "united-states"},
+	},
 	"People API MCP reference": {
 		{Guide: "google-people", Remote: "hosted"},
 	},
+	"Plain": {
+		{Guide: "plain", Remote: "hosted"},
+	},
+	"Plain authorization-server metadata": {
+		{Guide: "plain", Remote: "hosted"},
+	},
+	"Plain protected-resource metadata": {
+		{Guide: "plain", Remote: "hosted"},
+	},
 	"Policies & Governance for the GitHub MCP Server": {
 		{Guide: "github", Remote: "hosted"},
+	},
+	"Postman": {
+		{Guide: "postman", Remote: "us-full"},
+		{Guide: "postman", Remote: "us-minimal"},
+	},
+	"Postman MCP authorization-server metadata": {
+		{Guide: "postman", Remote: "us-full"},
+		{Guide: "postman", Remote: "us-minimal"},
 	},
 	"Prerequisite 1 - Create and Configure an External Client App": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -1576,14 +2443,26 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
 	},
 	"Quotas and system limits": {
+		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-compute-engine", Remote: "hosted"},
+	},
+	"Regenerating a Consumer Key and Secret": {
+		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
 	"Regional Data Hosting": {
 		{Guide: "intercom", Remote: "eu"},
 		{Guide: "intercom", Remote: "us"},
 	},
+	"Register an App": {
+		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
 	"Register an application with the Microsoft identity platform": {
 		{Guide: "microsoft-365", Remote: "hosted"},
+	},
+	"Remediate a failing test with the Vanta MCP": {
+		{Guide: "vanta", Remote: "australia"},
+		{Guide: "vanta", Remote: "europe"},
+		{Guide: "vanta", Remote: "united-states"},
 	},
 	"Remembered OAuth Skill Defaults": {
 		{Guide: "sentry", Remote: "hosted"},
@@ -1767,6 +2646,22 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
+	"Salesforce hosted MCP catalogue entry": {
+		{Guide: "salesforce", Remote: "data360-production"},
+		{Guide: "salesforce", Remote: "data360-sandbox"},
+		{Guide: "salesforce", Remote: "headless-360-production"},
+		{Guide: "salesforce", Remote: "headless-360-sandbox"},
+		{Guide: "salesforce", Remote: "sobject-all-production"},
+		{Guide: "salesforce", Remote: "sobject-all-sandbox"},
+		{Guide: "salesforce", Remote: "sobject-deletes-production"},
+		{Guide: "salesforce", Remote: "sobject-deletes-sandbox"},
+		{Guide: "salesforce", Remote: "sobject-mutations-production"},
+		{Guide: "salesforce", Remote: "sobject-mutations-sandbox"},
+		{Guide: "salesforce", Remote: "sobject-reads-production"},
+		{Guide: "salesforce", Remote: "sobject-reads-sandbox"},
+		{Guide: "salesforce", Remote: "tableau-next-production"},
+		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
+	},
 	"Salesforce production OpenID configuration (registration endpoint, no CIMD)": {
 		{Guide: "salesforce", Remote: "data360-production"},
 		{Guide: "salesforce", Remote: "data360-sandbox"},
@@ -1799,6 +2694,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
+	"Sample prompts and required permissions for Microsoft MCP Server for IT Admins": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
+	},
 	"Scope Filtering": {
 		{Guide: "github", Remote: "hosted"},
 	},
@@ -1815,9 +2713,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"Sentry": {
-		{Guide: "sentry", Remote: "hosted"},
-	},
-	"Sentry MCP (redirects to https://mcp.sentry.dev/)": {
 		{Guide: "sentry", Remote: "hosted"},
 	},
 	"Sentry MCP Server": {
@@ -1879,9 +2774,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "datadog", Remote: "us3"},
 		{Guide: "datadog", Remote: "us5"},
 	},
-	"Set up a Workspace": {
-		{Guide: "intercom", Remote: "eu"},
-		{Guide: "intercom", Remote: "us"},
+	"Set up Greenhouse MCP with supported AI tools": {
+		{Guide: "greenhouse", Remote: "hosted"},
+	},
+	"Set up Plain for a person": {
+		{Guide: "plain", Remote: "hosted"},
+	},
+	"Set up a Custom Lattice MCP Server": {
+		{Guide: "lattice", Remote: "hosted"},
 	},
 	"Set up authentication for Google Cloud MCP servers": {
 		{Guide: "google-calendar", Remote: "hosted"},
@@ -1903,15 +2803,18 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Set up the MCP server": {
 		{Guide: "box", Remote: "hosted"},
 	},
+	"Set up the Postman remote MCP server": {
+		{Guide: "postman", Remote: "us-full"},
+		{Guide: "postman", Remote: "us-minimal"},
+	},
 	"Set up the remote Azure DevOps MCP Server": {
 		{Guide: "azure-devops", Remote: "organization"},
 	},
 	"Set up the remote Azure DevOps MCP Server (ms.date 2026-09-21)": {
 		{Guide: "azure-devops", Remote: "organization"},
 	},
-	"Setting up OAuth": {
-		{Guide: "intercom", Remote: "eu"},
-		{Guide: "intercom", Remote: "us"},
+	"Setting up Carta Plugins": {
+		{Guide: "carta", Remote: "hosted"},
 	},
 	"Setting up the GitHub MCP Server": {
 		{Guide: "github", Remote: "hosted"},
@@ -1943,6 +2846,21 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Snowflake-managed MCP server": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
 	},
+	"Speakeasy Add a credential sheet": {
+		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"Speakeasy MCP Catalog Atlassian bundled version": {
+		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"Speakeasy MCP Catalog Atlassian entry publication status": {
+		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"Speakeasy MCP server Availability section": {
+		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"Speakeasy MCP server Credentials section": {
+		{Guide: "atlassian", Remote: "rovo"},
+	},
 	"Speakeasy Salesforce application installation and mandatory support OAuth handoff": {
 		{Guide: "salesforce", Remote: "data360-production"},
 		{Guide: "salesforce", Remote: "data360-sandbox"},
@@ -1959,11 +2877,23 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
-	"Speakeasy callback and catalog-path observations": {
-		{Guide: "atlassian", Remote: "rovo"},
-	},
 	"Speakeasy catalog Add to Project dialog": {
 		{Guide: "google-big-query", Remote: "hosted"},
+	},
+	"Speakeasy dashboard Inspect labels and tool-list behavior": {
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+	},
+	"Speakeasy dashboard catalog add and credential setup at aicp main 7878cc021 (2026-12-12)": {
+		{Guide: "x", Remote: "hosted"},
+	},
+	"Speakeasy dashboard catalog and credential setup": {
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
+	},
+	"Speakeasy dashboard catalog, credentials, and availability flows": {
+		{Guide: "higgsfield", Remote: "hosted"},
 	},
 	"Speakeasy dashboard identity setup at gram main 979772340b (2026-11-10)": {
 		{Guide: "azure-devops", Remote: "organization"},
@@ -1993,6 +2923,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "amplitude", Remote: "us"},
 		{Guide: "asana", Remote: "hosted"},
 		{Guide: "atlassian", Remote: "rovo"},
+		{Guide: "bamboohr", Remote: "tenant"},
+		{Guide: "carta", Remote: "hosted"},
+		{Guide: "clay", Remote: "hosted"},
 		{Guide: "datadog", Remote: "ap1"},
 		{Guide: "datadog", Remote: "ap2"},
 		{Guide: "datadog", Remote: "eu1"},
@@ -2000,7 +2933,15 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "datadog", Remote: "us1"},
 		{Guide: "datadog", Remote: "us3"},
 		{Guide: "datadog", Remote: "us5"},
+		{Guide: "dreamdata", Remote: "hosted"},
 		{Guide: "egnyte", Remote: "hosted"},
+		{Guide: "elevenlabs", Remote: "europe"},
+		{Guide: "elevenlabs", Remote: "global"},
+		{Guide: "elevenlabs", Remote: "india"},
+		{Guide: "elevenlabs", Remote: "singapore"},
+		{Guide: "excalidraw", Remote: "hosted"},
+		{Guide: "fathom", Remote: "hosted"},
+		{Guide: "fly", Remote: "hosted"},
 		{Guide: "github", Remote: "hosted"},
 		{Guide: "gong", Remote: "hosted"},
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -2010,10 +2951,18 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
+		{Guide: "greenhouse", Remote: "hosted"},
+		{Guide: "hackerrank", Remote: "hosted"},
 		{Guide: "hubspot", Remote: "hosted"},
 		{Guide: "intercom", Remote: "eu"},
 		{Guide: "intercom", Remote: "us"},
+		{Guide: "juicebox", Remote: "hosted"},
+		{Guide: "lattice", Remote: "hosted"},
+		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
 		{Guide: "mintlify", Remote: "hosted"},
+		{Guide: "modernloop", Remote: "hosted-readonly"},
+		{Guide: "modernloop", Remote: "hosted-write-capable"},
+		{Guide: "neon", Remote: "hosted"},
 		{Guide: "salesforce", Remote: "data360-production"},
 		{Guide: "salesforce", Remote: "data360-sandbox"},
 		{Guide: "salesforce", Remote: "headless-360-production"},
@@ -2030,6 +2979,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 		{Guide: "sentry", Remote: "hosted"},
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
+		{Guide: "vanta", Remote: "australia"},
+		{Guide: "vanta", Remote: "europe"},
+		{Guide: "vanta", Remote: "united-states"},
+		{Guide: "wiz", Remote: "hosted"},
 		{Guide: "x-docs", Remote: "docs"},
 		{Guide: "x", Remote: "hosted"},
 	},
@@ -2091,14 +3044,23 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Troubleshoot and verify your setup": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
+	"Troubleshoot missing MCP tools or permissions": {
+		{Guide: "lattice", Remote: "hosted"},
+	},
 	"Troubleshoot the remote Azure DevOps MCP Server (ms.date 2026-07-31)": {
 		{Guide: "azure-devops", Remote: "organization"},
+	},
+	"Troubleshooting disconnected OAuth integrations in Airtable": {
+		{Guide: "airtable", Remote: "hosted"},
 	},
 	"Try BigQuery using the sandbox": {
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"URLs for Account-Specific Domains": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
+	},
+	"Unauthenticated initialize probe and protected-resource metadata": {
+		{Guide: "x", Remote: "hosted"},
 	},
 	"Unauthenticated initialize probe and protected-resource metadata for a placeholder organization": {
 		{Guide: "azure-devops", Remote: "organization"},
@@ -2136,14 +3098,41 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-compute-engine", Remote: "hosted"},
 		{Guide: "google-drive", Remote: "hosted"},
 	},
+	"Using the Airtable MCP server": {
+		{Guide: "airtable", Remote: "hosted"},
+	},
+	"Using the HubSpot MCP server": {
+		{Guide: "hubspot", Remote: "hosted"},
+	},
 	"V2 MCP server now generally available": {
 		{Guide: "asana", Remote: "hosted"},
 	},
 	"Validated Entra custom identity provider setup (tenant issuer, manual client, client_secret_post)": {
 		{Guide: "microsoft-365", Remote: "hosted"},
 	},
+	"Vanta Developer Hub documentation index": {
+		{Guide: "vanta", Remote: "australia"},
+		{Guide: "vanta", Remote: "europe"},
+		{Guide: "vanta", Remote: "united-states"},
+	},
+	"Vanta EU and AUS regions: Sign-In, Integrations, and Data Residency": {
+		{Guide: "vanta", Remote: "australia"},
+		{Guide: "vanta", Remote: "europe"},
+		{Guide: "vanta", Remote: "united-states"},
+	},
+	"Vanta MCP server": {
+		{Guide: "vanta", Remote: "australia"},
+		{Guide: "vanta", Remote: "europe"},
+		{Guide: "vanta", Remote: "united-states"},
+	},
 	"What is the admin console?": {
 		{Guide: "asana", Remote: "hosted"},
+	},
+	"Wiz": {
+		{Guide: "wiz", Remote: "hosted"},
+	},
+	"Wiz plugin for Codex": {
+		{Guide: "wiz", Remote: "hosted"},
 	},
 	"Work IQ employee rollout documentation": {
 		{Guide: "work-iq", Remote: "unified"},
@@ -2172,6 +3161,18 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"X Docs MCP": {
 		{Guide: "x-docs", Remote: "docs"},
+	},
+	"ai.fathom/mcp": {
+		{Guide: "fathom", Remote: "hosted"},
+	},
+	"alphaXiv": {
+		{Guide: "alphaxiv", Remote: "hosted"},
+	},
+	"alphaXiv MCP Server Documentation": {
+		{Guide: "alphaxiv", Remote: "hosted"},
+	},
+	"alphaXiv Terms of Service": {
+		{Guide: "alphaxiv", Remote: "hosted"},
 	},
 	"com.amplitude/mcp": {
 		{Guide: "amplitude", Remote: "eu"},

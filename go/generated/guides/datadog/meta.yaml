@@ -13,7 +13,7 @@ credential_setup:
       upstream_setup: provider-steps
   requirements:
     - id: supported-datadog-site
-      description: A Datadog organization on a commercial site (US1, US3, US5, EU1, AP1, AP2, or UK1); US1-FED and US2-FED are not supported
+      description: A Datadog organization on a commercial site (US1, US3, US5, EU1, AP1, AP2, or UK1) whose matching regional endpoint is used; US1-FED and US2-FED are not supported, and another region cannot be used as a fallback
     - id: datadog-administrator
       description: A Datadog administrator who can open Organization Settings to turn on MCP Access and add the redirect URL
     - id: mcp-role-permissions
@@ -183,12 +183,6 @@ provenance:
     name: Code Security MCP Server
     classification: official
     status: separate local STDIO server; out of scope for this guide
-    observed_at: "2026-11-10T02:22:05Z"
-  - source: provider-documentation
-    locator: https://docs.datadoghq.com/static/region-redirects.f5bcbb08ba8fb35917c018b3932a5355ae923acd11dd00b14bab1f88d73a9b98afbc137e3aa7c930f04873cbda8e50625e44e287ed20d431f1d64f16b43ee00a.js
-    name: Datadog docs site region selector script (loaded by docs.datadoghq.com/mcp_server/setup/)
-    classification: official
-    status: rewrites in-content Datadog app links to the selected site's host, keeping the path
     observed_at: "2026-11-10T02:22:05Z"
   - source: endpoint-observation
     locator: https://mcp.datadoghq.com/v1/mcp

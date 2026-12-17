@@ -4,12 +4,12 @@ setup_version: 1
 
 # Gmail setup
 
-You need a Google Workspace account enrolled in the Google Workspace Developer Preview Program and a Google Cloud project registered through that program. If you do not already have a project, ask your organization's Google Cloud administrator for an existing project, its project number, and permission to enable services. Open the [Google Workspace Developer Preview Program page](https://developers.google.com/workspace/preview), submit its enrollment form with your Google Workspace account and the Google Cloud project number, and wait for Google to verify the account, add you to the program Google Group, and register the project before continuing. In the project, you need permission to enable services, such as the **Service Usage Admin** role; a project creator already has the required permission. Sign in at [console.cloud.google.com](https://console.cloud.google.com/) and select the registered project in the resource selector.
+This guide uses Google's multi-user or custom setup so multiple people can sign in through Speakeasy. You need a Google Cloud project and permission to enable services in it, such as the **Service Usage Admin** role; a project creator already has the required permission. Sign in at [console.cloud.google.com](https://console.cloud.google.com/) and select the project in the resource selector.
 
 ### Enable the Gmail API {#enable-gmail-api}
 
 1. Open **APIs & Services** > **API Library**.
-2. Confirm that the registered project is selected in the resource selector.
+2. Confirm that the intended project is selected in the resource selector.
 3. In **Search for APIs & Services**, enter `Gmail API`.
 4. Select **Gmail API**.
 5. Click **Enable**.
@@ -22,8 +22,6 @@ You need a Google Workspace account enrolled in the Google Workspace Developer P
 2. In **Search for APIs & Services**, enter `Gmail MCP API`.
 3. Select **Gmail MCP API**.
 4. Click **Enable**.
-
-If the service is unavailable, confirm that the selected project is the project registered through the Google Workspace Developer Preview Program.
 
 <!-- screenshot: the Gmail MCP API detail page with Enable and the selected project visible -->
 
@@ -53,7 +51,11 @@ If the service is unavailable, confirm that the selected project is the project 
 ```text
 https://www.googleapis.com/auth/gmail.readonly
 https://www.googleapis.com/auth/gmail.compose
+https://www.googleapis.com/auth/gmail.modify
+https://www.googleapis.com/auth/gmail.settings.basic
 ```
+
+The `gmail.settings.basic` scope is required only when people will use the `create_filter` tool.
 
 21. Click **Add to Table**.
 22. Click **Update** to return to **Data Access**.
@@ -61,7 +63,7 @@ https://www.googleapis.com/auth/gmail.compose
 
 If Google Auth Platform is already configured, retain your organization's approved branding and audience. Use **Audience** to add test users when applicable, then use **Data Access** to add the required scopes.
 
-<!-- screenshot: the Data Access scope panel with the two Gmail scope rows selected and user email addresses excluded -->
+<!-- screenshot: the Data Access scope panel with the four Gmail scope rows selected and user email addresses excluded -->
 
 ### Create the OAuth client {#create-oauth-client}
 
@@ -76,11 +78,13 @@ If Google Auth Platform is already configured, retain your organization's approv
 {{ gram.oauth.callback_url }}
 ```
 
+7. Select **Use this client for an AI-powered agent**.
+
 Before you click **Create**, prepare to save the secret in an approved secret manager. Google shows and permits downloading the full client secret only at creation.
 
-7. Click **Create**.
-8. Copy the **Client ID** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials).
-9. Copy the **Client Secret** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials), and store it securely before closing the creation result.
+8. Click **Create**.
+9. Copy the **Client ID** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials).
+10. Copy the **Client Secret** for the [Speakeasy setup](speakeasy.md#connect-speakeasy-credentials), and store it securely before closing the creation result.
 
 If you closed the creation result without saving the full secret:
 
@@ -97,4 +101,4 @@ Prepare the approved secret manager before the next action. The new secret is vi
 8. Immediately copy the new secret to the approved secret manager.
 9. Use the new value in Speakeasy.
 
-<!-- screenshot: the client form showing Web application and the Authorized redirect URIs row, with organization-specific values redacted -->
+<!-- screenshot: the client form showing Web application, the Authorized redirect URIs row, and Use this client for an AI-powered agent, with organization-specific values redacted -->

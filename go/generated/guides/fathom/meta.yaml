@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: fathom
+title: Fathom
+summary: Connect Fathom's hosted MCP server so users can access meeting data from their Fathom account.
+aliases:
+  - ai.fathom/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: none
+  requirements:
+    - id: fathom-account
+      description: MCP-eligible Fathom 3.0+ account with permission to view the meeting data the user intends to make available
+remotes:
+  - id: hosted
+    url: https://api.fathom.ai/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://developers.fathom.ai/mcp-docs
+        name: Fathom MCP Overview
+        classification: official
+        observed_at: "2026-12-10T18:35:22Z"
+      - source: endpoint-observation
+        locator: https://api.fathom.ai/.well-known/oauth-protected-resource/mcp
+        classification: official
+        observed_at: "2026-12-10T18:36:11Z"
+      - source: endpoint-observation
+        locator: https://api.fathom.ai/.well-known/oauth-authorization-server
+        classification: official
+        observed_at: "2026-12-10T18:36:11Z"
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+provenance:
+  - source: provider-documentation
+    locator: https://help.fathom.video/en/articles/14649409
+    name: MCP Access & Limits
+    classification: official
+    observed_at: "2026-12-10T18:40:32Z"
+  - source: provider-documentation
+    locator: https://help.fathom.video/en/articles/11497793
+    name: "Fathom MCP: Connect Claude & ChatGPT"
+    classification: official
+    observed_at: "2026-12-10T18:40:32Z"
+  - source: provider-documentation
+    locator: https://developers.fathom.ai/mcp-docs
+    name: Fathom MCP Overview
+    classification: official
+    observed_at: "2026-12-10T18:35:22Z"
+  - source: provider-documentation
+    locator: https://developers.fathom.ai/mcp-docs/claude
+    name: Fathom MCP for Claude
+    classification: official
+    observed_at: "2026-12-10T18:35:22Z"
+  - source: endpoint-observation
+    locator: https://api.fathom.ai/mcp
+    classification: official
+    observed_at: "2026-12-10T18:36:11Z"
+  - source: endpoint-observation
+    locator: https://api.fathom.ai/.well-known/oauth-protected-resource/mcp
+    classification: official
+    observed_at: "2026-12-10T18:36:11Z"
+  - source: endpoint-observation
+    locator: https://api.fathom.ai/.well-known/oauth-authorization-server
+    classification: official
+    observed_at: "2026-12-10T18:36:11Z"
+  - source: repository-doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-10T18:35:22Z"
+  - source: mcp-catalogue
+    locator: https://github.com/speakeasy-api/aicp/blob/bd85ba749755a081ed57699d0c2e0f5e9fdf8edd/server/internal/mcpregistry/catalogue/entries/ai.fathom/mcp/versions/1.0.0.json
+    name: ai.fathom/mcp
+    classification: official
+    observed_at: "2026-12-10T18:35:22Z"

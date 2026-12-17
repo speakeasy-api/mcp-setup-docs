@@ -5,7 +5,7 @@ title: Mintlify
 summary: Connect Mintlify's hosted admin MCP server so users can read, edit, and publish their Mintlify docs and manage project settings within their dashboard role.
 aliases:
   - com.mintlify/adminmcp
-speakeasy_add_server: custom-remote
+speakeasy_add_server: catalog
 credential_setup:
   options:
     - id: oauth-dcr

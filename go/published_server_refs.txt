@@ -1,12 +1,19 @@
 # Append-only list of published ServerRefs (slug/remote-id).
 # Generator adds new refs automatically; removing a line without
 # restoring the remote will fail go generate / CI.
+airtable/hosted
+alphaxiv/hosted
 amplitude/eu
 amplitude/us
 asana/hosted
 atlassian/rovo
+august/hosted
 azure-devops/organization
+bamboohr/tenant
 box/hosted
+carta/hosted
+clay/hosted
+cloudflare/hosted
 datadog/ap1
 datadog/ap2
 datadog/eu1
@@ -14,7 +21,15 @@ datadog/uk1
 datadog/us1
 datadog/us3
 datadog/us5
+dreamdata/hosted
 egnyte/hosted
+elevenlabs/europe
+elevenlabs/global
+elevenlabs/india
+elevenlabs/singapore
+excalidraw/hosted
+fathom/hosted
+fly/hosted
 github/hosted
 gmail/gmail
 gong/hosted
@@ -26,13 +41,30 @@ google-drive/hosted
 google-people/hosted
 google-sheets/hosted
 google-slides/hosted
+granola/hosted
+greenhouse/hosted
+hackerrank/hosted
+higgsfield/hosted
 hubspot/hosted
 intercom/eu
 intercom/us
+juicebox/hosted
+kapa/platform
+lattice/hosted
+mermaid-chart/hosted-http
+mermaid-chart/hosted-sse
 microsoft-365/hosted
+microsoft-mcp-server-for-it-admins/hosted
 mintlify/hosted
+modernloop/hosted-readonly
+modernloop/hosted-write-capable
+neon/hosted
 netsuite/mcp-standard-tools
 okta/managed
+pagerduty/hosted-us
+plain/hosted
+postman/us-full
+postman/us-minimal
 salesforce/data360-production
 salesforce/data360-sandbox
 salesforce/headless-360-production
@@ -50,6 +82,10 @@ salesforce/tableau-next-sandbox
 sentry/hosted
 slack/hosted
 snowflake/cortex-agent-mcp
+vanta/australia
+vanta/europe
+vanta/united-states
+wiz/hosted
 work-iq/unified
 x-docs/docs
 x/hosted

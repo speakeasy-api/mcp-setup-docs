@@ -168,7 +168,8 @@ involve an extra review step.
    once. Have a secure place ready — your password manager works —
    before you continue.
 
-8. Click **Create**. The **OAuth 2.0 client created** dialog opens;
+8. Select **Use this client for an AI-powered agent**.
+9. Click **Create**. The **OAuth 2.0 client created** dialog opens;
    the next step copies the credentials out of it.
 
 <!-- screenshot: the Create client form with Web application selected and one Authorized redirect URIs entry filled -->

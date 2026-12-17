@@ -54,13 +54,13 @@ func TestLookupIntercom(t *testing.T) {
 }
 
 func TestLookupServer(t *testing.T) {
-	ref, err := guides.ParseServerRef("intercom/eu")
+	ref, err := guides.ParseServerRef("datadog/us1")
 	if err != nil {
 		t.Fatal(err)
 	}
 	_, remote, ok := guides.LookupServer(ref)
 	if !ok {
-		t.Fatal("intercom/eu not found")
+		t.Fatal("datadog/us1 not found")
 	}
 	if remote.URL == "" || !remote.Tenanted {
 		t.Fatalf("unexpected remote: %#v", remote)
@@ -472,9 +472,9 @@ func TestRenderSubstitutesEveryKey(t *testing.T) {
 // A missing value must degrade to the unrendered content, never to a blank
 // where the URL belongs.
 func TestRenderLeavesKeyWhenValueEmpty(t *testing.T) {
-	g, ok := guides.Lookup("intercom")
+	g, ok := guides.Lookup("slack")
 	if !ok {
-		t.Fatal("intercom missing")
+		t.Fatal("slack missing")
 	}
 	if !bytes.Contains(g.RenderExternal(guides.Vars{}), []byte(canonicalCallbackKey)) {
 		t.Error("empty Vars must leave the template key in place")
@@ -484,18 +484,18 @@ func TestRenderLeavesKeyWhenValueEmpty(t *testing.T) {
 // The embedded bytes back every future Lookup, so rendering must not reach
 // them. A caller that renders per request depends on this.
 func TestRenderDoesNotDisturbEmbeddedContent(t *testing.T) {
-	g, ok := guides.Lookup("intercom")
+	g, ok := guides.Lookup("slack")
 	if !ok {
-		t.Fatal("intercom missing")
+		t.Fatal("slack missing")
 	}
 	before := string(g.External)
 	_ = g.RenderExternal(guides.Vars{OAuthCallbackURL: "https://app.example.com/cb"})
 	if string(g.External) != before {
 		t.Error("a renderer changed the Guide it was called on")
 	}
-	again, ok := guides.Lookup("intercom")
+	again, ok := guides.Lookup("slack")
 	if !ok {
-		t.Fatal("intercom missing on second lookup")
+		t.Fatal("slack missing on second lookup")
 	}
 	if !bytes.Contains(again.External, []byte(canonicalCallbackKey)) {
 		t.Error("a later Lookup returned already-rendered content")

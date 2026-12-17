@@ -12,8 +12,8 @@ You need no Atlassian-side configuration unless your organization restricts OAut
 
 1. Open [admin.atlassian.com](https://admin.atlassian.com/).
 2. If more than one organization is shown, select the organization you want to connect.
-3. Select **Rovo**.
-4. Select **Rovo MCP server**.
+3. Select **Connectors**.
+4. Select **Atlassian MCP server**.
 5. Check whether the allowed domains cover this hosted OAuth callback:
 
    ```
@@ -39,7 +39,7 @@ If your organization uses strict egress filtering, ask your network/security own
 *.atlassian.net
 ```
 
-<!-- screenshot: Rovo > Rovo MCP server showing the domain list and Add domain, with organization-specific domains redacted -->
+<!-- screenshot: Connectors > Atlassian MCP server showing the domain list and Add domain, with organization-specific domains redacted -->
 
-If Atlassian denies the OAuth redirect during connection, return to **Rovo** > **Rovo MCP server** and verify that the client origin matches an allowed domain or pattern. If the authorization screen appears but a tool call returns an IP permission error, update the relevant organization IP allowlist.
+If Atlassian denies the OAuth redirect during connection, return to **Connectors** > **Atlassian MCP server** and verify that the client origin matches an allowed domain or pattern. If the authorization screen appears but a tool call returns an IP permission error, update the relevant organization IP allowlist.
 
