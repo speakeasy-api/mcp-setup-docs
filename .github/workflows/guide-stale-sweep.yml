@@ -34,8 +34,11 @@ jobs:
       contents: read
       issues: write
 
+    # Lists and files issues in this repository only, which GITHUB_TOKEN covers.
+    # Nothing needs to fire on the issues it opens: drafting starts when a human
+    # adds `guide:draft`.
     env:
-      GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
 
     steps:
