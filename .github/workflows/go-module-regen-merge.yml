@@ -48,6 +48,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_PRS: ${{ toJSON(github.event.workflow_run.pull_requests) }}
           BRANCH: chore/go-module-regen
         run: |
           set -euo pipefail
@@ -66,6 +67,13 @@ jobs:
             else "" end' <<<"$prs")"
           if [ -n "$refusal" ]; then
             echo "::notice::Not merging #${number}: ${refusal}."
+            exit 0
+          fi
+          # The CI run must be this PR's own run against main, at this head.
+          if ! jq -e --argjson n "$number" --arg sha "$HEAD_SHA" \
+              'length == 1 and .[0].number == $n and .[0].base.ref == "main" and .[0].head.sha == $sha' \
+              <<<"$RUN_PRS" >/dev/null; then
+            echo "::notice::Not merging #${number}: the CI run isn't tied to exactly this PR against main."
             exit 0
           fi
 
