@@ -2,61 +2,53 @@
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
+First, follow [Identify the workspace region](external.md#identify-workspace-region). Then use the matching path below.
+
+#### US workspace
+
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
-2. Click **Add new** to open **Add MCP server**.
+2. Select **Add new** to open **Add MCP server**.
+3. Choose **From the catalog**.
+4. On the **MCP Catalog** page, enter `Intercom` in **Search MCP servers...**.
+5. Open the **Intercom** entry and select **Add**.
+6. In **Add to Project**, under **Identity**, keep **User Identity** selected.
+7. Select **Add to Project**. If the button says **Continue**, select it, then select **Skip** on the **Guardrails** step.
+8. After **Added to your project** appears, select **View server**. If the server was added but held disabled until credentials are set up, select **Finish setup** instead.
+
+<!-- screenshot: Intercom's catalogue entry and Add to Project with User Identity selected -->
+
+#### EU workspace
+
+1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
+2. Select **Add new** to open **Add MCP server**.
 3. Choose **Hosted remotely**.
-4. On **New remote MCP server**, paste the remote URL from [Identify the workspace region](external.md#identify-workspace-region) into **MCP server URL**.
-5. Leave **MCP Sign-in** at its default.
-6. Click **Verify connectivity**.
-7. Under **Identity**, select **User identity**. The page preselects **No identity** for this server, so change it.
-8. Click **Save**.
+4. On **New remote MCP server**, enter this value in **MCP server URL**:
 
-Speakeasy keeps the new server **Disabled** and says to finish setup in the server settings. This is expected for Intercom; the next section finishes it.
+   ```text
+   https://mcp.eu.intercom.com/mcp
+   ```
 
-<!-- screenshot: New remote MCP server after Verify connectivity, with the Intercom remote URL entered and User identity selected -->
+5. Select **Verify connectivity**.
+6. Under **Identity**, select **User identity**.
+7. Select **Save**. The server's **Overview** normally opens. If identity setup is incomplete, the server stays disabled and **Settings** opens instead.
+
+<!-- screenshot: New remote MCP server with the EU Intercom URL and User identity selected -->
+
+For either region, Speakeasy discovers Intercom's OAuth server and registers a client automatically. There is no client ID or client secret to paste.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Create a credential that uses the manually registered Intercom app. Use the values for the region you recorded in [Identify the workspace region](external.md#identify-workspace-region).
-
 1. Open the server's **Settings**, then go to **Sign-in > Credentials**.
-2. Select **Add credential**, then choose **Each person's own account**.
-3. Under **Sign-in (required)**, choose **New from scratch**.
-4. Under **Authorization Server**, check for a server configured with the values below. If one exists, select it and continue to step 10. Otherwise, open **Authorization Servers** in a new browser tab.
-5. Select **New Authorization Server**. Keep **Scope** set to the current project unless the organization intends to share this Intercom app across projects.
-6. In **Issuer URL**, enter `https://mcp.intercom.com` for a US workspace or `https://mcp.eu.intercom.com` for an EU workspace. Give it a display name that identifies the manual Intercom app and region.
-7. Under **Endpoints**, enter the **Authorization Endpoint** for the workspace region:
+2. Check for an enabled Intercom credential that matches this server. If one exists, keep it and continue to step 7.
+3. If a matching credential exists but is off, use its **Turn on** switch rather than creating another credential, then continue to step 7.
+4. If no matching credential exists, select **Add credential**, then choose **Each person's own account**.
+5. Keep the Intercom sign-in detected from this server.
+6. If a matching credential from an earlier Intercom connection is available, choose **New from existing** and select it. Otherwise, choose **New from scratch**, then choose **Dynamic Client Registration (DCR)** so Speakeasy can register the client automatically. Select **Add credential**.
+7. If the server is disabled, go to **General > Availability**, select **Enabled**, and select **Save**. If prompted to confirm the change, select **Continue**.
+8. Open the server's **Inspect** tab. If **Connect account** appears, select it. In the browser, sign in to the intended Intercom workspace, review the requested access, and authorize the connection. Return to **Inspect**.
 
-   US workspace:
+Each person signs in with their own Intercom account. Their existing workspace access limits the tools and data available to them.
 
-   ```text
-   https://app.intercom.com/oauth
-   ```
-
-   EU workspace:
-
-   ```text
-   https://app.eu.intercom.com/oauth
-   ```
-
-   Do not select **Discover**: it fills in Intercom's MCP `/authorize` and `/token` endpoints, which do not work with the Developer Hub app.
-
-8. In **Token Endpoint**, enter this value for either region, then select **Create**:
-
-   ```text
-   https://api.intercom.io/auth/eagle/token
-   ```
-
-9. Return to the credential sheet, repeat steps 2 and 3 if needed, then select the Authorization Server you created.
-10. Under **Client type**, select **Manual**.
-11. Paste the **Client ID** from [Copy the client credentials](external.md#copy-client-credentials) into **Client ID**.
-12. Paste the **Client secret** from [Copy the client credentials](external.md#copy-client-credentials) into **Client secret**. Intercom requires the secret.
-13. Leave **Scopes** empty. The permissions you selected in [Configure OAuth](external.md#configure-oauth) apply.
-14. Select **Add credential**.
-15. If the server is disabled, go to **Settings > General > Availability**, select **Enabled**, and select **Save**. If prompted to confirm the change, select **Continue**.
-
-When a person first uses the server, Intercom's browser authorization prompt appears. Complete it with an account in the intended workspace.
-
-<!-- screenshot: Settings > Sign-in > Credentials with the manual Intercom credential and Authorization Server selected; values redacted -->
+<!-- screenshot: Settings > Sign-in > Credentials showing an enabled Intercom DCR credential; account details redacted -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Intercom's MCP documentation](https://developers.intercom.com/docs/guides/mcp).
