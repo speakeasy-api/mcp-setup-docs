@@ -44,7 +44,7 @@ Canonical source: `doctrine/speakeasy-setup.md`, checked against the Speakeasy d
 
 Per-guide values:
 
-- Add-server path: catalogue.
+- Add-server path: custom remote. The embedded catalogue entry remains unpublished because its default Add flow cannot configure the required manually registered Microsoft client before reporting success.
 - Identity: **User identity**.
 - Remote URL: `https://mcp.svc.cloud.microsoft/admin`.
 - Registration method: manual, with the public client's Application (client) ID and no client secret.
@@ -57,8 +57,8 @@ Per-guide values:
 
 Rendered canonical flow:
 
-1. In **MCP Gateway > MCP**, use **Add new > From the catalog**, search for and open **Microsoft MCP Server for IT Admins**, then select **Add**.
-2. Select **User identity** and **Add to Project**. If the action is **Continue**, continue and **Skip** the **Guardrails** step. Follow **Setup**, **Finish setup**, or **View server** according to the resulting state. The server can remain disabled while identity setup is incomplete.
+1. In **MCP Gateway > MCP**, use **Add new > Hosted remotely**, paste `https://mcp.svc.cloud.microsoft/admin` into **MCP server URL**, and select **Verify connectivity** if prompted.
+2. Select **User identity**, then select **Save**. The server can remain disabled while identity setup is incomplete.
 3. In **Settings > Sign-in > Credentials**, keep or turn on a matching enabled Microsoft organizational credential. If none exists, use **Add credential > Each person's own account > New from scratch**.
 4. Confirm the documented organizational authorization server and endpoints, enter the registered public client ID, leave the secret empty, enter the two required server scopes, and use `client_secret_post` if the token authentication control appears. Confirm the callback is `{{ gram.oauth.callback_url }}` and add the credential.
 5. If needed, use **Settings > General > Availability**, choose **Enabled**, select **Save**, and confirm with **Continue**. Each person signs in with their own work account on first use.
@@ -71,7 +71,7 @@ The endpoint and metadata were probed without credentials; no tenant application
 
 ## Operator decisions
 
-The catalogue name is `com.microsoft/mcp`, following the vendor-domain naming rule. The setup guide uses manual client registration because catalogue discovery was partial and Speakeasy is not documented as a CIMD client by Microsoft.
+The catalogue name is `com.microsoft/mcp`, following the vendor-domain naming rule. The entry remains unpublished because the default catalogue Add flow cannot configure the required manually registered Microsoft client before reporting success, so the guide uses the custom remote path. The setup guide uses manual client registration because catalogue discovery was partial and Speakeasy is not documented as a CIMD client by Microsoft.
 
 ## Provenance
 
