@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: google-big-query
-researched_at: 2026-08-06T23:23:41Z
+researched_at: 2026-12-17T02:08:53Z
 ---
 
 # Google BigQuery — Research Dossier
@@ -10,9 +10,8 @@ Authoritative-source ruling: current product and console facts come from
 Google Cloud documentation at `docs.cloud.google.com`; Google Auth platform
 details come from `developers.google.com` and the Google Cloud Console Help
 property at `support.google.com/cloud`. `cloud.google.com` is a redirecting
-front door for the same Google Cloud documentation. The documentation sweep
-and live endpoint and OAuth metadata checks were refreshed at
-`2026-08-06T23:23:41Z`.
+front door for the same Google Cloud documentation. The documentation sweep was refreshed at `2026-12-17T02:08:53Z`; live
+endpoint and OAuth metadata checks were refreshed at `2026-12-17T02:10:47Z`.
 
 ## Server facts
 
@@ -25,8 +24,11 @@ and live endpoint and OAuth metadata checks were refreshed at
   sends JSON-RPC by HTTPS POST with `accept: application/json,
   text/event-stream`, and the endpoint returned a JSON response to that request
   during this run; this is the schema's `streamable-http` transport.
-- **Protocol and launch stage**: Google's overview says its servers support MCP
-  version 2025-11-25. Google announced Google and Google Cloud remote MCP
+- **Protocol and launch stage**: Google's servers support MCP version
+  2026-07-28 and remain backward compatible with version 2025-11-25. The
+  September 14, 2026 release note records that upgrade, and a direct
+  unauthenticated `initialize` request using version 2026-07-28 returned that
+  version from the BigQuery endpoint during this run. Google announced Google and Google Cloud remote MCP
   servers as generally available on May 1, 2026, while noting that individual
   products can remain in Preview. BigQuery has no Preview marker in the current
   Supported products table or on its MCP guide, so this dossier treats the
@@ -35,9 +37,11 @@ and live endpoint and OAuth metadata checks were refreshed at
   **BigQuery API**; no separate MCP switch is required. New projects enable the
   BigQuery API automatically. Google's March 17, 2026 release note says remote
   MCP endpoints are available by default when the supported product is enabled.
-- **Authentication**: OAuth 2.0 with Google Cloud IAM. All Google Cloud
-  identities are supported, but the hosted BigQuery server explicitly does not
-  accept API keys.
+- **Authentication**: OAuth 2.0 with Google Cloud IAM. BigQuery documents
+  IAM-backed Google credentials, an OAuth client ID and secret, and agent
+  identity credentials. It requires an IAM principal and does not document
+  API-key authentication. The shared authentication page permits API keys only
+  when a service does not require a principal.
   - The guide documents the OAuth 2.0 client ID and secret method because it is
     Google's documented method for a web-based third-party application.
     Application Default Credentials are environment credentials for supported
@@ -303,7 +307,7 @@ the selected project.
   **Authorized JavaScript origins** applies only to applications making Google
   API requests from client-side JavaScript and is not needed for this hosted
   server-side OAuth flow.
-- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
+- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-17).
 - Warning before clicking **Create**: have a secure location ready. The next
   dialog shows the client secret for one-time copying.
 - Click **Create**. This opens **OAuth 2.0 client created**.
@@ -331,7 +335,10 @@ the selected project.
   2.0 client, click **Reset secret** on the **Client ID** page, then click
   **Reset** in the confirmation dialog. This immediately revokes the old
   secret and creates a new one. Copy the new secret and store it as a password.
-  Continue with the new secret at {#connect-speakeasy-credentials}.
+  Continue with the new secret at {#connect-speakeasy-credentials}. This is an
+  emergency replacement path. For planned rotation, **Manage OAuth Clients**
+  recommends adding a new secret, migrating and monitoring traffic, and then
+  disabling the old secret.
   Recorded documentation conflict: the MCP authentication page says to
   “delete the secret and create a new one” but does not name controls; the
   current credential-management and security procedures name **Reset secret**
@@ -339,70 +346,69 @@ the selected project.
 
 ## Speakeasy setup
 
-Transcluded from `doctrine/speakeasy-setup.md` (product source
-`speakeasy-api/gram`, `client/dashboard`, `main` @ `68b3f78`), observed
-`2026-09-30T21:25:43Z`. Anchors `{#add-server-in-speakeasy}` and
-`{#connect-speakeasy-credentials}` are fixed and carried verbatim.
+The fixed anchors `{#add-server-in-speakeasy}` and
+`{#connect-speakeasy-credentials}` are carried verbatim from
+`doctrine/speakeasy-setup.md`. The guided setup behavior below was verified
+against `speakeasy-api/aicp#880` at `1f0b0a2d481dc0ba7ef2bbdcabc7e5a6b9473a35`
+on `2026-12-17`.
 
-Per-guide values:
+Per-guide values and behavior:
 
 - Remote URL: `https://bigquery.googleapis.com/mcp` (not tenanted).
 - Add-server path: **From the catalog** only; `meta.yaml` sets
-  `speakeasy_add_server: catalog`. Correction: the earlier lookup recorded
-  the catalog as absent because it searched `google-big-query` and
-  `google big query`. A Speakeasy MCP Catalog search for `BigQuery` on
-  `2026-09-30` returned the entry **BigQuery** (`com.pulsemcp.mirror/google-bigquery`,
-  the guide's existing alias), "Google-managed MCP server for BigQuery".
-  Search term: `BigQuery`.
-- Authentication Option: `oauth-client` → **User Identity**.
-- Probe outcome: `initialize` POST (with
-  `Accept: application/json, text/event-stream`) returned **200
-  unauthenticated**, protocol `2025-06-18`. The catalog entry has no OAuth
-  client registration, so **Add to Project** preselects **No Identity**; the
-  reader selects **User Identity**.
-- PRM: `https://bigquery.googleapis.com/.well-known/oauth-protected-resource/mcp`
-  names issuer `https://accounts.google.com/` and advertises only
-  `https://www.googleapis.com/auth/bigquery`.
-- Issuer metadata: `https://accounts.google.com` publishes authorization
-  endpoint `https://accounts.google.com/o/oauth2/v2/auth` and token endpoint
-  `https://oauth2.googleapis.com/token`; no `registration_endpoint` and no
-  `client_id_metadata_document_supported`. Discovery works; no custom
-  provider route is needed.
-- Registration choice: **Manual**. Creation with **User Identity** leaves the
-  server **Disabled** with a note to finish in **Settings > Identity**; this
-  is expected, and **Server Availability** must be turned on afterwards.
-- Credential fields: **Client ID** and **Client secret** from
-  {#copy-client-credentials}; Google requires the secret despite the
-  "Optional" placeholder.
-- Scope under **Advanced > Scope**: `https://www.googleapis.com/auth/bigquery`.
-  It matches the PRM list; the guide still enters it explicitly and says not
-  to leave the field blank.
-- First connection: an account with the roles from
-  {#grant-bigquery-mcp-roles}; an External app in **Testing** also needs the
-  account under **Test users**.
-- Screenshot notes: the **Add to Project** dialog with **User Identity**
-  selected; **Settings > Identity** with the Google provider and **Manual**,
-  credentials redacted.
-- Further-reading URL:
-  `https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp`.
+  `speakeasy_add_server: catalog`. Search for `BigQuery` and open the
+  **BigQuery** entry.
+- A single BigQuery install defaults to **User Identity** in **Add to Project**.
+  After the install and optional **Guardrails** step, Speakeasy opens the
+  server's **Setup** page directly instead of asking the reader to finish
+  identity configuration in **Settings**.
+- The guided setup sequence is **Setup plan**, **Prepare Google Cloud**,
+  **Configure OAuth consent**, **Create OAuth client**, **Enter app
+  credentials**, and **Connect and test**. It shows the callback URL during
+  client creation. In **Enter app credentials**, the reader pastes the Google
+  OAuth values into **Client ID** and **Client Secret**; the BigQuery scope is
+  displayed for confirmation and is saved with the connection.
+- **Connect and test** shows **App credentials**, **Google BigQuery sign-in**,
+  and **Connection test**. After credentials are saved, the reader signs in to
+  Google and then runs the connection test.
+- Manual fallback remains available in **Settings > Identity**. It uses **User
+  Identity**, issuer `https://accounts.google.com`, **Manual** client
+  registration, and scope `https://www.googleapis.com/auth/bigquery`. This is
+  separate from the recommended wizard path and is also the route for editing
+  credentials after setup.
+- Direct endpoint observation returned HTTP 200 for unauthenticated
+  `initialize` and `tools/list`, while unauthenticated `tools/call` returned
+  HTTP 401. Therefore verification must run a tool, not merely list tools.
+  `list_dataset_ids` is the least invasive documented check; `projectId` is
+  required and a successful response can contain an empty list.
 
-### Add the server in Speakeasy {#add-server-in-speakeasy}
+### Guided setup (recommended) {#guided-setup}
 
-Catalog path with **User Identity** selected in **Add to Project**, per the
-values above. Sequence condition: follows {#copy-client-credentials}.
+#### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-### Connect your credentials {#connect-speakeasy-credentials}
+- Open **MCP Gateway** > **MCP** and click **Add new**.
+- Choose **From the catalog**, search for `BigQuery`, and open **BigQuery**.
+- Click **Add**. For a single BigQuery install, **Add to Project** defaults to
+  **User Identity**; confirm it and click **Add to Project**.
+- Complete **Guardrails** or click **Skip for now** if that step appears.
+- The server opens on **Setup**.
 
-**Settings > Identity** > **User Identity** > Google provider > **Manual**
-with the values above, **Save**, then **Settings > Danger Zone > Server
-Availability** > **Enable MCP server**.
+#### Complete the setup wizard {#complete-guided-setup}
 
-After Google authorization, use a read-only tool call to verify the
-connection. Google’s [BigQuery MCP guide](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp#available-tools)
-maps `list_dataset_ids` to `datasets.list` and says `tools/list` does not
-require authentication. The [`list_dataset_ids` tool reference](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids)
-documents `projectId`; a returned list, even if empty, verifies that the
-call succeeded. Listing tools alone does not verify credentials.
+Continue through the guided Google Cloud, consent, and OAuth client tasks. In
+**Enter app credentials**, paste the Google OAuth values into **Client ID** and
+**Client Secret**. Continue to **Connect and test**, sign in to Google, and run
+**Connection test**.
+
+### Manual setup {#manual-setup}
+
+#### Connect your credentials {#connect-speakeasy-credentials}
+
+Open **Settings > Identity**, select **User Identity**, choose issuer
+`https://accounts.google.com`, select **Manual**, enter the client ID and
+secret, and set **Advanced > Scope** to
+`https://www.googleapis.com/auth/bigquery`. Save, then enable the server under
+**Settings > Danger Zone > Server Availability**.
 
 ## Open questions
 
@@ -450,17 +456,16 @@ Source inventory from the documentation-property sweep:
   dashboard entry and project-selection controls.
 
 Unless another timestamp is stated, sources below were observed or re-observed
-at `2026-08-06T23:23:41Z`:
+at `2026-12-17T02:08:53Z`:
 
 - `https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp` — endpoint,
   Streamable HTTP, API enablement, required IAM roles and permissions,
-  OAuth/IAM and no-API-key statements, scope, redirect-URI rule, anonymous
+  OAuth/IAM methods, scope, redirect-URI rule, anonymous
   `tools/list`, limitations, billing/sandbox note, write-tool caveat, and
-  quotas. Re-observed `2026-12-01T03:28:04Z`; the tool quota table also maps
+  quotas; the tool quota table also maps
   `list_dataset_ids` to `datasets.list`.
 - `https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids`
-  — `projectId` input and dataset listing behavior; observed
-  `2026-12-01T03:28:04Z`.
+  — `projectId` input and dataset listing behavior.
 - `https://docs.cloud.google.com/bigquery/docs/reference/mcp` — endpoint,
   streamable-HTTP request shape, query billing project, and setup-relevant SQL
   tool behavior.
@@ -480,13 +485,14 @@ at `2026-08-06T23:23:41Z`:
   **Reset** controls, immediate old-secret revocation, and reauthentication
   effect.
 - `https://docs.cloud.google.com/mcp/release-notes` — GA announcement,
-  API-implies-MCP enablement, and current custom-redirect fix status.
+  API-implies-MCP enablement, MCP 2026-07-28 support with backward
+  compatibility, and current custom-redirect fix status.
 - `https://docs.cloud.google.com/mcp/quotas` — no MCP-specific quota.
 - `https://docs.cloud.google.com/service-usage/docs/enable-disable` — API
   Library path, search and enable labels, and Service Usage Admin requirement.
 - `https://docs.cloud.google.com/capacity-planner/docs/create-future-reservations`
   — console-toolbar resource selector and **Select a resource** dialog;
-  observed at `2026-10-21T20:07:27Z`.
+  observed at `2026-12-17T02:08:53Z`.
 - `https://docs.cloud.google.com/iam/docs/grant-role-console` — documented
   `https://console.cloud.google.com/iam-admin/iam` direct URL; **IAM**,
   **Grant access**, **New principals**, **Select a role**, **Add another role**,
@@ -501,7 +507,7 @@ at `2026-08-06T23:23:41Z`:
   test-user flow, and consent-screen irreversibility.
 - `https://developers.google.com/health/codelabs/make-your-first-api-call` —
   scope-table **API** column search, scope selection, **Update**, and **Save**
-  controls; observed at `2026-10-21T20:07:27Z`.
+  controls; observed at `2026-12-17T02:08:53Z`.
 - `https://developers.google.com/identity/protocols/oauth2` — seven-day refresh
   token expiry for External apps in Testing and refresh-token limits.
 - `https://developers.google.com/identity/protocols/oauth2/scopes` — BigQuery
@@ -510,11 +516,11 @@ at `2026-08-06T23:23:41Z`:
   — branding verification controls and statuses, authorized-domain
   requirements, Data Access review inputs, up to three documentation links,
   **Scope Justification**, **YouTube link**, demo-video requirements, and
-  review-status locations; observed at `2026-10-21T20:07:27Z`.
+  review-status locations; observed at `2026-12-17T02:08:53Z`.
 - `https://support.google.com/cloud/answer/15549945` — **User Type** with
   **Internal** and **External** values, **Testing** versus **In production**,
   **Publish app**, 100-test-user cap, seven-day authorization expiry, and
-  possible verification; observed at `2026-10-21T20:07:27Z`.
+  possible verification; observed at `2026-12-17T02:08:53Z`.
 - `https://support.google.com/cloud/answer/13461325` — **Authorized domains**,
   **Prepare for Verification**, **Save and Continue**, **Scope Justification**,
   demo video, **Submit for Verification**, and review follow-up; observed at
@@ -548,8 +554,8 @@ at `2026-08-06T23:23:41Z`:
   and `client/dashboard/src/pages/catalog/AddServerDialog.tsx` — **Identity**
   section, provider picker, **Manual** registration, **Advanced > Scope**,
   and the **Add to Project** identity choice (via the doctrine).
-- Re-observed `2026-09-30T21:25:43Z`: `https://bigquery.googleapis.com/mcp`
-  (`initialize` 200 unauthenticated, protocol `2025-06-18`), its
+- Re-observed `2026-12-17T02:10:47Z`: `https://bigquery.googleapis.com/mcp`
+  (`initialize` 200 unauthenticated, protocol `2026-07-28`), its
   protected-resource metadata (issuer `https://accounts.google.com/`, scope
   `https://www.googleapis.com/auth/bigquery`), Google's authorization-server
   metadata (no registration endpoint, no CIMD),
