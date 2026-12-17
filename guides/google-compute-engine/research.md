@@ -133,9 +133,11 @@ and endpoint-advertised scope.
     you have the following role or roles on the project: Compute
     Instance Admin (v1), Compute Security Admin, Service Account User,
     Service Usage Admin." The Compute Engine IAM page supplies the role
-    IDs and pairing rule: Compute Instance Admin (v1) is
-    `roles/compute.instanceAdmin.v1` ("Full control of Compute Engine
-    instances, instance groups, disks, snapshots, and images"), and
+    IDs and pairing rule: Compute Viewer is `roles/compute.viewer`
+    ("Read-only access to get and list Compute Engine resources, without
+    being able to read the data stored on them"), Compute Instance Admin
+    (v1) is `roles/compute.instanceAdmin.v1` ("Full control of Compute
+    Engine instances, instance groups, disks, snapshots, and images"), and
     "granting `roles/iam.serviceAccountUser` and
     `roles/compute.instanceAdmin.v1` together gives members permission
     to ... Create an instance that runs as a service account" — the
@@ -525,21 +527,27 @@ Per-guide values:
   External app in **Testing** also needs the account under **Test users**
   ({#consent-screen}).
 - Screenshot notes: the **Add to Project** dialog with **User Identity**
-  selected; **Settings > Identity** with the Google provider and **Manual**,
-  credentials redacted.
+  selected; **Settings > Sign-in > Credentials** with the Google provider and
+  **Manual**, credentials redacted.
 - Further-reading URL:
   `https://docs.cloud.google.com/compute/docs/use-compute-engine-mcp`.
 
-### Add the server in Speakeasy {#add-server-in-speakeasy}
+### Guided setup (recommended) {#guided-setup}
+
+The catalog entry opens a guided setup after **User Identity** is selected. It
+walks through Google Cloud access, OAuth consent and client registration, then
+saves the credentials, signs the user in, and tests the connection.
+
+### Manual setup: add the server in Speakeasy {#add-server-in-speakeasy}
 
 Catalog path with **User Identity** selected in **Add to Project**, per the
-values above.
+values above. Finishing Add opens the server's **Setup** page directly.
 
-### Connect your credentials {#connect-speakeasy-credentials}
+### Manual setup: connect your credentials {#connect-speakeasy-credentials}
 
-**Settings > Identity** > **User Identity** > Google provider > **Manual**
-with the values above, **Save**, then **Settings > Danger Zone > Server
-Availability** > **Enable MCP server**.
+From **Setup**, open **Settings > Sign-in > Credentials** > **User
+Identity** > Google provider > **Manual** with the values above, then **Save**.
+Enable the server under **Settings > General > Availability**.
 
 ## Open questions
 
@@ -594,12 +602,6 @@ Availability** > **Enable MCP server**.
   publishing to production may face verification (the Manage App
   Audience caveat, recorded in the consent-screen step); whether this
   scope triggers it is undocumented.
-- **Minimal Compute role set for read-only use.** The docs' rule is
-  the open-ended "roles and permissions required to perform the
-  Compute Engine operations". The Dossier records the documented
-  admin set and the Instance Admin + Service Account User pairing;
-  whether e.g. Compute Viewer alone suffices for the list/get tools is
-  not stated anywhere fetched.
 - **Client-secret recovery surface.** "Delete the secret and create a
   new one" is documented, but no fetched page names the console
   surface (the client's detail page is the presumed location). Needs

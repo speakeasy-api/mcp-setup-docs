@@ -63,9 +63,15 @@ the server will do for them.
 5. Search for and select **MCP Tool User** (`roles/mcp.toolUser`) —
    this role allows MCP tool calls.
 6. Click **Add another role**.
-7. Add **Compute Instance Admin (v1)**
-   (`roles/compute.instanceAdmin.v1`) — full control of Compute Engine
-   instances, instance groups, disks, snapshots, and images.
+7. Add the least-privileged Compute Engine role needed for this user's
+   operations. For example:
+
+   - For read-only inventory, add **Compute Viewer**
+     (`roles/compute.viewer`).
+   - For managing instances, instance groups, disks, snapshots, and images,
+     add **Compute Instance Admin (v1)**
+     (`roles/compute.instanceAdmin.v1`).
+
 8. Click **Add another role**.
 9. Add **Service Account User** (`roles/iam.serviceAccountUser`) when
    creating VMs that run as a service account.
