@@ -3,6 +3,8 @@ schema_version: 1
 slug: speakeasy-google-slides
 title: Speakeasy-hosted Google Slides
 summary: Connect Google Slides through Speakeasy's hosted Google Slides MCP server using your organization's Google OAuth client.
+aliases:
+  - com.speakeasy/google-slides
 speakeasy_add_server: catalog
 credential_setup:
   options:

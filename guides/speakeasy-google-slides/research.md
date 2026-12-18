@@ -40,7 +40,7 @@ The catalogue hostname is network-internal. The OAuth probe on 2026-12-17 could 
 An administrator uses a Google Cloud project associated with the organization to enable the Google Slides API, configure an **Internal** app in Google Auth platform, and create a **Web application** OAuth client.
 
 1. `enable-google-slides-apis` enables **Google Slides API** only.
-2. `configure-oauth-consent` configures **Branding**, selects the **Internal** audience, and adds exactly the two presentation scopes. If an existing Google Auth application is not Internal, use another organization-associated project with an Internal audience rather than continuing in that project.
+2. `configure-oauth-consent` configures **Branding**, selects the **Internal** audience, and adds exactly the two presentation scopes. If an existing Google Auth application is not Internal, use another organization-associated project with an Internal audience, then restart at `enable-google-slides-apis` so the API and OAuth client use the same project.
 3. `create-oauth-client` creates a **Web application**, registers `{{ gram.oauth.callback_url }}` under **Authorized redirect URIs**, and selects **Use this client for an AI-powered agent**.
 4. `copy-oauth-credentials` stores the **Client ID** and one-time-visible **Client secret** in an approved secret store. If the dialog closes before the secret is copied, reopen **Google Auth platform** > **Clients**, select the client, click **Add Secret**, and copy the replacement secret.
 5. Speakeasy uses `https://accounts.google.com`, manual registration, the client ID, client secret, and exact two-scope list. Each connecting person signs in with an account in the organization and needs access to the intended presentations.

@@ -35,7 +35,7 @@ Before configuring the consent screen, obtain approved support and contact addre
 12. Click **Continue**.
 13. Click **Create**.
 
-If **Google Auth platform** was already configured, confirm its **Audience** is **Internal** and retain its approved **Branding**. If the audience is not **Internal**, do not continue in that project. Select another project associated with your organization whose Google Auth application has an **Internal** audience, then repeat this section.
+If **Google Auth platform** was already configured, confirm its **Audience** is **Internal** and retain its approved **Branding**. If the audience is not **Internal**, do not continue in that project. Select another project associated with your organization whose Google Auth application has an **Internal** audience, then return to [Enable the Google Slides API](#enable-google-slides-apis) so the API and OAuth client use the same project.
 
 Then configure access:
 
