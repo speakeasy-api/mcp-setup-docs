@@ -39,6 +39,7 @@ excalidraw/hosted
 fathom/hosted
 fly/hosted
 gc-ai/hosted
+gem/hosted
 github/hosted
 gmail/gmail
 gong/hosted
@@ -80,6 +81,7 @@ pendo/eu
 pendo/japan
 pendo/us
 pendo/us1
+pigment/workspace
 plain/hosted
 postman/us-full
 postman/us-minimal

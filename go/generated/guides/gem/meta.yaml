@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: gem
+title: Gem
+summary: Connect Gem so each person can use GeMCP with the Gem data, products, and actions their existing permissions allow.
+aliases:
+  - com.gem/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: provider-steps
+  requirements:
+    - id: gem-account
+      description: A Gem account for each person who connects
+    - id: gem-data-access
+      description: Access to the Gem records and product areas each person intends to use
+    - id: organization-ai-approval
+      description: Organizational permission to connect the selected third-party AI tool to Gem data, with Gem MCP access enabled by an administrator when required
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://mcp.gem.com/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://help.gem.com/databases/gem-help-center/getting-started-with-gemcp
+        name: Set up GeMCP
+        classification: official
+        observed_at: "2026-12-18T00:00:00Z"
+      - source: endpoint-observation
+        locator: https://mcp.gem.com/mcp
+        name: GeMCP endpoint
+        classification: official
+        observed_at: "2026-12-18T00:00:00Z"
+      - source: endpoint-observation
+        locator: https://mcp.gem.com/.well-known/oauth-protected-resource
+        name: GeMCP protected-resource metadata
+        classification: official
+        observed_at: "2026-12-18T00:00:00Z"
+      - source: endpoint-observation
+        locator: https://www.gem.com/.well-known/oauth-authorization-server
+        name: Gem authorization-server metadata
+        classification: official
+        observed_at: "2026-12-18T00:00:00Z"
+provenance:
+  - source: provider-documentation
+    locator: https://help.gem.com/databases/gem-help-center/getting-started-with-gemcp
+    name: Set up GeMCP
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://help.gem.com/databases/gem-help-center/gemcp-faq-and-troubleshooting
+    name: GeMCP FAQs and troubleshooting
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://help.gem.com/databases/gem-help-center/gemcp-prompt-examples-and-use-cases
+    name: GeMCP prompt examples and use cases
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://help.gem.com/databases/gem-help-center/gemcp-legal-and-security-faqs
+    name: GeMCP legal and security questions
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: endpoint-observation
+    locator: https://www.gem.com/.well-known/oauth-authorization-server
+    name: Gem authorization-server metadata
+    classification: official
+    status: Advertises Dynamic Client Registration and only the public-client token endpoint authentication method none; confidential-client methods are not advertised
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: speakeasy-native-catalog
+    locator: com.gem/mcp
+    name: Gem
+    classification: official
+    status: Paired catalogue entry with remote https://mcp.gem.com/mcp
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    name: Speakeasy OAuth capability reference
+    observed_at: "2026-12-18T00:00:00Z"

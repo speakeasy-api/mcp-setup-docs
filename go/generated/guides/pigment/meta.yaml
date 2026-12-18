@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: pigment
+title: Pigment
+summary: Connect a Pigment workspace through its generated MCP endpoint so users can explore and analyze data allowed by their existing Pigment permissions.
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: provider-steps
+  requirements:
+    - id: pigment-ai-enabled
+      description: Pigment AI activated for the workspace
+    - id: pigment-workspace-admin
+      description: Security Administrator, Workspace Administrator, or Primary Owner access to enable MCP and register the Speakeasy callback
+    - id: pigment-user-account
+      description: A Pigment account for each person who will authorize the connection
+    - id: pigment-application-access
+      description: Use AI Agents permission and the required Pigment access rights for each application users need through MCP
+    - id: speakeasy-project-access
+      description: Permission to add and configure an MCP server in the intended Speakeasy project
+    - id: browser-redirects
+      description: Browser redirects and popups allowed for the Pigment authorization flow
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: workspace
+    url: "https://pigment.app/api/mcp/public/{id}"
+    transport: streamable-http
+    tenanted: true
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://kb.pigment.com/docs/mcp-server-1.md
+        name: MCP Server
+        classification: official
+        observed_at: "2026-12-18T06:00:30Z"
+      - source: provider-documentation
+        locator: https://kb.pigment.com/docs/connect-a-custom-application.md
+        name: Connect custom MCP Clients
+        classification: official
+        observed_at: "2026-12-18T06:00:30Z"
+      - source: paired-catalogue
+        name: Pigment catalogue entry
+        classification: official
+        status: paired catalogue entry with a generated workspace endpoint and guided setup
+        observed_at: "2026-12-18T06:00:30Z"
+provenance:
+  - source: provider-documentation
+    locator: https://kb.pigment.com/docs/mcp-server-1.md
+    name: MCP Server
+    classification: official
+    observed_at: "2026-12-18T06:00:30Z"
+  - source: provider-documentation
+    locator: https://kb.pigment.com/docs/connect-a-custom-application.md
+    name: Connect custom MCP Clients
+    classification: official
+    observed_at: "2026-12-18T06:00:30Z"
+  - source: provider-documentation
+    locator: https://kb.pigment.com/docs/supported-tools.md
+    name: Supported tools
+    classification: official
+    observed_at: "2026-12-18T06:00:30Z"
+  - source: provider-repository
+    locator: https://github.com/gopigment/ai-plugins
+    name: Pigment AI Plugins
+    classification: official
+    observed_at: "2026-12-18T06:00:30Z"
+  - source: paired-catalogue
+    name: Pigment catalogue entry and guided setup
+    classification: official
+    status: paired implementation for GRW-589
+    observed_at: "2026-12-18T06:00:30Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-18T06:00:30Z"
