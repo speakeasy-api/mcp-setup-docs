@@ -19,7 +19,7 @@
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Speakeasy may open credential setup while adding the server. If it does not, open the server's **Settings > Sign-in > Credentials** and select **Add credential**.
+Speakeasy may open credential setup while adding the server. If it does not, open the server's **Settings > Sign-in > Credentials**. Keep an enabled credential that matches this server and `https://accounts.google.com`. If a matching credential is disabled, select **Turn on**. Otherwise, select **Add credential** and configure it:
 
 1. Choose **Each person's own account**.
 2. Under **Sign-in**, keep **New from scratch**.
