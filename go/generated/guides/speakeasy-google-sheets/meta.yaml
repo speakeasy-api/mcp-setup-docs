@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: speakeasy-google-sheets
+title: Google Sheets via Speakeasy
+summary: Connect Google Sheets through Speakeasy's hosted MCP server so each person can read and edit spreadsheets with their Google account.
+aliases:
+  - com.speakeasy/google-sheets
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: delegated-oauth
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: OAuth client ID
+          setup:
+            - external.md#create-oauth-client
+            - external.md#copy-oauth-credentials
+        - id: client-secret
+          label: OAuth client secret
+          setup:
+            - external.md#create-oauth-client
+            - external.md#copy-oauth-credentials
+  requirements:
+    - id: google-cloud-project
+      description: A Google Cloud project where an administrator can enable the Google Sheets API, configure Google Auth platform, and create OAuth credentials
+    - id: connecting-user-access
+      description: Each connecting person has a Google account with access to the intended spreadsheets
+    - id: speakeasy-permission
+      description: Permission to add a catalogue server and configure credentials in the intended Speakeasy project
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://catalog.speakeasy.com/sheets/mcp
+    transport: streamable-http
+    authentication:
+      - delegated-oauth
+    tenanted: false
+    provenance:
+      - source: speakeasy-catalogue
+        locator: https://github.com/speakeasy-api/aicp/tree/main/server/internal/mcpregistry/catalogue/entries/com.speakeasy/google-sheets
+        name: Speakeasy Google Sheets catalogue entry
+        classification: official
+        observed_at: "2026-12-17T23:13:55Z"
+      - source: endpoint-probe
+        locator: https://catalog.speakeasy.com/sheets/mcp
+        name: Speakeasy-hosted Google Sheets MCP endpoint
+        classification: official
+        status: Private-network endpoint could not be reached from the public research environment
+        observed_at: "2026-12-17T23:13:55Z"
+provenance:
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/configure-oauth-consent
+    name: Configure the OAuth consent screen and choose scopes
+    classification: official
+    observed_at: "2026-12-17T23:13:55Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/sheets/api/scopes
+    name: Choose Google Sheets API scopes
+    classification: official
+    observed_at: "2026-12-17T23:13:55Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/identity/protocols/oauth2/web-server
+    name: Using OAuth 2.0 for Web Server Applications
+    classification: official
+    observed_at: "2026-12-17T23:13:55Z"
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257
+    name: Manage OAuth Clients
+    classification: official
+    observed_at: "2026-12-17T23:13:55Z"
+  - source: provider-metadata
+    locator: https://accounts.google.com/.well-known/openid-configuration
+    name: Google OpenID configuration
+    classification: official
+    observed_at: "2026-12-17T23:13:55Z"
