@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: speakeasy-gmail
+title: Speakeasy-hosted Gmail
+summary: Speakeasy-hosted MCP server for searching, reading, and drafting Gmail messages.
+aliases:
+  - com.speakeasy/google-gmail
+speakeasy_add_server: catalog
+credential_setup:
+  requirements:
+    - id: google-cloud-project
+      description: A Google Cloud project with permission to enable the Gmail API and configure Google Auth Platform.
+    - id: gmail-user-access
+      description: Each connecting person has a Google account with access to the intended Gmail mailbox.
+  options:
+    - id: google-oauth
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: Client ID
+          setup:
+            - external.md#create-oauth-client
+        - id: client-secret
+          label: Client secret
+          setup:
+            - external.md#create-oauth-client
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://catalog.speakeasy.com/gmail/mcp
+    transport: streamable-http
+    authentication:
+      - google-oauth
+    provenance:
+      - source: speakeasy-native-catalog
+        locator: com.speakeasy/google-gmail
+        name: Gmail
+        classification: official
+        status: published catalogue entry version 1.0.0
+        observed_at: "2026-12-18T00:00:00Z"
+provenance:
+  - source: ticket
+    locator: GRW-663
+    classification: official
+    status: fixed catalogue entry and hosted server description
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: speakeasy-native-catalog
+    locator: com.speakeasy/google-gmail
+    name: Gmail
+    classification: official
+    status: published catalogue entry version 1.0.0
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server
+    name: Configure the Gmail MCP server
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/gmail/api/auth/scopes
+    name: Choose Gmail API scopes
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257?hl=en
+    name: Configure OAuth clients for AI agents
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-metadata
+    locator: https://accounts.google.com/.well-known/openid-configuration
+    name: Google OpenID Connect metadata
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: endpoint-observation
+    locator: https://catalog.speakeasy.com/gmail/mcp
+    classification: official
+    status: OAuth probe inconclusive because public DNS resolution failed; not treated as endpoint failure
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    observed_at: "2026-12-18T00:00:00Z"
