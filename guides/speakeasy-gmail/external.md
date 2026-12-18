@@ -39,18 +39,21 @@ You need a Google Cloud project where you can enable the Gmail API and configure
 
     ```text
     https://www.googleapis.com/auth/gmail.readonly
+    https://www.googleapis.com/auth/gmail.modify
     https://www.googleapis.com/auth/gmail.compose
+    https://www.googleapis.com/auth/gmail.send
+    https://www.googleapis.com/auth/gmail.settings.basic
     ```
 
 19. Click **Add to Table**.
 20. Click **Update** to return to **Data Access**.
 21. Click **Save**.
 
-Google classifies both scopes as restricted. If an external app will move beyond testing, Google can require verification and a restricted-scope assessment. Check your organization's Google approval process before adding more users.
+Google classifies the Gmail read and modify scopes as restricted. If an external app will move beyond testing, Google can require verification and a restricted-scope assessment. Check your organization's Google approval process before adding more users.
 
-If Google Auth Platform is already configured, keep your organization's approved branding and audience. Add test users when applicable, then use **Data Access** to add the two scopes.
+If Google Auth Platform is already configured, keep your organization's approved branding and audience. Add test users when applicable, then use **Data Access** to add the five scopes.
 
-<!-- screenshot: Data Access showing the two Gmail scopes, with user email addresses excluded -->
+<!-- screenshot: Data Access showing the five Gmail scopes, with user email addresses excluded -->
 
 ### Create the OAuth client {#create-oauth-client}
 
@@ -59,7 +62,7 @@ If Google Auth Platform is already configured, keep your organization's approved
 3. Set **Application type** to **Web application**.
 4. Enter an organization-approved **Name**, such as `Speakeasy-hosted Gmail`.
 5. Under **Authorized redirect URIs**, click **+ Add URI**.
-6. Enter:
+6. Enter the callback below. On Speakeasy's default domain, it resolves to `https://ai.speakeasy.com/mcp/remote_login_callback`. If your organization serves MCP servers from a custom domain, register the callback shown in the Authorization Server sheet in Speakeasy instead.
 
     ```text
     {{ gram.oauth.callback_url }}
@@ -80,3 +83,16 @@ If the full secret was not saved:
 5. Immediately save the replacement in secure storage and use that value in Speakeasy.
 
 <!-- screenshot: the client form showing Web application, the Authorized redirect URIs row, and Use this client for an AI-powered agent, with organization-specific values redacted -->
+
+### Permit the app under Workspace policy {#permit-workspace-app}
+
+Skip this step only after your Google Workspace security owner confirms that Gmail is not **Restricted** for third-party apps.
+
+1. In the [Google Admin console](https://admin.google.com/), open **Security** > **Access and data control** > **API controls** > **Manage App Access**.
+2. Under **Configured apps**, click **Configure new app**.
+3. Search for the **Client ID** from [Create the OAuth client](#create-oauth-client), then select the matching app.
+4. Choose the organizational units that contain the people who will connect.
+5. Set **Access to Google data** to **Trusted**.
+6. Click **Finish**.
+
+<!-- screenshot: Manage App Access showing the matching OAuth client as Trusted, with organization-specific values redacted -->

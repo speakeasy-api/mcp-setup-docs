@@ -30,12 +30,7 @@ If setup did not already configure the credential, open the server's **Settings 
 5. Enter the **Client ID** from [Create the OAuth client](external.md#create-oauth-client).
 6. Enter the **Client Secret** from [Create the OAuth client](external.md#create-oauth-client).
 7. Confirm that the displayed callback matches the URI registered in Google Auth Platform.
-8. Enter these scopes if a scope field is shown:
-
-    ```text
-    https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose
-    ```
-
+8. Leave **Scope** empty so the server requests the scopes needed by each tool. The five scopes approved in [Configure the OAuth consent screen](external.md#configure-oauth-consent) allow the full toolset; overriding this field with a reduced set can cause insufficient-scope errors.
 9. Save or add the credential.
 10. If the server is disabled, open **Settings > General > Availability**, choose **Enabled**, select **Save**, then select **Continue** if prompted.
 

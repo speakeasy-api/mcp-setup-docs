@@ -12,6 +12,8 @@ credential_setup:
       description: A Google Cloud project with permission to enable the Gmail API and configure Google Auth Platform.
     - id: gmail-user-access
       description: Each connecting person has a Google account with access to the intended Gmail mailbox.
+    - id: workspace-policy-owner
+      description: Access to a Google Workspace security owner who can confirm whether Gmail is restricted for third-party apps and trust the OAuth client for the connecting users when required.
   options:
     - id: google-oauth
       kind: oauth
@@ -53,6 +55,20 @@ provenance:
     name: Gmail
     classification: official
     status: published catalogue entry version 1.0.0
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: live-guide
+    locator: https://www.speakeasy.com/docs/ai-control-plane/guides/speakeasy-gmail
+    name: Speakeasy-hosted Gmail setup guide
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: maintainer-validation
+    locator: mcp-setup-docs#346
+    status: Five-scope Google client with a blank Control Plane scope override is the working configuration
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://support.google.com/a/answer/7281227
+    name: Control which apps access Google Workspace data
+    classification: official
     observed_at: "2026-12-18T00:00:00Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server
