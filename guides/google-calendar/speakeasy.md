@@ -8,7 +8,7 @@
 4. On **New remote MCP server**, paste this URL into **MCP server URL**:
 
    ```text
-   https://calendarmcp.googleapis.com/mcp/v1
+   https://calendarmcp.googleapis.com/mcp/v1self
    ```
 
 5. Leave **User session issuer** at its default.
@@ -42,7 +42,7 @@ Open the server's **Settings** and find the **Identity** section.
 
 The callback Speakeasy uses is the `{{ gram.oauth.callback_url }}` value you registered in [Create the OAuth client](external.md#create-oauth-client).
 
-At first connection, authorize the requested access with an intended Google account that is eligible under the Developer Preview terms, has `mcp.tools.call` on the project, access to the required calendars, applicable **Test user** status, and Workspace API-control approval when required. **MCP Tool User** is the normal predefined grant for `mcp.tools.call`, but another role containing the permission can suffice. Use the visible controls on Google's authorization screen.
+At first connection, authorize the requested access with an intended Google account that has access to the required calendars, applicable **Test user** status, and Workspace API-control approval when required. Use the visible controls on Google's authorization screen.
 
 <!-- screenshot: Settings > Identity with User Identity, the Google provider, and Manual selected; values redacted -->
 
