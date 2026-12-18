@@ -78,6 +78,11 @@ provenance:
     classification: official
     observed_at: "2026-12-18T06:37:02Z"
   - source: provider-documentation
+    locator: https://developers.google.com/workspace/calendar/api/v3/reference/settings/get
+    name: Calendar settings get method
+    classification: official
+    observed_at: "2026-12-18T07:00:45Z"
+  - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549945?hl=en
     name: Google Auth platform audience settings
     classification: official
@@ -92,6 +97,12 @@ provenance:
     name: Control third-party and internal app access
     classification: official
     observed_at: "2026-12-18T06:37:02Z"
+  - source: speakeasy-validation
+    locator: https://github.com/speakeasy-api/mcp-setup-docs/pull/372#discussion_r4974021626
+    name: Hosted Google Calendar scope validation
+    status: Confirmed calendar.freebusy for availability and calendar.settings.readonly for default-time-zone lookup
+    scope: Hosted suggest_time behavior and advertised OAuth scopes
+    observed_at: "2026-12-18T07:00:45Z"
   - source: provider-metadata
     locator: https://accounts.google.com/.well-known/openid-configuration
     name: Google OpenID Connect discovery

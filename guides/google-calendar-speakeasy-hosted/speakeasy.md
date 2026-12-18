@@ -28,10 +28,10 @@ Open **Settings > Sign-in > Credentials**. Keep an enabled credential that match
 7. Under **Scopes**, enter this value on one line:
 
    ```text
-   https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events.freebusy https://www.googleapis.com/auth/calendar.events.readonly
+   https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.freebusy https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/calendar.settings.readonly
    ```
 
-   These scopes let the server list calendars, read events, and check availability. Do not leave **Scopes** blank.
+   These scopes let the server list calendars, read events, check availability, and read the person's Calendar time zone when a tool needs it. Do not leave **Scopes** blank.
 
 8. Click **Add credential**.
 

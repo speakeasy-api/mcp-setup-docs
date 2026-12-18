@@ -43,25 +43,26 @@ For an External app in **Testing**:
 
 Testing supports at most 100 test users. Because these Calendar scopes access user data, Testing authorizations generally expire after seven days. Before wider External production use, complete any verification Google requires.
 
-Add the Calendar scopes used for events and availability:
+Add the Calendar scopes used for events, availability, and time zone settings:
 
 1. Open **Data Access**.
 2. Click **Add or Remove Scopes**.
-3. Under **Manually add scopes**, paste these three scope URLs:
+3. Under **Manually add scopes**, paste these four scope URLs:
 
    ```text
    https://www.googleapis.com/auth/calendar.calendarlist.readonly
-   https://www.googleapis.com/auth/calendar.events.freebusy
+   https://www.googleapis.com/auth/calendar.freebusy
    https://www.googleapis.com/auth/calendar.events.readonly
+   https://www.googleapis.com/auth/calendar.settings.readonly
    ```
 
 4. Click **Add to Table**.
 5. Click **Update**.
 6. Click **Save**.
 
-These scopes let the hosted server list calendars, read events, and check availability. They do not permit changing events or bypass Calendar sharing and Workspace policy.
+These scopes let the hosted server list calendars, read events, check availability, and read the person's Calendar time zone. They do not permit changing events or bypass Calendar sharing and Workspace policy.
 
-<!-- screenshot: Data Access with the three Calendar scopes selected and user information excluded -->
+<!-- screenshot: Data Access with the four Calendar scopes selected and user information excluded -->
 
 ### Create the OAuth client {#create-oauth-client}
 
@@ -101,8 +102,20 @@ A Service Settings administrator configures the app:
 6. Click **Search** and select the matching app.
 7. Select the organizational units whose users will connect.
 8. Click **Continue**.
-9. Under **Access to Google data**, choose **Trusted**. Do not choose **Limited** for the Calendar scopes.
-10. Click **Continue**, review the settings, and click **Finish**.
+9. Under **Access to Google data**, choose **Specific Google data**.
+10. Allow only these Calendar and Google Sign-In scopes:
+
+    ```text
+    openid
+    https://www.googleapis.com/auth/userinfo.email
+    https://www.googleapis.com/auth/userinfo.profile
+    https://www.googleapis.com/auth/calendar.calendarlist.readonly
+    https://www.googleapis.com/auth/calendar.freebusy
+    https://www.googleapis.com/auth/calendar.events.readonly
+    https://www.googleapis.com/auth/calendar.settings.readonly
+    ```
+
+11. Click **Continue**, review the settings, and click **Finish**.
 
 Continue to [Add the server in Speakeasy](speakeasy.md#add-server-in-speakeasy).
 
