@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: slack
-researched_at: 2026-12-14T05:39:38Z
+researched_at: 2026-12-18T01:17:02Z
 ---
 
 # Slack — Research Dossier
@@ -32,7 +32,7 @@ authenticated Slack creation or consent test was performed.
   local server instructions are not prerequisites for the hosted connection.
 - **Manifest reference:** https://docs.slack.dev/reference/app-manifest/ —
   `display_information.name`, `oauth_config.redirect_urls`,
-  `oauth_config.scopes.user`, `settings.is_mcp_enabled`. Rechecked 2026-10-20.
+  `oauth_config.scopes.user`, `settings.is_mcp_enabled`. Rechecked 2026-12-18.
 - **Manifest creation links:**
   https://docs.slack.dev/app-manifests/configuring-apps-with-app-manifests/ —
   `https://api.slack.com/apps?new_app=1&manifest_json=` followed by URL-encoded
