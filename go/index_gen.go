@@ -56,6 +56,7 @@ var generatedSlugs = []GuideSlug{
 	"netsuite",
 	"okta",
 	"pagerduty",
+	"pendo",
 	"plain",
 	"postman",
 	"salesforce",
@@ -483,7 +484,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
-			{ID: "hosted", URL: "https://drivemcp.googleapis.com/mcp/v1", Transport: "streamable-http", Tenanted: false},
+			{ID: "hosted", URL: "https://drivemcp.googleapis.com/mcp/v1self", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
@@ -526,6 +527,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://sheetsmcp.googleapis.com/mcp/v1", Transport: "streamable-http", Tenanted: false},
+			{ID: "hosted-self", URL: "https://sheetsmcp.googleapis.com/mcp/v1self", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
@@ -813,6 +815,24 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "pagerduty-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
+	"pendo": {
+		Slug:               "pendo",
+		Title:              "Pendo",
+		Summary:            "Connect a Pendo subscription's regional hosted MCP server so users can query data allowed by their existing Pendo permissions.",
+		SpeakeasyAddServer: "",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "us", URL: "https://app.pendo.io/mcp/v0/shttp", Transport: "streamable-http", Tenanted: true},
+			{ID: "us1", URL: "https://us1.app.pendo.io/mcp/v0/shttp", Transport: "streamable-http", Tenanted: true},
+			{ID: "eu", URL: "https://app.eu.pendo.io/mcp/v0/shttp", Transport: "streamable-http", Tenanted: true},
+			{ID: "japan", URL: "https://app.jpn.pendo.io/mcp/v0/shttp", Transport: "streamable-http", Tenanted: true},
+			{ID: "australia", URL: "https://app.au.pendo.io/mcp/v0/shttp", Transport: "streamable-http", Tenanted: true},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-cimd", Kind: "oauth", ClientRegistration: "cimd", UpstreamSetup: "none", SpeakeasySetup: "cimd"},
 		},
 	},
 	"plain": {
@@ -1190,6 +1210,18 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://api.x.com/mcp": {
 		{Guide: "x", Remote: "hosted"},
 	},
+	"https://app.au.pendo.io/mcp/v0/shttp": {
+		{Guide: "pendo", Remote: "australia"},
+	},
+	"https://app.eu.pendo.io/mcp/v0/shttp": {
+		{Guide: "pendo", Remote: "eu"},
+	},
+	"https://app.jpn.pendo.io/mcp/v0/shttp": {
+		{Guide: "pendo", Remote: "japan"},
+	},
+	"https://app.pendo.io/mcp/v0/shttp": {
+		{Guide: "pendo", Remote: "us"},
+	},
 	"https://bigquery.googleapis.com/mcp": {
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
@@ -1220,7 +1252,7 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://docsmcp.googleapis.com/mcp/v1": {
 		{Guide: "google-docs", Remote: "hosted"},
 	},
-	"https://drivemcp.googleapis.com/mcp/v1": {
+	"https://drivemcp.googleapis.com/mcp/v1self": {
 		{Guide: "google-drive", Remote: "hosted"},
 	},
 	"https://gmailmcp.googleapis.com/mcp/v1": {
@@ -1373,8 +1405,14 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://sheetsmcp.googleapis.com/mcp/v1": {
 		{Guide: "google-sheets", Remote: "hosted"},
 	},
+	"https://sheetsmcp.googleapis.com/mcp/v1self": {
+		{Guide: "google-sheets", Remote: "hosted-self"},
+	},
 	"https://slidesmcp.googleapis.com/mcp/v1": {
 		{Guide: "google-slides", Remote: "hosted"},
+	},
+	"https://us1.app.pendo.io/mcp/v0/shttp": {
+		{Guide: "pendo", Remote: "us1"},
 	},
 	"https://workiq.svc.cloud.microsoft/mcp": {
 		{Guide: "work-iq", Remote: "unified"},
@@ -1660,6 +1698,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Configure OAuth clients for AI agents": {
@@ -1701,6 +1740,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Configure the Calendar MCP server": {
@@ -1715,9 +1755,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Configure the Gmail MCP server": {
 		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
+	"Configure the Google Sheets MCP server": {
+		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
+	},
 	"Configure the Google Workspace MCP servers": {
 		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Configure the OAuth consent screen and choose scopes": {
@@ -1727,6 +1772,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
@@ -1735,9 +1781,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Configure the People API MCP server": {
 		{Guide: "google-people", Remote: "hosted"},
-	},
-	"Configure the Sheets MCP server": {
-		{Guide: "google-sheets", Remote: "hosted"},
 	},
 	"Configure the Slides MCP server": {
 		{Guide: "google-slides", Remote: "hosted"},
@@ -1774,6 +1817,20 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Connect to the NetSuite AI Connector Service": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
+	"Connect to the Pendo MCP server": {
+		{Guide: "pendo", Remote: "australia"},
+		{Guide: "pendo", Remote: "eu"},
+		{Guide: "pendo", Remote: "japan"},
+		{Guide: "pendo", Remote: "us"},
+		{Guide: "pendo", Remote: "us1"},
+	},
+	"Connect to the Pendo MCP server — Find your regional URL": {
+		{Guide: "pendo", Remote: "australia"},
+		{Guide: "pendo", Remote: "eu"},
+		{Guide: "pendo", Remote: "japan"},
+		{Guide: "pendo", Remote: "us"},
+		{Guide: "pendo", Remote: "us1"},
+	},
 	"Connect to the Remote Wiz MCP Server": {
 		{Guide: "wiz", Remote: "hosted"},
 	},
@@ -1808,6 +1865,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
@@ -1860,6 +1918,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Create projects": {
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 	},
 	"Creating an OAuth app": {
 		{Guide: "github", Remote: "hosted"},
@@ -1978,6 +2037,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"End-to-end sign-in and tool calls through a locally run control plane": {
@@ -2124,13 +2184,13 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Google Docs catalog lookup": {
 		{Guide: "google-docs", Remote: "hosted"},
 	},
-	"Google Drive MCP endpoint": {
-		{Guide: "google-drive", Remote: "hosted"},
-	},
-	"Google Drive MCP protected-resource metadata": {
-		{Guide: "google-drive", Remote: "hosted"},
-	},
 	"Google Drive MCP reference": {
+		{Guide: "google-drive", Remote: "hosted"},
+	},
+	"Google Drive MCP self-mode endpoint": {
+		{Guide: "google-drive", Remote: "hosted"},
+	},
+	"Google Drive MCP self-mode protected-resource metadata": {
 		{Guide: "google-drive", Remote: "hosted"},
 	},
 	"Google OAuth authorization-server metadata": {
@@ -2152,9 +2212,19 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Google Sheets MCP endpoint": {
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 	},
 	"Google Sheets MCP protected-resource metadata": {
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
+	},
+	"Google Sheets MCP self-mode endpoint": {
+		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
+	},
+	"Google Sheets MCP self-mode protected-resource metadata": {
+		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 	},
 	"Google Slides API scopes": {
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
@@ -2168,12 +2238,11 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Google Workspace Developer Preview Program": {
 		{Guide: "google-calendar", Remote: "hosted"},
 		{Guide: "google-docs", Remote: "hosted"},
-		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
-		{Guide: "google-sheets", Remote: "hosted"},
 	},
 	"Google Workspace developer release notes": {
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Google and Google Cloud products with MCP support": {
@@ -2186,6 +2255,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Grafana Cloud MCP catalog and setup guide": {
@@ -2210,9 +2280,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
 		{Guide: "google-docs", Remote: "hosted"},
-		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
-		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Grant tenant-wide admin consent to an application": {
@@ -2250,6 +2318,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"HackerRank catalogue setup wizard": {
 		{Guide: "hackerrank", Remote: "hosted"},
+	},
+	"Handle user approvals with form elicitation": {
+		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 	},
 	"Headless 360 MCP Server (Beta)": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -2412,6 +2484,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Manage App Data Access": {
@@ -2421,6 +2494,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Manage MCP server integrations": {
@@ -2548,6 +2622,13 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "datadog", Remote: "us3"},
 		{Guide: "datadog", Remote: "us5"},
 	},
+	"Overview of the Pendo MCP server": {
+		{Guide: "pendo", Remote: "australia"},
+		{Guide: "pendo", Remote: "eu"},
+		{Guide: "pendo", Remote: "japan"},
+		{Guide: "pendo", Remote: "us"},
+		{Guide: "pendo", Remote: "us1"},
+	},
 	"Overview of the remote HubSpot MCP server": {
 		{Guide: "hubspot", Remote: "hosted"},
 	},
@@ -2571,6 +2652,13 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "vanta", Remote: "australia"},
 		{Guide: "vanta", Remote: "europe"},
 		{Guide: "vanta", Remote: "united-states"},
+	},
+	"Pendo MCP tools for AI agents": {
+		{Guide: "pendo", Remote: "australia"},
+		{Guide: "pendo", Remote: "eu"},
+		{Guide: "pendo", Remote: "japan"},
+		{Guide: "pendo", Remote: "us"},
+		{Guide: "pendo", Remote: "us1"},
 	},
 	"People API MCP reference": {
 		{Guide: "google-people", Remote: "hosted"},
@@ -2635,6 +2723,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Querying semi-structured data": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
+	},
+	"Quickstart: Grant roles in the Google Cloud console": {
+		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 	},
 	"Quotas and system limits": {
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -2992,6 +3084,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Set up clients": {
@@ -3160,6 +3253,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
+		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
 		{Guide: "greenhouse", Remote: "hosted"},
 		{Guide: "hackerrank", Remote: "hosted"},
@@ -3173,6 +3267,11 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "modernloop", Remote: "hosted-readonly"},
 		{Guide: "modernloop", Remote: "hosted-write-capable"},
 		{Guide: "neon", Remote: "hosted"},
+		{Guide: "pendo", Remote: "australia"},
+		{Guide: "pendo", Remote: "eu"},
+		{Guide: "pendo", Remote: "japan"},
+		{Guide: "pendo", Remote: "us"},
+		{Guide: "pendo", Remote: "us1"},
 		{Guide: "salesforce", Remote: "data360-production"},
 		{Guide: "salesforce", Remote: "data360-sandbox"},
 		{Guide: "salesforce", Remote: "headless-360-production"},

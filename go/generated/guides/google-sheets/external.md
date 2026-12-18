@@ -4,23 +4,9 @@ setup_version: 1
 
 # Set up Google Sheets
 
-The Sheets MCP server is available only through the Google Workspace Developer Preview Program, so the Google Cloud project must be registered in it. Use a Google Cloud project where you can enable services, grant project IAM roles, configure the **Google Auth platform**, and create OAuth credentials. You normally need **Service Usage Admin** or **Owner** to enable the APIs and **Project IAM Admin** to grant access. Each person who will connect needs access to the intended spreadsheets. Before setup, have the application or security owner configure prompt and response screening for malicious content or prompt injection.
+The Sheets MCP server is generally available. Use a Google Cloud project where you can enable services, configure the **Google Auth Platform**, and create OAuth credentials. You normally need **Service Usage Admin** or **Owner** to enable the APIs. Each person who will connect needs access to the intended spreadsheets and must be able to authorize the configured OAuth scopes. Before setup, have the application or security owner configure prompt and response screening for malicious content or prompt injection.
 
-Sign in to the [Google Cloud console](https://console.cloud.google.com). In the console toolbar, use the resource selector to choose the project registered in the Developer Preview Program. Keep the same project selected throughout setup.
-
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-1. Open [developers.google.com/workspace/preview](https://developers.google.com/workspace/preview).
-2. Review the **Developer Preview Program Terms** with the application or security owner.
-3. Click **Apply to join the Developer Preview Program**.
-4. In the application form, enter the requested Google Workspace account and Google Cloud project information.
-5. Agree to the terms only with organizational approval.
-6. Submit the form with the visible or equivalent submission control.
-7. Wait for Google's project-registration confirmation at the submitted email address. Google says this should complete within a couple of days.
-
-Use the registered project for every Google Cloud step that follows.
-
-<!-- screenshot: the program page with Sheets MCP server listed under Latest features -->
+Sign in to the [Google Cloud console](https://console.cloud.google.com). In the console toolbar, use the resource selector to choose the project that will own the API and OAuth configuration. Keep the same project selected throughout setup.
 
 ### Enable the Google Sheets APIs {#enable-google-sheets-apis}
 
@@ -29,32 +15,18 @@ Use the registered project for every Google Cloud step that follows.
 3. Open **Google Sheets API**.
 4. Click **Enable**. If the service is already enabled, leave it enabled.
 5. Reopen **APIs & Services** > **API Library**.
-6. In **Search for APIs & Services**, enter `Google Sheets MCP API`.
-7. Open **Google Sheets MCP API**.
+6. In **Search for APIs & Services**, enter `Sheets MCP API`.
+7. Open **Sheets MCP API**.
 8. Click **Enable**. If the service is already enabled, leave it enabled.
 
-<!-- screenshot: Google Sheets MCP API showing its enabled state -->
-
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-1. Go to [IAM](https://console.cloud.google.com/iam-admin/iam).
-2. Confirm that the same project is selected.
-3. Click **Grant access**.
-4. In **New principals**, enter the Google Account email address of a person who will connect through the Speakeasy AI Control Plane.
-5. Click **Select a role**.
-6. Search for `MCP Tool User`.
-7. Select **MCP Tool User**.
-8. Click **Save**.
-9. Repeat these steps for every person who will connect.
-
-<!-- screenshot: Grant access with New principals and MCP Tool User visible -->
+<!-- screenshot: Sheets MCP API showing its enabled state -->
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
 Google does not allow you to remove the OAuth consent screen after you configure it. Before continuing, confirm that you are working in the correct project.
 
-1. Open **Google Auth platform** > **Branding**.
-2. If **Google Auth platform not configured yet** appears, click **Get Started**.
+1. Open **Google Auth Platform** > **Branding**.
+2. If **Google Auth Platform not configured yet** appears, click **Get Started**.
 3. Under **App Information**, enter `Sheets MCP Server` in **App name**.
 4. In **User support email**, select a monitored email address. Obtain the correct value from the application or security owner if needed.
 5. Click **Next**.
@@ -67,7 +39,7 @@ Google does not allow you to remove the OAuth consent screen after you configure
 12. Click **Continue**.
 13. Click **Create**.
 
-If the Google Auth platform was already configured, retain the approved **Branding** and **Audience** settings.
+If the Google Auth Platform was already configured, retain the approved **Branding** and **Audience** settings.
 
 14. Open **Data Access**.
 15. Click **Add or Remove Scopes**.
@@ -94,8 +66,8 @@ An **External** audience in **Testing** supports up to 100 test users. Each auth
 
 ### Create the OAuth client {#create-oauth-client}
 
-1. Open **Google Auth platform** > **Clients**.
-2. Click **Create client**.
+1. Open **Google Auth Platform** > **Clients**.
+2. Click **Create Client**.
 3. In **Application type**, select **Web application**.
 4. In **Name**, enter a recognizable name such as `Speakeasy AI Control Plane`.
 5. Under **Authorized redirect URIs**, click **+ Add URI**.

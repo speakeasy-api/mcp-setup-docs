@@ -41,6 +41,7 @@ google-drive-speakeasy-hosted/hosted
 google-drive/hosted
 google-people/hosted
 google-sheets/hosted
+google-sheets/hosted-self
 google-slides/hosted
 grafana-cloud/hosted
 granola/hosted
@@ -64,6 +65,11 @@ neon/hosted
 netsuite/mcp-standard-tools
 okta/managed
 pagerduty/hosted-us
+pendo/australia
+pendo/eu
+pendo/japan
+pendo/us
+pendo/us1
 plain/hosted
 postman/us-full
 postman/us-minimal
