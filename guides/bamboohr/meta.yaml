@@ -35,7 +35,7 @@ documentation:
   speakeasy: speakeasy.md
 remotes:
   - id: tenant
-    url: "https://{subdomain}.bamboohr.com/api/mcp"
+    url: "https://{your-subdomain}.bamboohr.com/api/mcp"
     transport: streamable-http
     tenanted: true
     authentication:
