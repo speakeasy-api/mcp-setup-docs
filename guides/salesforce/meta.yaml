@@ -2,16 +2,12 @@
 schema_version: 1
 slug: salesforce
 title: Salesforce
-summary: Connect to Salesforce hosted MCP servers using the Speakeasy application with a required support handoff or your own External Client App, selecting the appropriate endpoint and org type.
+summary: Connect to Salesforce hosted MCP servers by registering an agent in the Headless Toolkit App, selecting the approved endpoint and org type, and configuring per-user OAuth.
 aliases:
   - com.pulsemcp.mirror/gram-salesforce
 credential_setup:
   options:
-    - id: speakeasy-application
-      kind: oauth
-      client_registration: manual
-      upstream_setup: provider-steps
-    - id: oauth-client
+    - id: registered-agent
       kind: oauth
       client_registration: manual
       upstream_setup: provider-steps
@@ -19,10 +15,16 @@ credential_setup:
         - id: client-id
           label: Client ID
           setup:
-            - external.md#copy-consumer-key
+            - external.md#copy-agent-credentials
+        - id: client-secret
+          label: Client secret
+          setup:
+            - external.md#copy-agent-credentials
   requirements:
     - id: salesforce-admin
-      description: Salesforce System Administrator access to an API-enabled org where Hosted MCP Servers are available, with authority to install the Speakeasy application or create an External Client App, and enable the selected servers
+      description: Salesforce administrator access to an API-enabled org where Hosted MCP Servers are available, with the Manage Headless Toolkit permission set and authority to enable the selected server
+    - id: production-billing
+      description: Usage-based billing enabled for a production org; sandbox and other non-production orgs can register an agent without it
 documentation:
   external: external.md
   speakeasy: speakeasy.md
@@ -32,268 +34,210 @@ remotes:
     url: https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: sobject-reads-sandbox
     url: https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: sobject-mutations-production
     url: https://api.salesforce.com/platform/mcp/v1/platform/sobject-mutations
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: sobject-mutations-sandbox
     url: https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-mutations
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: sobject-deletes-production
     url: https://api.salesforce.com/platform/mcp/v1/platform/sobject-deletes
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: sobject-deletes-sandbox
     url: https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-deletes
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: sobject-all-production
     url: https://api.salesforce.com/platform/mcp/v1/platform/sobject-all
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: sobject-all-sandbox
     url: https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-all
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: data360-production
     url: https://api.salesforce.com/platform/mcp/v1/data/data360
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: data360-sandbox
     url: https://api.salesforce.com/platform/mcp/v1/data/sandbox/data360
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: headless-360-production
     url: https://api.salesforce.com/platform/mcp/v1/platform/headless-360
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: headless-360-sandbox
     url: https://api.salesforce.com/platform/mcp/v1/sandbox/platform/headless-360
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: tableau-next-production
     url: https://api.salesforce.com/platform/mcp/v1/analytics/tableau-next
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
   - id: tableau-next-sandbox
     url: https://api.salesforce.com/platform/mcp/v1/sandbox/analytics/tableau-next
     transport: streamable-http
     authentication:
-      - oauth-client
-      - speakeasy-application
+      - registered-agent
 provenance:
-  - source: speakeasy-catalogue
+  - source: catalogue-entry
     locator: https://github.com/speakeasy-api/aicp/tree/main/server/internal/mcpregistry/catalogue/entries/com.salesforce/hosted-mcp
     name: Salesforce hosted MCP catalogue entry
     classification: official
-    observed_at: "2026-12-14T05:52:20Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html
     name: Salesforce Hosted MCP Servers
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html
     name: Connecting an MCP Client
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html
     name: Create an External Client App
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/blogs/2026/05/connect-claude-with-salesforce-hosted-mcp-servers
     name: Connect Claude with Salesforce Hosted MCP Servers
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available
     name: Salesforce Hosted MCP Servers Are Now Generally Available
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html
     name: Create an External Client App
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/ai/automate-resume-processing/guide/aes-create-external-client-app.html
     name: Prerequisite 1 - Create and Configure an External Client App
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/activate-mcp-servers.html
     name: Activate MCP Servers
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html
     name: Standard MCP Servers Reference
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/products-supporting-mcp.html
     name: Products Supporting MCP
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/sobject-reads.html
     name: SObject Reads
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/sobject-mutations.html
     name: SObject Mutations
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/sobject-deletes.html
     name: SObject Deletes
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/sobject-all.html
     name: SObject All
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/postman.html
     name: Configure Postman
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/cursor.html
     name: Configure Cursor
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/connection-issues.html
     name: Server Connection Failures
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/log-into-org.html
     name: Log In to Your Org
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/analytics/sdk/guide/sdk-setup-settings.html
     name: Update Salesforce Settings for Tableau Next Embedding
     classification: official
-    observed_at: "2026-08-06T23:23:14Z"
-  - source: endpoint-observation
-    locator: https://api.salesforce.com/.well-known/oauth-protected-resource/platform/mcp/v1/platform/sobject-reads
-    name: Salesforce SObject Reads protected-resource metadata
-    classification: official
-    observed_at: "2026-09-30T21:25:35Z"
-  - source: endpoint-observation
-    locator: https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads
-    name: Salesforce SObject Reads production endpoint
-    classification: official
-    observed_at: "2026-09-30T21:25:35Z"
-  - source: repository-doctrine
-    locator: doctrine/speakeasy-setup.md
-    name: Speakeasy setup canonical section
-    classification: official
-    observed_at: "2026-09-30T21:25:35Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/setup-overview.html
     name: Set Up Your Org
     classification: official
-    observed_at: "2026-09-17T16:15:46Z"
-  - source: provider-documentation
-    locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html
-    name: Create an External Client App
-    classification: official
-    observed_at: "2026-09-17T16:15:46Z"
-  - source: provider-documentation
-    locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html
-    name: Salesforce Hosted MCP Servers
-    classification: official
-    observed_at: "2026-09-17T16:15:46Z"
-  - source: provider-documentation
-    locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html
-    name: Connecting an MCP Client
-    classification: official
-    observed_at: "2026-09-17T16:15:46Z"
-  - source: provider-documentation
-    locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html
-    name: Standard MCP Servers Reference
-    classification: official
-    observed_at: "2026-09-17T16:15:46Z"
-  - source: provider-documentation
-    locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/activate-mcp-servers.html
-    name: Activate MCP Servers
-    classification: official
-    observed_at: "2026-09-17T16:15:46Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/data360-mcp.html
     name: Data 360 MCP Server
     classification: official
-    observed_at: "2026-09-17T16:15:46Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/headless-360-mcp.html
     name: Headless 360 MCP Server (Beta)
     classification: official
-    observed_at: "2026-09-17T16:15:46Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
     locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/tableau-next.html
     name: Tableau Next
     classification: official
-    observed_at: "2026-09-17T16:15:46Z"
+    observed_at: "2026-12-18T03:17:10Z"
   - source: provider-documentation
-    locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/postman.html
-    name: Configure Postman
+    locator: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/server-urls.html
+    name: Find Your Server URL
     classification: official
-    observed_at: "2026-09-17T16:15:46Z"
-  - source: operator-instruction
-    locator: https://login.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000cNGXQA2
-    name: Speakeasy Salesforce application installation and mandatory support OAuth handoff
-    observed_at: "2026-09-17T16:15:46Z"
+    observed_at: "2026-12-18T03:17:10Z"
+  - source: endpoint-observation
+    locator: https://api.salesforce.com/.well-known/oauth-protected-resource/platform/mcp/v1/platform/sobject-reads
+    name: Salesforce production protected-resource metadata
+    classification: official
+    observed_at: "2026-12-18T03:31:00Z"
   - source: endpoint-observation
     locator: https://api.salesforce.com/.well-known/oauth-protected-resource/platform/mcp/v1/sandbox/platform/sobject-reads
-    name: Salesforce sandbox protected-resource metadata (issuer test.salesforce.com)
+    name: Salesforce sandbox protected-resource metadata
     classification: official
-    observed_at: "2026-09-30T21:25:35Z"
-  - source: endpoint-observation
-    locator: https://login.salesforce.com/.well-known/openid-configuration
-    name: Salesforce production OpenID configuration (registration endpoint, no CIMD)
+    observed_at: "2026-12-18T03:31:00Z"
+  - source: internal-documentation
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
     classification: official
-    observed_at: "2026-09-30T21:25:35Z"
-  - source: endpoint-observation
-    locator: https://login.salesforce.com/services/oauth2/register
-    name: Salesforce anonymous dynamic client registration (401 invalid_client)
-    classification: official
-    observed_at: "2026-09-30T21:25:35Z"
+    observed_at: "2026-12-18T03:11:39Z"

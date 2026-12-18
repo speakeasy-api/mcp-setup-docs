@@ -2,72 +2,66 @@
 
 ## Guided setup (recommended) {#guided-setup}
 
-Take the guesswork out of connecting Salesforce to your agents. Speakeasy guides you through the required configuration and helps you verify the connection, so you can get started with confidence.
+Take the guesswork out of connecting Salesforce to your agents. Speakeasy guides
+you through choosing the endpoint, registering the agent in Salesforce, saving
+its OAuth credentials, signing in, and testing the connection.
 
-In the MCP Catalog, find **Salesforce** and click **Add**. Select **User Identity** to start guided setup.
-
-## Manual setup in Speakeasy
-
-Follow these steps after [creating your own Salesforce app](external.md#create-your-own-salesforce-app) and [enabling your selected MCP server](external.md#enable-sobject-server). If you installed Speakeasy's Salesforce app instead, [contact Speakeasy support to finish OAuth](external.md#contact-speakeasy-support).
-
-### Add the server in Speakeasy {#add-server-in-speakeasy}
-
-1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
-2. Click **Add new** to open **Add MCP server**.
-3. Choose **From the catalog**.
-4. On the **MCP Catalog** page, enter `Salesforce` in **Search MCP servers...**.
-5. Open the **Salesforce** entry.
-6. Under **Select endpoints to include**, select only the URL recorded in [Enable the selected MCP server](external.md#enable-sobject-server). Clear every other endpoint so the project gets only the approved production or sandbox server.
-7. Keep or change the **Server name**, then click **Continue**.
-8. In **Add to Project**, select **User Identity**.
-9. Click **Add to Project**.
-10. If a **Guardrails** step appears, finish it or click **Skip for now**.
-11. When the server is added, click **View server**. If the result reads **Added, but disabled until identity is set up.**, click **Finish setup** instead.
-
-Automatic registration may leave the server **Disabled** until you finish setup in **Settings > Identity**. This is expected.
+1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
+   **MCP**, then click **Add new**.
+2. Choose **From the catalog**.
+3. On **MCP Catalog**, search for `Salesforce`, open the entry, and select
+   **Add**.
+4. Under **Select endpoints to include**, select only the URL recorded in
+   [Choose and enable an MCP server](external.md#enable-sobject-server). Clear
+   every other endpoint, then select **Continue**.
+5. Under **Identity**, select **User identity**.
+6. Select **Add to Project**. If the button says **Continue**, select it, then
+   select **Skip** on **Guardrails** to proceed without adding a guardrail.
+7. **Setup** opens automatically. Follow the Salesforce steps there to register
+   the agent, enter its Consumer Key and Consumer Secret, sign in, and test the
+   connection.
 
 <!-- screenshot: Salesforce catalog endpoint selector with only the approved production or sandbox URL selected -->
 
+### Add the server in Speakeasy {#add-server-in-speakeasy}
+
+The guided setup above is the supported catalog path. If you completed the
+Salesforce steps before opening Speakeasy, use the same path and confirm the
+selected endpoint, org type, agent registration, and credentials when **Setup**
+opens. Do not select more than one endpoint.
+
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open the server's **Settings** and find the **Identity** section.
+Guided setup saves the registered agent's Consumer Key and Consumer Secret. If
+that credential is missing or disabled:
 
-1. Confirm that **User Identity** is selected.
-2. Under **Choose an identity provider**, confirm the preselected provider is `https://login.salesforce.com` for a production URL or `https://test.salesforce.com` for a sandbox URL. A provider badged **Will be created** is expected. If a sandbox URL shows `https://login.salesforce.com`, open the picker (**Search identity providers…**) and choose `https://test.salesforce.com`.
-3. Under the provider, choose **Manual**. The dashboard preselects **Auto-Configure**, which fails for Salesforce. If an earlier Salesforce server already uses this app, **Existing client** is preselected instead: pick that client under **Client** and skip to step 7.
-4. Paste the [**Consumer Key**](external.md#copy-consumer-key) into **Client ID**.
-5. Leave **Client secret** empty.
-6. Open **Advanced** and enter this value in **Scope**. Do not leave it blank.
+1. Open the server's **Settings > Sign-in > Credentials**.
+2. Keep the matching enabled credential. If the match is disabled, select
+   **Turn on**. Select **Add credential** only when a new credential is needed.
+3. Choose **Each person's own account**.
+4. Choose **New from scratch**.
+5. Confirm the authorization server is `https://login.salesforce.com` for a
+   production endpoint or `https://test.salesforce.com` for a sandbox endpoint.
+   If the org blocks the standard login host, use the target org's My Domain.
+6. Paste the [**Consumer Key**](external.md#copy-agent-credentials) into
+   **Client ID**.
+7. Paste the [**Consumer Secret**](external.md#copy-agent-credentials) into
+   **Client secret**.
+8. Confirm the callback shown by Speakeasy matches the **Redirect URL** entered
+   during [agent registration](external.md#register-agent).
+9. Enter `mcp_api refresh_token` as the OAuth scopes, then finish adding the
+   credential.
 
-   ```
-   mcp_api refresh_token
-   ```
+If setup is complete but the server remains disabled, open **Settings > General
+> Availability**, choose **Enabled**, select **Save**, then select **Continue**
+if prompted.
 
-7. Click **Save**. If asked to confirm, click **Save changes**.
+Before the first authorization, sign out of other Salesforce orgs in your
+default browser, sign in only to the target org, and leave that session open.
+Each person signs in when first prompted, and their Salesforce permissions
+govern the session.
 
-If a sandbox URL offers no `https://test.salesforce.com` provider, create one, then return to step 7:
+<!-- screenshot: Sign-in > Credentials showing the configured Salesforce credential, with both values redacted -->
 
-1. Open the picker and click **Create a custom identity provider**. This opens **Remote Identity Providers**.
-2. Click **New Remote Identity Provider**.
-3. Enter `https://test.salesforce.com` in **Issuer URL**.
-4. Click **Discover** and keep the derived **Slug**.
-5. Click **Create**.
-6. On the new provider, click **Add Client**.
-7. Set **Client Type** to **Manual**.
-8. Paste the **Consumer Key** into **Client ID** and leave **Client Secret (optional)** empty.
-9. Enter `mcp_api,refresh_token` in **Scope (override)**.
-10. Confirm the displayed **Redirect URI** matches the **Callback URL** you [entered in Salesforce](external.md#configure-oauth-settings).
-11. Click **Create**.
-12. Return to the server's **Settings > Identity** and select that provider.
-13. Choose **Existing client** and pick the new client under **Client**.
-
-Turn the server on:
-
-1. In **Settings > Danger Zone > Server Availability**, turn on **Enable MCP server**.
-2. Confirm it shows **Enabled**.
-
-When a person first uses the server, Salesforce asks them to sign in and allow access. If sign-in fails right after you created the app, wait out Salesforce's 30-minute activation window before retrying. Do not change the OAuth settings.
-
-<!-- screenshot: Settings > Identity with User Identity selected, the Salesforce provider, Manual, and Advanced > Scope filled; redact the Client ID -->
-
-This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [Salesforce's MCP documentation](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html).
+This guide covers setup only. For anything beyond it — billing, tool behavior,
+limits — see [Salesforce's MCP documentation](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html).
