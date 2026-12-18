@@ -92,8 +92,8 @@ The first time each person uses the server, ThoughtSpot opens in their browser f
 
 After signing in through guided or manual setup, verify that the connection uses the intended ThoughtSpot instance:
 
-1. In the assistant, ask it to search for a worksheet or model that you know exists in the intended instance and return matching names. Tell it not to create or modify anything. This uses ThoughtSpot's read-only object search.
-2. Confirm that the expected worksheet or model appears in the response.
-3. If it does not appear, confirm the instance URL used during OAuth, reconnect the credential, and repeat the same search.
+1. In the assistant, ask it to list the available ThoughtSpot data models without creating or changing anything. This reads the data models your account can access and works with both the baseline and Spotter 3 server versions.
+2. Confirm that a model you know exists in the intended instance appears in the response.
+3. If it does not appear, confirm the instance URL used during OAuth, reconnect the credential, and repeat the same list request.
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [ThoughtSpot's MCP documentation](https://developers.thoughtspot.com/docs/mcp-integration).
