@@ -84,7 +84,9 @@ jobs:
           # Read between immutable commits (the base CI ran against and the
           # head it checked), not from the live PR, so the list describes
           # exactly the commit approved and merged below. The PR's own count
-          # must agree, which also refuses if main moved since CI.
+          # must agree, which also refuses if main moved since CI. The compare
+          # API returns at most 300 files, so a list that size may be cut short
+          # and is left for a human.
           base_sha="$(jq -r '.[0].base.sha' <<<"$RUN_PRS")"
           files="$(gh api "repos/${GH_REPO}/compare/${base_sha}...${HEAD_SHA}?per_page=100" \
             --paginate --jq '.files[]?' | jq -s .)"
@@ -95,7 +97,7 @@ jobs:
               ((.filename | generated) and ((.previous_filename // "go/index_gen.go") | generated))
               or (.filename == "go/published_server_refs.txt" and .status == "modified" and .deletions == 0);
             if length == 0 then "it changes no files"
-            elif length != $expected or length >= 3000 then "its file list is incomplete (\(length) of \($expected))"
+            elif length != $expected or length >= 300 then "its file list is incomplete (\(length) of \($expected))"
             elif all(.[]; ok) | not then
               "it changes files outside the generated tree: " + ([.[] | select(ok | not) | .filename] | join(", "))
             else "" end' <<<"$files")"
