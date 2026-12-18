@@ -442,7 +442,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
-			{ID: "hosted", URL: "https://calendarmcp.googleapis.com/mcp/v1", Transport: "streamable-http", Tenanted: false},
+			{ID: "hosted", URL: "https://calendarmcp.googleapis.com/mcp/v1self", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
@@ -465,12 +465,12 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 	"google-docs": {
 		Slug:               "google-docs",
 		Title:              "Google Docs",
-		Summary:            "Read and update Google Docs through Google's hosted Docs MCP server.",
+		Summary:            "Read and update Google Docs through Google's self-mode MCP endpoint; actions that require interactive approval, including some shared-document edits, remain unavailable.",
 		SpeakeasyAddServer: "custom-remote",
 		SetupRequired:      true,
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
-			{ID: "hosted", URL: "https://docsmcp.googleapis.com/mcp/v1", Transport: "streamable-http", Tenanted: false},
+			{ID: "hosted", URL: "https://docsmcp.googleapis.com/mcp/v1self", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
@@ -1225,7 +1225,7 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://bigquery.googleapis.com/mcp": {
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
-	"https://calendarmcp.googleapis.com/mcp/v1": {
+	"https://calendarmcp.googleapis.com/mcp/v1self": {
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
 	"https://catalog.speakeasy.com/drive/mcp": {
@@ -1249,7 +1249,7 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://docs.x.com/mcp": {
 		{Guide: "x-docs", Remote: "docs"},
 	},
-	"https://docsmcp.googleapis.com/mcp/v1": {
+	"https://docsmcp.googleapis.com/mcp/v1self": {
 		{Guide: "google-docs", Remote: "hosted"},
 	},
 	"https://drivemcp.googleapis.com/mcp/v1self": {
@@ -1746,14 +1746,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Configure the Calendar MCP server": {
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
-	"Configure the Docs MCP server": {
-		{Guide: "google-docs", Remote: "hosted"},
-	},
 	"Configure the Drive MCP server": {
 		{Guide: "google-drive", Remote: "hosted"},
 	},
 	"Configure the Gmail MCP server": {
 		{Guide: "speakeasy-gmail", Remote: "hosted"},
+	},
+	"Configure the Google Docs MCP server": {
+		{Guide: "google-docs", Remote: "hosted"},
 	},
 	"Configure the Google Sheets MCP server": {
 		{Guide: "google-sheets", Remote: "hosted"},
@@ -2161,7 +2161,13 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Google Auth platform audience settings": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 	},
-	"Google Calendar MCP protected-resource metadata": {
+	"Google Calendar API release notes": {
+		{Guide: "google-calendar", Remote: "hosted"},
+	},
+	"Google Calendar MCP self-mode endpoint": {
+		{Guide: "google-calendar", Remote: "hosted"},
+	},
+	"Google Calendar MCP self-mode protected-resource metadata": {
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
 	"Google Calendar catalog lookup": {
@@ -2178,7 +2184,13 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Google Compute Engine": {
 		{Guide: "google-compute-engine", Remote: "hosted"},
 	},
-	"Google Docs MCP protected-resource metadata": {
+	"Google Docs MCP reference": {
+		{Guide: "google-docs", Remote: "hosted"},
+	},
+	"Google Docs MCP self-mode endpoint": {
+		{Guide: "google-docs", Remote: "hosted"},
+	},
+	"Google Docs MCP self-mode protected-resource metadata": {
 		{Guide: "google-docs", Remote: "hosted"},
 	},
 	"Google Docs catalog lookup": {
@@ -2236,8 +2248,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Google Workspace Developer Preview Program": {
-		{Guide: "google-calendar", Remote: "hosted"},
-		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 	},
 	"Google Workspace developer release notes": {
@@ -2279,7 +2289,6 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Grant an IAM role by using the Google Cloud console": {
 		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
-		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
@@ -2318,6 +2327,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"HackerRank catalogue setup wizard": {
 		{Guide: "hackerrank", Remote: "hosted"},
+	},
+	"Handle user approvals with MCP form elicitation": {
+		{Guide: "google-docs", Remote: "hosted"},
 	},
 	"Handle user approvals with form elicitation": {
 		{Guide: "google-sheets", Remote: "hosted"},
@@ -3338,6 +3350,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Supported products": {
 		{Guide: "google-big-query", Remote: "hosted"},
+		{Guide: "google-calendar", Remote: "hosted"},
 		{Guide: "google-compute-engine", Remote: "hosted"},
 		{Guide: "google-drive", Remote: "hosted"},
 	},

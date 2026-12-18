@@ -4,52 +4,24 @@ setup_version: 1
 
 # Google Calendar setup
 
-The Calendar MCP server is in the Google Workspace Developer Preview Program. Use a Google Workspace account that can be added to Google Groups and a Google Cloud project that your organization can register in the program. Under the Developer Preview Program Terms, each connecting user must belong to the applicant's domain or company unless Google permits otherwise. You need permission to enable services, grant project roles, configure **Google Auth Platform**, and create OAuth credentials. Enabling services requires `serviceusage.services.enable`, normally provided by **Service Usage Admin** or **Owner**. Google's IAM procedure uses **Project IAM Admin** for granting project roles. Each connecting user must have `mcp.tools.call` on the project and access to the calendars and events they will use. **MCP Tool User** (`roles/mcp.toolUser`) is the normal predefined grant, but another predefined or custom role is sufficient if it contains `mcp.tools.call`. If Calendar is **Restricted** or the new app requires approval, you also need a Google Workspace administrator with the **Service Settings** privilege.
+The Calendar MCP server is generally available. Use a Google Cloud project whose administrator can enable services, configure **Google Auth Platform**, and create OAuth credentials. Enabling services requires `serviceusage.services.enable`, normally provided by **Service Usage Admin** or **Owner**. Each connecting user needs access to the calendars and events they will use. If Calendar is **Restricted** or the new app requires approval, you also need a Google Workspace administrator with the **Service Settings** privilege.
 
-Before you begin, have the application or security owner configure prompt and response screening for malicious content or prompt injection. If the organization does not use Google Model Armor, document the alternative screening and the accepted risk. You will open the Google Cloud console after Google confirms project registration.
-
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-1. Open [developers.google.com/workspace/preview](https://developers.google.com/workspace/preview).
-2. Review the **Developer Preview Program Terms** with the application or security owner.
-3. Click **Apply to join the Developer Preview Program**.
-4. In the current application form, enter the requested Google Workspace account and Google Cloud project information.
-5. Agree to the terms only with organizational approval.
-6. Submit the form with the visible or equivalent submission control. Google verifies the Workspace account, adds it to the program group, and then registers the Cloud project; no post-submission Google Groups acceptance action is documented.
-7. Wait for the final project-registration confirmation at the submitted email address. Google says this should complete within a couple of days.
-8. After confirmation, open the [Google Cloud console](https://console.cloud.google.com/) and sign in.
-9. In the toolbar resource selector, select the registered project.
-
-Keep that project selected throughout the Google Cloud steps.
-
-<!-- screenshot: the program page with Calendar MCP server listed under Latest features -->
+Before you begin, have the application or security owner configure prompt and response screening for malicious content or prompt injection. If the organization does not use Google Model Armor, document the alternative screening and the accepted risk.
 
 ### Enable the Google Calendar APIs {#enable-google-calendar-apis}
 
-1. Open **APIs & Services** > **API Library**.
-2. In **Search for APIs & Services**, search for `Google Calendar API`.
-3. Open **Google Calendar API**.
-4. Click **Enable**. If the API is already enabled, continue.
-5. Reopen **APIs & Services** > **API Library**.
-6. In **Search for APIs & Services**, search for `Calendar MCP API`.
-7. Open **Calendar MCP API**.
-8. Click **Enable**. If the API is already enabled, continue.
-9. Open [console.cloud.google.com/iam-admin/iam](https://console.cloud.google.com/iam-admin/iam) for the project's **IAM** page.
+1. Open the [Google Cloud console](https://console.cloud.google.com/) and sign in.
+2. In the toolbar resource selector, select the project and keep it selected throughout the Google Cloud steps.
+3. Open **APIs & Services** > **API Library**.
+4. In **Search for APIs & Services**, search for `Google Calendar API`.
+5. Open **Google Calendar API**.
+6. Click **Enable**. If the API is already enabled, continue.
+7. Reopen **APIs & Services** > **API Library**.
+8. In **Search for APIs & Services**, search for `Calendar MCP API`.
+9. Open **Calendar MCP API**.
+10. Click **Enable**. If the API is already enabled, continue.
 
 <!-- screenshot: Calendar MCP API showing its enabled state -->
-
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-1. On the project's **IAM** page, confirm that the same project is selected.
-2. Click **Grant access**.
-3. In **New principals**, enter a connecting user's Google Account email.
-4. Click **Select a role**.
-5. Search for `MCP Tool User`.
-6. Select **MCP Tool User**.
-7. Click **Save**.
-8. Repeat these steps for each connecting user.
-
-<!-- screenshot: Grant access with a non-sensitive test principal and the role visible -->
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
@@ -82,7 +54,7 @@ Obtain approval from the application or security owner before accepting the user
 18. Click **Update**.
 19. Click **Save**.
 
-If you selected **External** and the app is in **Testing**, add each eligible connecting account. Do not add a user outside the Developer Preview applicant's domain or company unless Google has permitted that access:
+If you selected **External** and the app is in **Testing**, add each connecting account:
 
 1. Open **Audience**.
 2. Under **Test users**, click **Add users**.
