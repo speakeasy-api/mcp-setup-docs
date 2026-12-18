@@ -2,7 +2,7 @@
 schema_version: 1
 slug: google-docs
 title: Google Docs
-summary: Read and update Google Docs through Google's hosted Docs MCP server.
+summary: Read and update Google Docs through Google's self-mode MCP endpoint; actions that require interactive approval, including some shared-document edits, remain unavailable.
 speakeasy_add_server: custom-remote
 credential_setup:
   options:
@@ -22,22 +22,22 @@ credential_setup:
             - external.md#create-oauth-client
             - external.md#copy-client-credentials
   requirements:
-    - id: developer-preview
-      description: Google has registered the Google Cloud project in the Google Workspace Developer Preview Program, which the Docs MCP server requires
     - id: google-cloud-project
-      description: A Google Cloud project that will own the Google Docs API, Google Docs MCP API, and OAuth client
+      description: A Google Cloud project that will own the Google Docs API, Docs MCP API, and OAuth client
     - id: google-cloud-administrator
-      description: An administrator who can enable services, configure Google Auth platform, and create OAuth credentials; Service Usage Admin provides the service enablement permission
-    - id: mcp-tool-access
-      description: MCP Tool User on the Google Cloud project for connecting users, plus access to the Google Docs resources they will use
+      description: An administrator who can enable services, configure Google Auth platform, and create OAuth credentials; Service Usage Admin provides the required service enablement permissions
+    - id: connecting-user-access
+      description: Each connecting user can access the intended Google Docs and authorize the configured OAuth scopes
     - id: workspace-api-access
       description: When organizational API controls restrict high-risk Drive and Docs scopes or unconfigured apps, a Google Workspace Service Settings administrator who can allow the OAuth client
+    - id: prompt-injection-screening
+      description: An application or security owner has configured prompt and response screening for malicious content or prompt injection
 documentation:
   external: external.md
   speakeasy: speakeasy.md
 remotes:
   - id: hosted
-    url: https://docsmcp.googleapis.com/mcp/v1
+    url: https://docsmcp.googleapis.com/mcp/v1self
     transport: streamable-http
     tenanted: false
     authentication:
@@ -45,14 +45,29 @@ remotes:
     provenance:
       - source: provider-documentation
         locator: https://developers.google.com/workspace/docs/api/guides/configure-mcp-server
-        name: Configure the Docs MCP server
+        name: Configure the Google Docs MCP server
         classification: official
-        observed_at: "2026-09-30T21:25:45Z"
+        observed_at: "2026-12-18T03:24:20Z"
+      - source: provider-documentation
+        locator: https://developers.google.com/workspace/guides/mcp-elicitation
+        name: Handle user approvals with MCP form elicitation
+        classification: official
+        observed_at: "2026-12-18T04:51:33Z"
+      - source: provider-documentation
+        locator: https://developers.google.com/workspace/docs/api/reference/mcp
+        name: Google Docs MCP reference
+        classification: official
+        observed_at: "2026-12-18T04:51:33Z"
       - source: endpoint-observation
-        locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
-        name: Google Docs MCP protected-resource metadata
+        locator: https://docsmcp.googleapis.com/mcp/v1self
+        name: Google Docs MCP self-mode endpoint
         classification: official
-        observed_at: "2026-09-30T21:25:45Z"
+        observed_at: "2026-12-18T04:51:33Z"
+      - source: endpoint-observation
+        locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+        name: Google Docs MCP self-mode protected-resource metadata
+        classification: official
+        observed_at: "2026-12-18T04:51:33Z"
 provenance:
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549257#agentic-client
@@ -60,75 +75,75 @@ provenance:
     classification: official
     observed_at: "2026-12-10T18:21:24Z"
   - source: provider-documentation
-    locator: https://developers.google.com/workspace/preview
-    name: Google Workspace Developer Preview Program
-    classification: official
-    observed_at: "2026-09-30T21:25:45Z"
-  - source: provider-documentation
-    locator: https://docs.cloud.google.com/iam/docs/grant-role-console
-    name: Grant an IAM role by using the Google Cloud console
-    classification: official
-    observed_at: "2026-09-30T21:25:45Z"
-  - source: provider-documentation
     locator: https://developers.google.com/workspace/docs/api/guides/configure-mcp-server
-    name: Configure the Docs MCP server
+    name: Configure the Google Docs MCP server
     classification: official
-    observed_at: "2026-09-30T21:25:45Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-mcp-servers
     name: Configure the Google Workspace MCP servers
     classification: official
-    observed_at: "2026-09-30T21:25:45Z"
+    observed_at: "2026-12-18T03:24:20Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/mcp-elicitation
+    name: Handle user approvals with MCP form elicitation
+    classification: official
+    observed_at: "2026-12-18T04:51:33Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/docs/api/reference/mcp
+    name: Google Docs MCP reference
+    classification: official
+    observed_at: "2026-12-18T04:51:33Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-oauth-consent
     name: Configure the OAuth consent screen and choose scopes
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/create-credentials
     name: Create access credentials
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/enable-apis
     name: Enable Google Workspace APIs
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/docs/api/auth
     name: Choose Google Docs API scopes
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-mcp-security
     name: Configure security for Google Workspace MCP servers
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers
     name: Set up authentication to Google and Google Cloud MCP servers
     classification: official
-    observed_at: "2026-09-30T21:25:45Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/service-usage/docs/enable-disable
     name: Enable and disable services
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://support.google.com/a/answer/7281227?hl=en
     name: Control which apps access Google Workspace data
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549945
     name: Manage App Audience
     classification: official
-    observed_at: "2026-08-29T15:13:21Z"
+    observed_at: "2026-12-18T03:24:20Z"
   - source: endpoint-observation
-    locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
-    name: Google Docs MCP protected-resource metadata
+    locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+    name: Google Docs MCP self-mode protected-resource metadata
     classification: official
-    observed_at: "2026-09-30T21:25:45Z"
+    observed_at: "2026-12-18T04:51:33Z"
   - source: endpoint-observation
     locator: https://accounts.google.com/.well-known/oauth-authorization-server
     name: Google authorization-server metadata
