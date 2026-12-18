@@ -31,7 +31,7 @@ Open **Settings > Sign-in > Credentials**. Keep an enabled credential that match
    https://www.googleapis.com/auth/drive.readonly
    ```
 
-   Do not leave **Scopes** blank. A broader scope request can fail because the Google consent screen grants only read-only Drive access.
+   This default enables only the server's search and read tools. Creating or copying files requires `https://www.googleapis.com/auth/drive.file`. Updating, sharing, or trashing arbitrary files requires the broader `https://www.googleapis.com/auth/drive` scope. Append an approved write scope here, separated by a space, only after adding the same scope under Google Auth platform **Data Access**. Speakeasy requests the scopes configured here every time, so signing in again by itself does not fix a missing write permission. Do not leave **Scopes** blank.
 
 8. Click **Add credential**.
 

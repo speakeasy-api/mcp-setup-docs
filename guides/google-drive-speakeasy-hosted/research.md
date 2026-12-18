@@ -13,14 +13,18 @@ researched_at: 2026-12-17T23:25:35Z
 - **Server:** Speakeasy's hosted Google Drive MCP server, catalogue key `com.speakeasy/google-drive`. It searches and reads Google Drive files. It is distinct from Google's Developer Preview MCP server at `https://drivemcp.googleapis.com/mcp/v1`, which the `google-drive` guide documents.
 - **Authentication:** delegated Google OAuth 2.0 with a manually registered Web application client. Each person signs in with their own Google account, so Drive sharing and Google Workspace policy continue to determine the files they can access.
 - **Google API:** enable the Google Drive API (`drive.googleapis.com`) in the project that owns the OAuth client.
-- **OAuth scope:** `https://www.googleapis.com/auth/drive.readonly`. Google classifies this as a restricted scope. It permits viewing and downloading Drive files and matches the hosted server's documented search-and-read behavior.
+- **OAuth scopes:**
+  - `https://www.googleapis.com/auth/drive.readonly` is the default. Google classifies it as restricted. It permits viewing and downloading Drive files and covers the hosted server's search and read tools.
+  - `https://www.googleapis.com/auth/drive.file` is required for tools that create or copy files. It grants access only to files the app creates or that a user shares with the app.
+  - `https://www.googleapis.com/auth/drive` is required for tools that update, share, or trash arbitrary files the person can access. Google classifies this broad all-files scope as restricted.
+  - The scope configured in Speakeasy is requested on every authorization. Signing in again cannot grant a missing write permission until an administrator adds the corresponding scope to both the Google consent screen and the Speakeasy credential.
 - **Audience:** choose **Internal** for people in the Google Cloud project's organization, or **External** for other Google accounts. An External app in **Testing** supports at most 100 test users. For scopes beyond basic identity, Testing authorizations generally expire after seven days.
 - **Restricted-scope review:** Google may require verification and a security assessment before an External app using restricted scopes is placed in production. Internal-only apps do not require Google's external-app review.
 - GRW-662 states that `catalog.speakeasy.com` is reachable only on Speakeasy's network. Failure to resolve it from a public network is therefore not evidence that the endpoint is unavailable.
 
 ## Credential flow
 
-A Google Cloud administrator enables the Drive API, configures the Google Auth platform, adds the read-only Drive scope, and creates an OAuth 2.0 **Web application** client.
+A Google Cloud administrator enables the Drive API, configures the Google Auth platform, adds the read-only Drive scope, and creates an OAuth 2.0 **Web application** client. This default enables search and read only. If the organization approves write tools, the administrator also adds `drive.file` for create/copy or the broader `drive` scope for updating, sharing, or trashing arbitrary files.
 
 Google generates:
 
@@ -46,7 +50,7 @@ Open **Menu > Google Auth platform > Branding**. If **Google Auth platform not c
 
 For an External app in Testing, open **Audience > Test users**, click **Add users**, add every Google account that will test the connection, and click **Save**.
 
-Open **Data Access**, click **Add or Remove Scopes**, and add `https://www.googleapis.com/auth/drive.readonly`; use **Manually add scopes** if it is not listed. Click **Update**, then **Save**. The scope is restricted, so the application and security owners must decide whether to keep the app Internal or Testing, or complete Google's production verification requirements.
+Open **Data Access**, click **Add or Remove Scopes**, and add `https://www.googleapis.com/auth/drive.readonly`; use **Manually add scopes** if it is not listed. This default enables search and read only. If the application and security owners approve write tools, also add `https://www.googleapis.com/auth/drive.file` for create/copy, or `https://www.googleapis.com/auth/drive` for updating, sharing, or trashing arbitrary files. Click **Update**, then **Save**. The `drive.readonly` and `drive` scopes are restricted, so the owners must decide whether to keep the app Internal or Testing, or complete Google's production verification requirements.
 
 ### Create the OAuth client {#create-oauth-client}
 
@@ -66,7 +70,7 @@ Use the canonical catalogue and manual OAuth flow from `doctrine/speakeasy-setup
 - Choose **User identity** when it is offered.
 - Create or enable a credential for `https://accounts.google.com`, with **Each person's own account** and manual client registration.
 - Enter the Google client ID and client secret.
-- Enter `https://www.googleapis.com/auth/drive.readonly` under **Scopes**. Do not leave it blank; requesting broader scopes than the consent screen grants can make sign-in fail.
+- Enter `https://www.googleapis.com/auth/drive.readonly` under **Scopes** for read-only access. If approved write tools are needed, append the matching `drive.file` or `drive` scope configured on the Google consent screen. Do not leave the field blank.
 - Enable the server under **Settings > General > Availability** if it remains disabled.
 - At first connection, have each person complete Google's browser authorization with an account that can access the intended files.
 
@@ -74,13 +78,13 @@ Use the canonical catalogue and manual OAuth flow from `doctrine/speakeasy-setup
 
 - The endpoint was not reachable from the research environment. GRW-662 explains that it is available only on Speakeasy's network, so no endpoint-health conclusion was drawn and its OAuth challenge could not be observed in this run.
 - The catalogue entry does not publish a tool inventory. The guide therefore tells readers to choose a search or read tool from the runtime list instead of inventing a tool name.
-- The read-only Drive scope follows Google's scope reference and the catalogue entry's search/read-only capability. The hosted server's private implementation is not a public evidence source.
+- The read-only default and optional write-scope mapping were confirmed against the hosted server during PR #340 review. The hosted server's private implementation is not otherwise a public evidence source.
 
 ## Operator decisions
 
 - Use `google-drive-speakeasy-hosted` rather than `google-drive`: the existing slug documents Google's different MCP server and endpoint.
 - Use a manual Google OAuth client and delegated user identity so each person's existing Drive permissions remain the authorization boundary.
-- Request only `drive.readonly`, the least-privilege Google scope that supports searching and reading across files available to the user.
+- Default to `drive.readonly`, the least-privilege Google scope that supports searching and reading across files available to the user. Administrators explicitly opt into `drive.file` or `drive` only when approved write tools are required.
 
 ## Provenance
 
@@ -96,4 +100,5 @@ Use the canonical catalogue and manual OAuth flow from `doctrine/speakeasy-setup
 - `https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification` — observed 2026-12-17; restricted-scope verification and security assessment.
 - `https://accounts.google.com/.well-known/openid-configuration` — observed 2026-12-17; Google authorization-server discovery.
 - GRW-662 — observed 2026-12-17; sanitized ticket source establishing that the hosted endpoint is available only on Speakeasy's network and is distinct from the provider's own MCP server.
+- PR #340 hosted-server validation — observed 2026-12-18; confirmed Google as issuer, `drive.readonly` for search/read, `drive.file` for create/copy, and `drive` for arbitrary update/share/trash operations.
 - `doctrine/speakeasy-setup.md` — observed 2026-12-17; current catalogue and manual OAuth setup flow.

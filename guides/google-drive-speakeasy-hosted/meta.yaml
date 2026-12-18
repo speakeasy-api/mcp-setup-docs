@@ -3,6 +3,8 @@ schema_version: 1
 slug: google-drive-speakeasy-hosted
 title: Google Drive (Speakeasy-hosted)
 summary: Connect Speakeasy's hosted Google Drive MCP server to search and read files through each person's Google account.
+aliases:
+  - com.speakeasy/google-drive
 speakeasy_add_server: catalog
 credential_setup:
   options:

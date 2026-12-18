@@ -48,10 +48,13 @@ Add the read-only Drive scope:
 1. Open **Data Access**.
 2. Click **Add or Remove Scopes**.
 3. Select `https://www.googleapis.com/auth/drive.readonly`. If it is not listed, use **Manually add scopes**.
-4. Click **Update**.
-5. Click **Save**.
+4. For read-only access, continue with only that scope. If the application and security owners approve write tools, also select:
+   - `https://www.googleapis.com/auth/drive.file` to create or copy files. This limits access to files the app creates or that a user shares with the app.
+   - `https://www.googleapis.com/auth/drive` to update, share, or trash arbitrary files the person can access. This is a broad, restricted scope.
+5. Click **Update**.
+6. Click **Save**.
 
-The scope lets the hosted server search and read the files each person can already access; it does not bypass Drive sharing or Workspace policy.
+The default `drive.readonly` scope lets the hosted server search and read the files each person can already access; it does not authorize the server's write tools or bypass Drive sharing and Workspace policy.
 
 <!-- screenshot: Data Access with drive.readonly selected and user information excluded -->
 
