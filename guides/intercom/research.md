@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: intercom
-researched_at: 2026-12-17T01:53:31Z
+researched_at: 2026-12-18T03:32:51Z
 ---
 
 # Intercom — Research Dossier
@@ -23,7 +23,7 @@ Source ruling for this revision: Intercom's public MCP guide is authoritative fo
 
 Speakeasy discovers the regional authorization server from the selected MCP endpoint and dynamically registers an OAuth client. The reader does not create an Intercom Developer Hub app and does not paste a client ID or client secret.
 
-Each person connects their own Intercom account in the browser. Their existing workspace access limits the tools and data available through the server.
+Each person connects their own Intercom account in the browser. On Intercom's MCP consent page, they verify that **Redirects to** belongs to Speakeasy before they continue to Intercom's authorization screen. Their existing workspace access limits the tools and data available through the server; in particular, the authorizing teammate's conversation access limits conversation operations.
 
 ## Console walkthrough
 
@@ -45,7 +45,7 @@ Per-guide values:
 - EU add-server path: **Hosted remotely** with `https://mcp.eu.intercom.com/mcp`, which is not in the published catalogue entry.
 - Identity: **User Identity** with one credential per person.
 - Registration: **Dynamic Client Registration (DCR)**. Discovery is complete for both endpoints; there is no client ID or secret to paste.
-- Authorization: each person signs in to the intended Intercom workspace and approves access in the browser.
+- Authorization: each person signs in to the intended Intercom workspace, verifies the **Redirects to** address on Intercom's MCP consent page, and approves access in the browser.
 - Further reading: `https://developers.intercom.com/docs/guides/mcp`.
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
@@ -65,8 +65,12 @@ Reuse an enabled matching Intercom credential when available. Otherwise add an *
 
 Sources drawn from:
 
-- `https://developers.intercom.com/docs/guides/mcp` ("Model Context Protocol (MCP)") — observed `2026-12-17T01:53:31Z`. Backs the US and EU endpoints, Australian exclusion, Streamable HTTP, OAuth, and DCR support.
-- `https://www.intercom.com/help/en/articles/6124430-regional-data-hosting` ("Regional Data Hosting") — observed `2026-07-29T15:06:51Z`. Backs workspace-host mapping and wrong-region sign-in recovery.
-- `https://app.intercom.com/admins/sign_in` — observed `2026-07-29T15:06:51Z`. Backs the current region-selector labels.
-- `https://mcp.intercom.com/mcp` and `https://mcp.eu.intercom.com/mcp`, their path-specific protected-resource metadata, and their authorization-server metadata — observed `2026-12-17T01:53:31Z`. Both `mise run catalogue:discover` probes completed with `authSetup=dcr`, `supportsDcr=true`, and no CIMD support.
-- `doctrine/speakeasy-setup.md` — observed `2026-12-17T01:53:31Z`. Backs the canonical Speakeasy flow and labels.
+- `https://developers.intercom.com/docs/guides/mcp` ("Model Context Protocol (MCP)") — observed `2026-12-18T03:32:51Z`. Backs the US and EU endpoints, Australian exclusion, Streamable HTTP, OAuth and DCR support and the browser consent sequence.
+- `https://developers.intercom.com/docs/build-an-integration/getting-started` ("Set up a Workspace") — observed `2026-12-18T03:32:51Z`. Confirms that Developer Hub app creation is the generic integration path; the hosted MCP flow does not require the reader to create an app.
+- `https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes` ("OAuth Scopes") — observed `2026-12-18T03:32:51Z`. Backs scope-based access and the additional limit imposed by the authorizing teammate's conversation access.
+- `https://developers.intercom.com/docs/build-an-integration/learn-more/authentication` ("Authentication") — observed `2026-12-18T03:32:51Z`. Confirms OAuth for public integrations and access tokens for private workspace access.
+- `https://developers.intercom.com/llms.txt` ("Intercom developer documentation index") — observed `2026-12-18T03:32:51Z`. Was searched to confirm the current integration, authentication, OAuth scope, and MCP documentation set.
+- `https://www.intercom.com/help/en/articles/6124430-regional-data-hosting` ("Regional Data Hosting") — observed `2026-12-18T03:32:51Z`. Backs workspace-host mapping, wrong-region sign-in recovery, the regional MCP endpoints, and the Australian exclusion.
+- `https://app.intercom.com/admins/sign_in` — observed `2026-12-18T03:32:51Z`. Backs the current region-selector labels.
+- `https://mcp.intercom.com/mcp` and `https://mcp.eu.intercom.com/mcp`, their path-specific protected-resource metadata, and their authorization-server metadata — observed `2026-12-18T03:32:51Z`. Both probes completed with DCR advertised and no CIMD support.
+- `doctrine/speakeasy-setup.md` — observed `2026-12-18T03:32:51Z`. Backs the canonical Speakeasy flow and labels.
