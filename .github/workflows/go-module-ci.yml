@@ -30,9 +30,21 @@ jobs:
             go/go.mod
             go/internal/gen/go.sum
 
+      # Regenerate into a clean output tree, so a file the generator would not
+      # write shows up as drift instead of riding along. The refs manifest is
+      # append-only generator state: on PRs, rebuild it from the base branch's
+      # copy so a PR can only add the refs the generator adds.
       - name: Regenerate publishable tree
-        working-directory: go/internal/gen
-        run: go run .
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_REF" ]; then
+            git fetch --depth=1 origin "$BASE_REF"
+            git show FETCH_HEAD:go/published_server_refs.txt > go/published_server_refs.txt
+          fi
+          rm -rf go/generated go/index_gen.go
+          (cd go/internal/gen && go run .)
 
       - name: Fail on generated drift
         run: |

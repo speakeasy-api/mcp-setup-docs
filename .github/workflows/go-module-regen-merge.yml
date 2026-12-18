@@ -1,0 +1,153 @@
+name: Go module regen merge
+
+# Approves and merges the machine-owned regen PR once Go module CI passes on its
+# exact head, so a reviewed guide reaches a release without a second human click.
+#
+# This is safe without a human review because the PR can only carry generator
+# output. Go module CI regenerates go/ into a clean output tree from the guides,
+# schema and generator on the PR's merge result, rebuilds the append-only refs
+# manifest from the base branch's copy, and fails on any difference. So what
+# merges is exactly what the reviewed sources on main produce. The guard below
+# refuses anything else (a different author or branch, a fork, a draft, any file
+# outside the generated paths, an incomplete file list, or a head that moved
+# after CI) and leaves it for a human. It never checks out or runs PR code.
+#
+# main requires one approval and has no bypass actors. This workflow approves
+# with GITHUB_TOKEN (github-actions[bot]) only after the guard passes, pinned to
+# the head CI checked, then merges as gram-bot. gram-bot can't approve its own
+# PRs, so nothing else it opens (factory guide PRs included) merges unreviewed.
+on:
+  workflow_run:
+    workflows: [Go module CI]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_branch == 'chore/go-module-regen' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    # On the job, not the workflow, so unrelated CI completions can't take the
+    # pending slot from an eligible run.
+    concurrency:
+      group: go-module-regen-merge
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check the regen PR
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_PRS: ${{ toJSON(github.event.workflow_run.pull_requests) }}
+          BRANCH: chore/go-module-regen
+        run: |
+          set -euo pipefail
+          prs="$(gh pr list --head "$BRANCH" --base main --state open \
+            --json number,headRefOid,author,isCrossRepository,isDraft)"
+          if [ "$(jq length <<<"$prs")" != 1 ]; then
+            echo "::notice::Expected exactly one open regen PR; leaving it for a human."
+            exit 0
+          fi
+          number="$(jq -r '.[0].number' <<<"$prs")"
+          refusal="$(jq -r --arg sha "$HEAD_SHA" '.[0] |
+            if .headRefOid != $sha then "its head moved after CI ran"
+            elif .author.login != "app/gram-bot" then "it was not opened by gram-bot"
+            elif .isCrossRepository then "it comes from a fork"
+            elif .isDraft then "it is a draft"
+            else "" end' <<<"$prs")"
+          if [ -n "$refusal" ]; then
+            echo "::notice::Not merging #${number}: ${refusal}."
+            exit 0
+          fi
+          # The CI run must be this PR's own run against main, at this head.
+          if ! jq -e --argjson n "$number" --arg sha "$HEAD_SHA" \
+              'length == 1 and .[0].number == $n and .[0].base.ref == "main" and .[0].head.sha == $sha' \
+              <<<"$RUN_PRS" >/dev/null; then
+            echo "::notice::Not merging #${number}: the CI run isn't tied to exactly this PR against main."
+            exit 0
+          fi
+
+          # Only generator output may merge unreviewed. Every file record is
+          # checked as a whole string on both sides of a rename. The refs
+          # manifest is generator output too, but append-only: CI rebuilds it
+          # from the base copy, and here it may only gain lines.
+          # Read between immutable commits (the base CI ran against and the
+          # head it checked), not from the live PR, so the list describes
+          # exactly the commit approved and merged below. The PR's own count
+          # must agree, which also refuses if main moved since CI. The compare
+          # API returns at most 300 files, so a list that size may be cut short
+          # and is left for a human.
+          base_sha="$(jq -r '.[0].base.sha' <<<"$RUN_PRS")"
+          files="$(gh api "repos/${GH_REPO}/compare/${base_sha}...${HEAD_SHA}?per_page=100" \
+            --paginate --jq '.files[]?' | jq -s .)"
+          expected="$(gh api "repos/${GH_REPO}/pulls/${number}" --jq .changed_files)"
+          refusal="$(jq -r --argjson expected "$expected" '
+            def generated: test("\\Ago/generated/[^\\n]+\\z") or . == "go/index_gen.go";
+            def ok:
+              ((.filename | generated) and ((.previous_filename // "go/index_gen.go") | generated))
+              or (.filename == "go/published_server_refs.txt" and .status == "modified" and .deletions == 0);
+            if length == 0 then "it changes no files"
+            elif length != $expected or length >= 300 then "its file list is incomplete (\(length) of \($expected))"
+            elif all(.[]; ok) | not then
+              "it changes files outside the generated tree: " + ([.[] | select(ok | not) | .filename] | join(", "))
+            else "" end' <<<"$files")"
+          if [ -n "$refusal" ]; then
+            echo "::warning::Not merging #${number}: ${refusal}."
+            exit 0
+          fi
+          echo "number=${number}" >> "$GITHUB_OUTPUT"
+
+      # Pinned to the head CI checked. If the branch moves, the ruleset
+      # dismisses this approval and the merge below refuses anyway.
+      - name: Approve the regen PR
+        if: steps.guard.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          NUMBER: ${{ steps.guard.outputs.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/${GH_REPO}/pulls/${NUMBER}/reviews" \
+            -f commit_id="$HEAD_SHA" -f event=APPROVE \
+            -f body="Generated files only, and Go module CI matched them to a clean regeneration at ${HEAD_SHA}. Approved by ${RUN_URL}." >/dev/null
+
+      # The merge must be pushed by the App, not GITHUB_TOKEN: GitHub does not
+      # fire workflows for GITHUB_TOKEN pushes, so go-module-release would never
+      # run on the merge commit.
+      - name: Mint a gram-bot token
+        id: app-token
+        if: steps.guard.outputs.number != ''
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GRAM_BOT_APP_ID }}
+          private-key: ${{ secrets.GRAM_BOT_PRIVATE_KEY }}
+          owner: speakeasy-api
+          repositories: mcp-setup-docs
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Merge the regen PR
+        if: steps.guard.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          NUMBER: ${{ steps.guard.outputs.number }}
+        run: |
+          set -euo pipefail
+          # --match-head-commit refuses if the branch moved since the checks
+          # above; the regen run that moved it will start CI again.
+          gh pr merge "$NUMBER" --merge --match-head-commit "$HEAD_SHA"
+          echo "Merged #${NUMBER} at ${HEAD_SHA}."

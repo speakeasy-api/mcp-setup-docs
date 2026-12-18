@@ -138,6 +138,18 @@ jobs:
           printf '%s\n' 'Catalog snapshot preparation failed.' >"$RUNNER_TEMP/failure-reason.txt"
           bash factory/scripts/prepare-catalog.sh "$RUNNER_TEMP/catalog.json"
 
+      # Kit runs on issue content, so it must not hold the gram-bot credential
+      # checkout stored in the local git config. Publishing re-adds a fresh one.
+      - name: Drop the push credential before Kit
+        timeout-minutes: 1
+        if: always()
+        run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          if git config --local --get-regexp '^http\..*extraheader' >/dev/null; then
+            echo "::error::A git credential is still configured; refusing to run Kit."
+            exit 1
+          fi
+
       - name: Run Kit
         timeout-minutes: 165
         id: kit

@@ -29,12 +29,13 @@ env:
 jobs:
   bump:
     runs-on: ubuntu-latest
-    # The dashboard is served from aicp; gram still pins the module too. One
-    # consumer failing must not hold back the other's bump.
+    # The dashboard is served from aicp. speakeasy-api/gram is aicp's public
+    # mirror, so it picks the bump up from aicp and must not be bumped itself.
+    # Add a consumer here only if it is its own source of truth.
     strategy:
       fail-fast: false
       matrix:
-        consumer: [aicp, gram]
+        consumer: [aicp]
     env:
       CONSUMER_REPO: speakeasy-api/${{ matrix.consumer }}
     steps:
@@ -200,7 +201,7 @@ jobs:
             echo "- Pin \`${MODULE_PATH}\` to \`${VERSION}\` (was \`${PREVIOUS}\`)"
             echo "- Update setupguides.PinnedVersion so guide citations match the pinned module"
             echo "- Opened by \`go-module-consumer-bump\` in ${GITHUB_REPOSITORY} after the \`${TAG}\` release"
-            echo "- Branch is machine-owned — the next release force-pushes over it"
+            echo "- Branch is machine-owned: the next release force-pushes over it"
             echo "- If this bump breaks CI, branch off \`${BUMP_BRANCH}\`, fix it there, and close this PR."
             echo "  Commits pushed onto this branch are lost on the next release."
             echo
@@ -211,9 +212,9 @@ jobs:
               cat "$NOTES_FILE"
             fi
             echo
-            echo "## Test plan"
-            echo "- [ ] Consumer CI is green (\`go mod tidy\` leaves the tree clean)"
-            echo "- [ ] Setup docs lookups still resolve the guides the release changed"
+            # Plain prose, not a checklist: aicp's PR lint fails on unticked boxes.
+            echo "## Before merging"
+            echo "CI checks \`go mod tidy\` and a sample lookup, not every guide. Open the dashboard Setup tab for one server whose guide this release added or changed, and check the guide still shows."
           } > "$body_file"
 
           existing="$(gh pr list --repo "$CONSUMER_REPO" --head "$BUMP_BRANCH" --state open \
@@ -229,3 +230,4 @@ jobs:
             gh pr edit "$BUMP_BRANCH" --repo "$CONSUMER_REPO" \
               --add-label dependencies --add-label go --add-label automation || true
           fi
+
