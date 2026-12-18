@@ -81,7 +81,13 @@ jobs:
           # checked as a whole string on both sides of a rename. The refs
           # manifest is generator output too, but append-only: CI rebuilds it
           # from the base copy, and here it may only gain lines.
-          files="$(gh api "repos/${GH_REPO}/pulls/${number}/files" --paginate --jq '.[]' | jq -s .)"
+          # Read between immutable commits (the base CI ran against and the
+          # head it checked), not from the live PR, so the list describes
+          # exactly the commit approved and merged below. The PR's own count
+          # must agree, which also refuses if main moved since CI.
+          base_sha="$(jq -r '.[0].base.sha' <<<"$RUN_PRS")"
+          files="$(gh api "repos/${GH_REPO}/compare/${base_sha}...${HEAD_SHA}?per_page=100" \
+            --paginate --jq '.files[]?' | jq -s .)"
           expected="$(gh api "repos/${GH_REPO}/pulls/${number}" --jq .changed_files)"
           refusal="$(jq -r --argjson expected "$expected" '
             def generated: test("\\Ago/generated/[^\\n]+\\z") or . == "go/index_gen.go";
