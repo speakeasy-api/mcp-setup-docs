@@ -8,7 +8,11 @@ researched_at: 2026-12-18T00:00:00Z
 
 ## Server facts
 
-- Remote URL: `https://sheetsmcp.googleapis.com/mcp/v1`.
+- Primary remote URL: `https://sheetsmcp.googleapis.com/mcp/v1`. Google documents
+  `https://sheetsmcp.googleapis.com/mcp/v1self` as a limited fallback for MCP
+  hosts that cannot show form-elicitation approval prompts. The fallback omits
+  tools that always require approval, and specific remaining calls can still
+  require approval and fail in a host without elicitation support.
 - Transport: `streamable-http`. Google labels it **HTTP**. A direct MCP
   `initialize` request over HTTPS POST returned HTTP 200 and an MCP JSON
   response during this run.
@@ -158,18 +162,24 @@ The fixed anchors are carried verbatim.
 
 Per-guide values:
 
-- Remote URL: `https://sheetsmcp.googleapis.com/mcp/v1` (shared public
-  endpoint, not tenanted).
+- Primary remote URL: `https://sheetsmcp.googleapis.com/mcp/v1` (shared public
+  endpoint, not tenanted). Limited fallback URL:
+  `https://sheetsmcp.googleapis.com/mcp/v1self`. Google documents the fallback
+  for MCP hosts that cannot show form-elicitation approval prompts. It omits
+  tools that always require approval; specific remaining calls can still
+  require approval and do not work through a host without elicitation support.
 - Add-server path: `speakeasy_add_server: custom-remote`; catalog lookup is
   absent. Render only **Hosted remotely**.
 - Authentication Option: `oauth-client` → **User identity**.
-- Probe outcome (`2026-12-18`): an unauthenticated JSON-RPC `initialize` POST
-  with `Accept: application/json, text/event-stream` returned HTTP 200 with a
-  result using protocol `2025-06-18`. The create form can therefore preselect
+- Probe outcome (`2026-12-18`): unauthenticated JSON-RPC `initialize` POSTs to
+  both `/mcp/v1` and `/mcp/v1self`, with `Accept: application/json,
+  text/event-stream`, returned HTTP 200 with results using protocol `2025-06-18`. The create form can therefore preselect
   **No identity**; the reader must select **User identity**.
 - PRM:
   `https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  names issuer `https://accounts.google.com/` and advertises the four
+  and
+  `https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
+  name issuer `https://accounts.google.com/` and advertise the four
   product-documented scopes plus full Drive access.
 - Issuer metadata
   (`https://accounts.google.com/.well-known/oauth-authorization-server`):
@@ -208,8 +218,11 @@ Per-guide values:
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 Use the **Hosted remotely** path with **User identity** selected at creation,
-using the URL above. The server remains disabled while credential setup is
-incomplete.
+using the primary URL above. The server remains disabled while credential setup
+is incomplete. If users need to edit shared sheets that might require approval,
+use the limited `/mcp/v1self` fallback at creation instead. Actions that still
+require approval do not work through Speakeasy because it cannot show Google's
+form-elicitation prompt.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
@@ -251,6 +264,9 @@ All public sources below were observed on `2026-12-18`:
 - `https://developers.google.com/workspace/guides/configure-mcp-servers` —
   generally available Workspace setup, hosted endpoints, enablement, OAuth, and
   the distinction between GA and Developer Preview servers.
+- `https://developers.google.com/workspace/guides/mcp-elicitation` — the primary
+  `/mcp/v1` endpoint, limited `/mcp/v1self` fallback, omitted approval-dependent
+  tools, and the possibility that remaining calls can still require approval.
 - `https://developers.google.com/workspace/guides/configure-oauth-consent` —
   consent wizard, audience, scopes, test users, and irreversibility.
 - `https://developers.google.com/workspace/guides/configure-mcp-security` —
@@ -276,7 +292,7 @@ All public sources below were observed on `2026-12-18`:
   user-review controls.
 
 Endpoint observations revalidated on `2026-12-18` and recorded in `meta.yaml`
-establish the MCP `initialize` response, protected-resource metadata, and Google authorization
-server. `doctrine/speakeasy-setup.md` supplies the Custom remote and Manual
+establish both MCP endpoints' `initialize` responses, protected-resource
+metadata, and Google authorization server. `doctrine/speakeasy-setup.md` supplies the Custom remote and Manual
 OAuth flow, and `doctrine/personas/it-admin.md` supplies browser-only
 achievability requirements.

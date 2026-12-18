@@ -11,6 +11,18 @@
    https://sheetsmcp.googleapis.com/mcp/v1
    ```
 
+   This primary endpoint provides the full toolset, but Speakeasy cannot show
+   Google's approval prompts. If users need to edit shared sheets that might
+   require approval, enter Google's limited fallback instead:
+
+   ```
+   https://sheetsmcp.googleapis.com/mcp/v1self
+   ```
+
+   The fallback omits tools that always require approval. Any remaining action
+   that requests approval still does not work through Speakeasy. See [Google's
+   approval guidance](https://developers.google.com/workspace/guides/mcp-elicitation).
+
 5. Select **Verify connectivity** if prompted.
 6. Under **Identity**, select **User identity**. If the page preselects **No identity**, change it.
 7. Select **Save**.

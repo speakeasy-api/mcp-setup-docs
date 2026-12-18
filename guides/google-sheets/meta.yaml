@@ -53,6 +53,27 @@ remotes:
         name: Google Sheets MCP protected-resource metadata
         classification: official
         observed_at: "2026-12-18T00:00:00Z"
+  - id: hosted-self
+    url: https://sheetsmcp.googleapis.com/mcp/v1self
+    transport: streamable-http
+    authentication:
+      - oauth-client
+    provenance:
+      - source: provider-documentation
+        locator: https://developers.google.com/workspace/guides/mcp-elicitation
+        name: Handle user approvals with form elicitation
+        classification: official
+        observed_at: "2026-12-18T00:00:00Z"
+      - source: endpoint-observation
+        locator: https://sheetsmcp.googleapis.com/mcp/v1self
+        name: Google Sheets MCP self-mode endpoint
+        classification: official
+        observed_at: "2026-12-18T00:00:00Z"
+      - source: endpoint-observation
+        locator: https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+        name: Google Sheets MCP self-mode protected-resource metadata
+        classification: official
+        observed_at: "2026-12-18T00:00:00Z"
 provenance:
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549257#agentic-client
@@ -67,6 +88,11 @@ provenance:
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-mcp-servers
     name: Configure the Google Workspace MCP servers
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/mcp-elicitation
+    name: Handle user approvals with form elicitation
     classification: official
     observed_at: "2026-12-18T00:00:00Z"
   - source: provider-documentation
@@ -129,6 +155,18 @@ provenance:
   - source: endpoint-observation
     locator: https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
     name: Google Sheets MCP protected-resource metadata
+    classification: official
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: endpoint-observation
+    locator: https://sheetsmcp.googleapis.com/mcp/v1self
+    name: Google Sheets MCP self-mode endpoint
+    classification: official
+    status: MCP initialize returned HTTP 200
+    version: "2025-06-18"
+    observed_at: "2026-12-18T00:00:00Z"
+  - source: endpoint-observation
+    locator: https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+    name: Google Sheets MCP self-mode protected-resource metadata
     classification: official
     observed_at: "2026-12-18T00:00:00Z"
   - source: endpoint-observation
