@@ -19,11 +19,12 @@ You’ll need:
 
 ### Open organization developer settings {#open-organization-developer-settings}
 
-1. Click your profile picture in the upper-right corner.
-2. Click **Your organizations**.
-3. To the right of the organization that should own the app, click **Settings**.
-4. In the left sidebar, click **Developer settings**.
-5. Click **OAuth apps**.
+1. Open [GitHub](https://github.com) and sign in.
+2. Click your profile picture in the upper-right corner.
+3. Click **Organizations**.
+4. To the right of the organization that should own the app, click **Settings**.
+5. In the left sidebar, click **Developer settings**.
+6. Click **OAuth apps**.
 
 <!-- screenshot: the organization's Developer settings with OAuth apps selected and the create control visible; exclude unrelated organization settings -->
 
@@ -43,7 +44,8 @@ If the page shows **New OAuth App**, click it. If the page instead shows **Regis
    ```
 
 5. Leave **Enable Device Flow** off.
-6. Click **Register application**. This opens the app's settings page.
+6. Leave **Expire user access tokens** enabled when the setting appears.
+7. Click **Register application**. This opens the app's settings page.
 
 If the target organization restricts OAuth apps, complete the organization approval flow after saving credentials in [Connect your credentials](speakeasy.md#connect-speakeasy-credentials).
 

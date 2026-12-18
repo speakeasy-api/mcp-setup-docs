@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: github
-researched_at: "2026-08-06T23:22:50Z"
+researched_at: "2026-12-18T03:08:41Z"
 ---
 
 # GitHub — Research Dossier
@@ -93,10 +93,17 @@ Values the Speakeasy AI Control Plane needs:
 
 During app registration, paste `{{ gram.oauth.callback_url }}` into
 **Authorization callback URL** ({#register-oauth-app}). GitHub OAuth apps
-allow only one callback URL. **Homepage URL** is also required; use the
-organization-approved public page for this connection. GitHub warns that
-OAuth app registration details are public, so do not put internal or
-sensitive information in the name, homepage URL, or description.
+accept up to 10 callback URLs; **Add callback URL** adds another, but this
+connection needs only the Speakeasy callback. **Homepage URL** is also
+required; use the organization-approved public page for this connection.
+GitHub warns that OAuth app registration details are public, so do not put
+internal or sensitive information in the name, homepage URL, or description.
+
+When available, **Expire user access tokens** is enabled by default. Starting
+January 5, 2027, GitHub.com requires expiring user access tokens for newly
+registered OAuth apps and does not allow this setting to be disabled. Leave it
+enabled: the Speakeasy AI Control Plane implements the refresh-token grant and
+can replace session tokens when GitHub issues a usable refresh token.
 
 GitHub's host-integration guide requires the host to supply the OAuth app's
 client secret and recommends a dedicated app for the host. It also directs
@@ -106,8 +113,8 @@ hosts to follow the authorization-server locator from the MCP server's
 ## Console walkthrough
 
 For an organization-owned app, the documented transition from GitHub's main
-site is profile picture > **Your organizations** > the organization's
-**Settings** > **Developer settings** > **OAuth apps**. The creation sequence
+site is profile picture > **Organizations** > the organization's **Settings** >
+**Developer settings** > **OAuth apps**. The creation sequence
 is **New OAuth App** (or **Register a new application** when no app exists) >
 **Register application** > app settings > **Generate a new client secret**.
 
@@ -115,7 +122,7 @@ is **New OAuth App** (or **Register a new application** when no app exists) >
 
 - Sign in at `https://github.com`.
 - Click the profile picture in the upper-right corner, then click
-  **Your organizations**.
+  **Organizations**.
 - To the right of the organization that should own the app, click
   **Settings**.
 - In the left sidebar, click **Developer settings**, then **OAuth apps**.
@@ -142,6 +149,7 @@ is **New OAuth App** (or **Register a new application** when no app exists) >
   `{{ gram.oauth.callback_url }}`.
 - Leave **Enable Device Flow** off; this hosted callback path uses the web
   authorization-code flow.
+- Leave **Expire user access tokens** enabled when the setting appears.
 - Click **Register application**. This opens the app's settings page.
 - Values entered: application name, homepage URL, optional description, and
   `{{ gram.oauth.callback_url }}`. Values copied: none.
@@ -173,8 +181,9 @@ is **New OAuth App** (or **Register a new application** when no app exists) >
 
 ## Speakeasy setup
 
-Canonical source: `doctrine/speakeasy-setup.md` (gram main `68b3f78`),
-observed `2026-09-30T21:30:00Z`.
+Canonical source: `doctrine/speakeasy-setup.md` (aicp main
+`47051c969bc874b43e70533dad6353f7ea5b4437`), observed
+`2026-12-12`.
 
 Per-guide values:
 
@@ -182,30 +191,28 @@ Per-guide values:
 - Add-server path: catalog only (**From the catalog**), resolved by the
   Speakeasy MCP Catalog record `io.github.github/github-mcp-server`, title
   `GitHub`. Do not offer the Custom remote path.
-- Authentication Option: `oauth-app`, mapped to **User Identity**.
+- Authentication Option: `oauth-app`, mapped to **User identity**.
   **Client ID** and client secret come from {#generate-oauth-credentials};
   `{{ gram.oauth.callback_url }}` is registered as **Authorization callback
   URL** at {#register-oauth-app}.
 - Probe outcome (2026-09-30): 401 with `resource_metadata=
   "https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/"`.
 - PRM issuer: `https://github.com/login/oauth`; issuer metadata matches it
-  byte for byte, so the provider picker can create the provider from
-  metadata ("Will be created").
+  byte for byte.
 - CIMD / DCR: neither advertised; GitHub's host-integration guide also says
   DCR is not supported.
-- Registration choice: **Manual** (also the dashboard default here).
-  Creation with **User Identity** cannot register a client, so the server is
-  kept **Disabled** and the result points to **Settings > Identity**; the
-  guide says this is expected and ends with **Server Availability**.
-- Scope string for **Advanced > Scope**: the organization's approved subset
-  of the advertised list, space-separated on one line. The guide shows the
-  full advertised string
+- Registration choice: **New from scratch** with manual client credentials.
+  Recovery opens **Settings > Sign-in > Credentials**, selects **Add
+  credential**, chooses **Each person's own account**, and creates the
+  credential from scratch.
+- Scope string: the organization's approved subset of the advertised list,
+  space-separated on one line. The guide shows the full advertised string
   `repo read:org read:user user:email read:packages write:packages read:project project gist notifications`
-  and tells readers to delete what their organization does not allow. A
-  blank **Scope** requests that full list, including `repo`,
-  `write:packages`, and `gist`.
-- Fallback endpoints if discovery ever fails (custom identity provider
-  route): issuer `https://github.com/login/oauth`, authorization
+  and tells readers to delete what their organization does not allow. A blank
+  scope requests that full list, including `repo`, `write:packages`, and
+  `gist`.
+- Fallback endpoints if discovery ever fails: issuer
+  `https://github.com/login/oauth`, authorization
   `https://github.com/login/oauth/authorize`, token
   `https://github.com/login/oauth/access_token`. Not rendered, because
   discovery works.
@@ -215,28 +222,37 @@ Per-guide values:
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
-**MCP**, then click **Add new** to open **Add MCP server**. Choose **From
-the catalog**. On the **MCP Catalog** page, find GitHub using **Search MCP
-servers...**, open its entry, and click **Add**. In **Add to Project**,
-select **User Identity** under **Identity**, then click **Add to Project**.
-Finish or **Skip for now** any **Guardrails** step. The result says to
-finish setup in **Settings > Identity** and the server stays **Disabled**.
+**MCP**, then click **Add new** to open **Add MCP server**. Choose **From the
+catalog**. On **MCP Catalog**, find GitHub using **Search MCP servers...**,
+open its entry, and select **Add**. If **Select endpoints to include** appears, obtain the approved toolset from
+the application or cloud security owner, keep those endpoints, and select
+**Continue**.
+Under **Identity**, select **User identity**, then select **Add to Project**.
+If the button says **Continue**, select it and then select **Skip** on
+**Guardrails**. If the server stays disabled pending identity setup, select
+**Finish setup** to open **Settings**; otherwise, after **Added to your
+project**, select **View server**.
 
 Screenshot note: GitHub's catalog entry in **Add to Project** with **User
-Identity** selected.
+identity** selected.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-In the server's **Settings**, open the **Identity** section and select
-**User Identity**. In **Choose an identity provider**, confirm
-`https://github.com/login/oauth` (badged **Will be created** when new), or
-choose it with **Search identity providers…**. Choose **Manual**, paste the
-**Client ID** and client secret from {#generate-oauth-credentials} (GitHub
-requires the secret despite the "Optional" placeholder), enter the scope
-string above under **Advanced > Scope**, and click **Save**. This surface
-shows no redirect URI; {#register-oauth-app} carries the callback check.
-Then open **Danger Zone > Server Availability** and turn on **Enable MCP
-server** so it shows **Enabled**.
+For recovery, open **Settings > Sign-in > Credentials**. Look for a credential
+that matches this GitHub server, the `https://github.com/login/oauth` issuer,
+and manual client registration. Keep an enabled match; if a matching
+credential is disabled, select **Turn on**. With a match enabled, skip credential
+creation and continue to the availability check. Select **Add credential** only
+if no match exists. Choose **Each person's own account**, then **New from
+scratch**. Confirm the authorization server is
+`https://github.com/login/oauth`. Enter the **Client ID** and client secret
+from {#generate-oauth-credentials}; GitHub requires the secret. Confirm the
+callback is `{{ gram.oauth.callback_url }}` and enter the approved scope subset
+above. Select **Add credential** to finish.
+
+If the server is disabled, open **Settings > General > Availability**, choose
+**Enabled**, select **Save**, then **Continue** if prompted. Each person signs
+in to GitHub when first prompted.
 
 If the target organization restricts OAuth apps, have a user authorize the
 connection, then complete the request and owner-approval flow:
@@ -245,17 +261,16 @@ connection, then complete the request and owner-approval flow:
   **Integrations** section of the sidebar > the **Authorized OAuth Apps** tab,
   open the app, click **Request access** next to the organization, and click
   **Request approval from owners**.
-- Owner approval path: profile picture > **Organizations** > the
-  organization > the **Settings** tab under the organization name >
-  **OAuth app policy** under **Third-party Access**, click **Review** next to
-  the app, and click **Grant access**.
+- Owner approval path: profile picture > **Organizations** > the organization
+  > the **Settings** tab under the organization name > **OAuth app policy**
+  under **Third-party Access**, click **Review** next to the app, and click
+  **Grant access**.
 
 Flagged recovery inference: if the user's first authorization attempt was
 blocked before approval, retry authorization after the owner grants access.
 
-Screenshot note: **Settings > Identity** with **User Identity**, the
-`github.com/login/oauth` provider, and **Manual** selected; credential
-values redacted.
+Screenshot note: **Settings > Sign-in > Credentials** showing the GitHub
+credential, with credential values redacted.
 
 Closing pointer: "This guide covers setup only. For anything beyond it —
 billing, tool behavior, limits — see GitHub's MCP documentation at
@@ -302,7 +317,7 @@ Sources drawn from:
   deployment choices, remote prerequisites, OAuth and PAT support, and the
   requirement for a host-registered GitHub App or OAuth app.
 - `https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md`
-  ("Remote GitHub MCP Server") — observed `2026-08-06T23:22:50Z`. Backs the
+  ("Remote GitHub MCP Server") — observed `2026-12-18T03:08:41Z`. Backs the
   default hosted URL, HTTP remote configuration, default endpoint, and
   optional read-only/toolset variants. No tool inventory is carried into
   this Guide.
@@ -317,49 +332,49 @@ Sources drawn from:
   OAuth scope challenges and the distinction from PAT scope handling.
 - `https://github.com/github/github-mcp-server/blob/main/docs/policies-and-governance.md`
   ("Policies & Governance for the GitHub MCP Server") — observed
-  `2026-08-06T23:22:50Z`. Backs GitHub Enterprise Cloud availability,
+  `2026-12-18T03:08:41Z`. Backs GitHub Enterprise Cloud availability,
   GitHub Enterprise Server exclusion, OAuth app restrictions, SSO overlay,
   third-party host governance, native permission boundaries, and PAT policy
   behavior.
 - `https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/README.md`
   ("GitHub MCP Server Installation Guides") — observed
-  `2026-08-06T23:22:50Z`. Corroborates the hosted URL, OAuth/PAT host support,
+  `2026-12-18T03:08:41Z`. Corroborates the hosted URL, OAuth/PAT host support,
   official Docker image, and the requirement that OAuth-capable hosts
   register an app.
 - `https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app`
-  ("Creating an OAuth app") — observed `2026-08-06T23:22:50Z`. Backs personal
+  ("Creating an OAuth app") — observed `2026-12-18T03:08:41Z`. Backs personal
   or organization ownership, administrative access, the GitHub navigation
-  path, **New OAuth App** alternate label, exact registration fields,
-  one-callback limit, public-information warning, and **Register
-  application**.
+  path, **New OAuth App** alternate label, exact registration fields, up to
+  10 callback URLs, the default **Expire user access tokens** setting,
+  public-information warning, and **Register application**.
 - `https://docs.github.com/en/account-and-profile/how-tos/organization-membership/requesting-organization-approval-for-oauth-apps`
   ("Requesting organization approval for OAuth apps") — observed
-  `2026-08-06T23:22:50Z`. Backs the requirement to authorize an OAuth app for
+  `2026-12-18T03:08:41Z`. Backs the requirement to authorize an OAuth app for
   a personal account before requesting organization approval, plus the
   **Integrations** sidebar section, **Applications**, the **Authorized OAuth
   Apps** tab, **Request access**, and **Request approval from owners**.
 - `https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization`
   ("Approving OAuth apps for your organization") — observed
-  `2026-08-06T23:22:50Z`. Backs the organization-owner role, organization
+  `2026-12-18T03:08:41Z`. Backs the organization-owner role, organization
   **Settings** tab under the organization name, **Third-party Access** >
   **OAuth app policy**, **Review**, and **Grant access**.
 - `https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps`
-  ("Authorizing OAuth apps") — observed `2026-08-06T23:22:50Z`. Backs the
+  ("Authorizing OAuth apps") — observed `2026-12-18T03:08:41Z`. Backs the
   authorization-time organization restriction, personal authorization,
   organization approval request, and active SAML-session requirement.
 - `https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api?apiVersion=2026-03-10`
-  ("Authenticating to the REST API") — observed `2026-08-06T23:22:50Z`.
+  ("Authenticating to the REST API") — observed `2026-12-18T03:08:41Z`.
   Backs the organization-owned app navigation path, **Client ID**,
   **Client secrets**, **Generate a new client secret**, secure credential
   role, and GitHub's fine-grained-PAT recommendation.
-- `https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server`
+- `https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server`
   ("Setting up the GitHub MCP Server") — observed
-  `2026-08-06T23:22:50Z`. Corroborates the hosted URL, default OAuth option,
+  `2026-12-18T03:08:41Z`. Corroborates the hosted URL, default OAuth option,
   PAT alternative, authorization header form, and organization policy
   boundaries.
-- `https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/enterprise-configuration`
+- `https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/enterprise-configuration`
   ("Configuring the GitHub MCP Server for GitHub Enterprise") — observed
-  `2026-08-06T23:22:50Z`. Backs the tenant-specific remote URL for GitHub
+  `2026-12-18T03:08:41Z`. Backs the tenant-specific remote URL for GitHub
   Enterprise Cloud with data residency and its separation from the standard
   URL documented here.
 - `https://api.githubcopilot.com/mcp/` — unauthenticated endpoint observation
@@ -378,6 +393,7 @@ Sources drawn from:
   `io.github.github/github-mcp-server` (title `GitHub`; source: `pulsemcp`) —
   observed `2026-08-06T23:22:50Z`. Backs catalog presence and the catalog-only
   add-server path.
-- `doctrine/speakeasy-setup.md` — observed `2026-09-30T21:30:00Z` (gram main
-  `68b3f78`). Backs the transcluded Speakeasy-side flow, fixed anchors, exact product labels,
-  callback-template behavior, and closing-pointer form.
+- `doctrine/speakeasy-setup.md` — observed `2026-12-18T03:08:41Z` (aicp main
+  `47051c969bc874b43e70533dad6353f7ea5b4437`). Backs the transcluded
+  Speakeasy-side flow, fixed anchors, exact product labels, callback-template
+  behavior, and closing-pointer form.
