@@ -42,7 +42,7 @@ Open the server's **Settings** and find the **Identity** section.
 
 The callback Speakeasy uses is the `{{ gram.oauth.callback_url }}` value you registered in [Create the OAuth client](external.md#create-oauth-client).
 
-At first connection, follow Google's visible or equivalent browser authorization controls with an account that has [MCP Tool User access](external.md#grant-mcp-tool-user).
+At first connection, follow Google's visible or equivalent browser authorization controls with an account that can access the intended Google profile, contacts, and directory data.
 
 <!-- screenshot: Settings > Identity with User Identity, the Google provider, and Manual selected; values redacted -->
 
