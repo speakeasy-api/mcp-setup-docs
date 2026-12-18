@@ -9,7 +9,7 @@ In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**
 1. Review the prerequisites. Pigment AI must be active, and a Pigment Security Administrator, Workspace Administrator, or Primary Owner must complete the workspace steps.
 2. Paste the generated **MCP endpoint URL** from [Enable MCP and copy the workspace endpoint](external.md#enable-mcp-and-copy-endpoint).
 3. Copy the entire callback shown by the wizard. Open the Pigment setup instructions and complete [Register the Speakeasy callback](external.md#register-speakeasy-callback).
-4. Return to the wizard. Speakeasy discovers Pigment's authorization server and completes Dynamic Client Registration. There is no client ID or client secret to paste.
+4. Return to the wizard, select **Callback URL added**, and continue. Speakeasy discovers Pigment's authorization server and completes Dynamic Client Registration. There is no client ID or client secret to paste.
 5. Select **Sign in** and authorize the connection with the intended Pigment account.
 6. Select **Test connection**. Verify the connection in Pigment's default, or public, read-only mode. Advanced mode is not required.
 
