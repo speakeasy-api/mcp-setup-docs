@@ -45,7 +45,7 @@ For either region, Speakeasy discovers Intercom's OAuth server and registers a c
 5. Keep the Intercom sign-in detected from this server.
 6. If a matching credential from an earlier Intercom connection is available, choose **New from existing** and select it. Otherwise, choose **New from scratch**, then choose **Dynamic Client Registration (DCR)** so Speakeasy can register the client automatically. Select **Add credential**.
 7. If the server is disabled, go to **General > Availability**, select **Enabled**, and select **Save**. If prompted to confirm the change, select **Continue**.
-8. Open the server's **Inspect** tab. If **Connect account** appears, select it. In the browser, sign in to the intended Intercom workspace, review the requested access, and authorize the connection. Return to **Inspect**.
+8. Open the server's **Inspect** tab. If **Connect account** appears, select it. In the browser, sign in to the intended Intercom workspace. On the Intercom MCP consent page, check that **Redirects to** belongs to Speakeasy before you select **Allow**, then complete Intercom's authorization screen. Return to **Inspect**.
 
 Each person signs in with their own Intercom account. Their existing workspace access limits the tools and data available to them.
 
