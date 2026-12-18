@@ -25,6 +25,7 @@ var generatedSlugs = []GuideSlug{
 	"excalidraw",
 	"fathom",
 	"fly",
+	"gc-ai",
 	"github",
 	"gmail",
 	"gong",
@@ -66,6 +67,7 @@ var generatedSlugs = []GuideSlug{
 	"speakeasy-gmail",
 	"speakeasy-google-sheets",
 	"speakeasy-google-slides",
+	"thoughtspot",
 	"vanta",
 	"wiz",
 	"work-iq",
@@ -376,6 +378,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"gc-ai": {
+		Slug:               "gc-ai",
+		Title:              "GC AI",
+		Summary:            "Connect GC AI so users can work with permitted files, projects, playbooks, and legal tasks through its hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"ai.gc/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://app.gc.ai/api/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
 		},
 	},
 	"github": {
@@ -975,6 +991,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"thoughtspot": {
+		Slug:               "thoughtspot",
+		Title:              "ThoughtSpot",
+		Summary:            "Connect ThoughtSpot so each user can query the models and tables their ThoughtSpot account is permitted to access.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"app.thoughtspot/mcp-server"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://agent.thoughtspot.app/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-app", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"vanta": {
 		Slug:               "vanta",
 		Title:              "Vanta",
@@ -1079,11 +1109,13 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 
 var generatedAliasToSlug = map[string]GuideSlug{
 	"ai.fathom/mcp":                         "fathom",
+	"ai.gc/mcp":                             "gc-ai",
 	"ai.getaugust/mcp":                      "august",
 	"ai.granola/mcp":                        "granola",
 	"ai.higgsfield/mcp":                     "higgsfield",
 	"ai.juicebox/mcp":                       "juicebox",
 	"ai.kapa/mcp":                           "kapa",
+	"app.thoughtspot/mcp-server":            "thoughtspot",
 	"com.amplitude/mcp":                     "amplitude",
 	"com.asana/mcp":                         "asana",
 	"com.bamboohr/mcp":                      "bamboohr",
@@ -1131,6 +1163,9 @@ var generatedAliasToSlug = map[string]GuideSlug{
 }
 
 var generatedURLToRefs = map[string][]ServerRef{
+	"https://agent.thoughtspot.app/mcp": {
+		{Guide: "thoughtspot", Remote: "hosted"},
+	},
 	"https://api.alphaxiv.org/mcp/v1": {
 		{Guide: "alphaxiv", Remote: "hosted"},
 	},
@@ -1214,6 +1249,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://app.eu.pendo.io/mcp/v0/shttp": {
 		{Guide: "pendo", Remote: "eu"},
+	},
+	"https://app.gc.ai/api/mcp": {
+		{Guide: "gc-ai", Remote: "hosted"},
 	},
 	"https://app.jpn.pendo.io/mcp/v0/shttp": {
 		{Guide: "pendo", Remote: "japan"},
@@ -1833,8 +1871,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Connect to the Remote Wiz MCP Server": {
 		{Guide: "wiz", Remote: "hosted"},
 	},
+	"Connecting": {
+		{Guide: "gc-ai", Remote: "hosted"},
+	},
 	"Connecting Coding Clients to Asana's V2 server": {
 		{Guide: "asana", Remote: "hosted"},
+	},
+	"Connecting MCP Server to clients": {
+		{Guide: "thoughtspot", Remote: "hosted"},
 	},
 	"Connecting an MCP Client": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -2106,6 +2150,15 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Fly.io": {
 		{Guide: "fly", Remote: "hosted"},
+	},
+	"GC AI": {
+		{Guide: "gc-ai", Remote: "hosted"},
+	},
+	"GC AI MCP": {
+		{Guide: "gc-ai", Remote: "hosted"},
+	},
+	"GC AI catalogue setup wizard": {
+		{Guide: "gc-ai", Remote: "hosted"},
 	},
 	"GRANT DATABASE ROLE": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
@@ -2474,8 +2527,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"MCP CIMD Clients": {
 		{Guide: "pagerduty", Remote: "hosted-us"},
 	},
+	"MCP Introduction": {
+		{Guide: "gc-ai", Remote: "hosted"},
+	},
 	"MCP Reference: bigquery.googleapis.com": {
 		{Guide: "google-big-query", Remote: "hosted"},
+	},
+	"MCP Server with Spotter 3 capabilities": {
+		{Guide: "thoughtspot", Remote: "hosted"},
 	},
 	"MCP Standard Tools SuiteApp": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
@@ -2499,6 +2558,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"MCP servers for the X API and X developer docs": {
 		{Guide: "x-docs", Remote: "docs"},
 		{Guide: "x", Remote: "hosted"},
+	},
+	"MCP tools surface map": {
+		{Guide: "gc-ai", Remote: "hosted"},
 	},
 	"Make your first Google Health API call": {
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -3208,6 +3270,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "excalidraw", Remote: "hosted"},
 		{Guide: "fathom", Remote: "hosted"},
 		{Guide: "fly", Remote: "hosted"},
+		{Guide: "gc-ai", Remote: "hosted"},
 		{Guide: "github", Remote: "hosted"},
 		{Guide: "gong", Remote: "hosted"},
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -3320,6 +3383,18 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "sobject-reads-sandbox"},
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
+	},
+	"ThoughtSpot MCP OAuth Client Registration": {
+		{Guide: "thoughtspot", Remote: "hosted"},
+	},
+	"ThoughtSpot MCP Server": {
+		{Guide: "thoughtspot", Remote: "hosted"},
+	},
+	"ThoughtSpot MCP Server registry metadata": {
+		{Guide: "thoughtspot", Remote: "hosted"},
+	},
+	"ThoughtSpot Spotter MCP Server": {
+		{Guide: "thoughtspot", Remote: "hosted"},
 	},
 	"Troubleshoot and verify your setup": {
 		{Guide: "atlassian", Remote: "rovo"},
