@@ -95,10 +95,13 @@ On **Scopes**, select **Add Scopes**. In the scope picker, locate the two `meeti
 - `hub:read:content`
 
 Enter a **Scope Description** explaining that the app uses the scopes to connect
-its users to the unified Zoom MCP server. Zoom's **Local Test** page lets the
-developer select **Add App Now**, then **Allow**, to test with their own account.
-An unpublished beta app can be shared only with members of the developer's Zoom
-account; serving users on other Zoom accounts requires Zoom's publication flow.
+its users to the unified Zoom MCP server. An unpublished beta app can be shared
+only with members of the developer's Zoom account; serving users on other Zoom
+accounts requires Zoom's publication flow. To test an unpublished app, add its
+development credentials in the Speakeasy AI Control Plane, then start the Zoom
+connection from the Control Plane. Do not start the test from Zoom's **Local
+Test** page: that flow does not originate the OAuth state in the Control Plane,
+so its callback is rejected.
 
 ### Copy the client credentials {#copy-client-credentials}
 

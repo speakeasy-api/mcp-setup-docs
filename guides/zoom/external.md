@@ -49,10 +49,14 @@ On **Basic Info**, find **OAuth Information**.
 5. In **Scope Description**, explain that the app uses these permissions to
    connect its users to Zoom's hosted MCP server.
 
-For a test limited to members of your Zoom account, open **Local Test**, select
-**Add App Now**, then select **Allow**. An unpublished beta app can be used only
-by members of the developer's Zoom account. Follow Zoom's publication flow if
-people on other Zoom accounts must authorize the app.
+An unpublished beta app can be used only by members of the developer's Zoom
+account. Follow Zoom's publication flow if people on other Zoom accounts must
+authorize the app.
+
+To test the unpublished app, use its development credentials during the
+[Speakeasy setup](speakeasy.md), then start the Zoom connection from Speakeasy.
+Do not start the test from Zoom's **Local Test** page because that flow does not
+originate the required sign-in state in Speakeasy.
 
 <!-- screenshot: the General App Scopes page with Add Scopes and the nine Zoom MCP scopes selected -->
 
