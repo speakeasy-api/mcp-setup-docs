@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: snowflake
-researched_at: 2026-08-11T18:36:01Z
+researched_at: 2026-12-18T03:37:28Z
 ---
 
 # Snowflake — Research Dossier
@@ -9,9 +9,12 @@ researched_at: 2026-08-11T18:36:01Z
 ## Server facts
 
 - **Scope:** a Snowflake-managed MCP server that exposes one existing Cortex
-  Agent through a `CORTEX_AGENT_RUN` tool. SQL execution, Cortex Search,
-  Cortex Analyst, generic UDF/stored-procedure tools, and creation or design of
-  the Cortex Agent itself are outside this Guide.
+  Agent through one configured `CORTEX_AGENT_RUN` tool. Snowflake also exposes
+  the generated `ASYNC_AGENT_RUN_STATUS`, `AGENT_RUN_RESULT`, and
+  `ASYNC_AGENT_RUN_CANCEL` tools for agent runs. Direct SQL execution, Cortex
+  Search, Cortex Analyst, and generic UDF/stored-procedure MCP tools are
+  outside this Guide, as is creation or design of the Cortex Agent itself. An
+  existing Agent can still invoke those services.
 - **Remote URL:**
   `https://<account_url>/api/v2/databases/<mcp_database>/schemas/<mcp_schema>/mcp-servers/<mcp_server_name>`.
   Snowflake constructs this account-specific endpoint from the account host
@@ -44,14 +47,19 @@ researched_at: 2026-08-11T18:36:01Z
   `<cortex_agent_fqn> = <agent_database>.<agent_schema>.<agent_name>`.
   `CORTEX_AGENT_RUN` requires this fully qualified identifier.
 - **Session access:** each user authenticates separately. The OAuth session
-  uses the user's `DEFAULT_ROLE`; secondary roles are unsupported. Each user
-  needs a non-null `DEFAULT_WAREHOUSE`. The default role needs `USAGE` on the
-  MCP server, the Cortex Agent and their parent namespaces, `USAGE` on the
-  default warehouse, and the privileges required by every object the existing
-  agent invokes.
+  uses the user's `DEFAULT_ROLE`. Snowflake can include secondary roles in an
+  agent session, but this Guide disables them with
+  `OAUTH_USE_SECONDARY_ROLES = NONE` so the runtime role defines the session's
+  access. Each user needs a non-null `DEFAULT_WAREHOUSE`. The default role
+  needs `USAGE` on the MCP server, the Cortex Agent and their parent
+  namespaces, `USAGE` on the default warehouse, and the privileges required
+  by every object the existing agent invokes.
 - **Cortex access gate:** the runtime role needs the
   `SNOWFLAKE.CORTEX_AGENT_USER` database role (or the broader
   `SNOWFLAKE.CORTEX_USER` database role). This Guide grants the narrower role.
+  If the Agent uses Cortex Analyst tools, the runtime role also needs
+  `SNOWFLAKE.CORTEX_ANALYST_USER`; `CORTEX_AGENT_USER` does not include Cortex
+  Analyst access.
 - **Role separation:** use `ACCOUNTADMIN` only for the OAuth integration, or
   use an organization-approved delegated role with global
   `CREATE INTEGRATION`. Use non-privileged roles for MCP creation and runtime.
@@ -154,6 +162,14 @@ Registration, so the manually registered client ID and secret are required.
 
   ```sql
   GRANT DATABASE ROLE SNOWFLAKE.CORTEX_AGENT_USER
+    TO ROLE <mcp_access_role>;
+  ```
+
+- If the existing Agent uses Cortex Analyst tools, use the same database-role
+  grant authority to run:
+
+  ```sql
+  GRANT DATABASE ROLE SNOWFLAKE.CORTEX_ANALYST_USER
     TO ROLE <mcp_access_role>;
   ```
 
@@ -487,8 +503,10 @@ limits — see [Snowflake's MCP documentation](https://docs.snowflake.com/en/use
 - **Indexes:** `https://docs.snowflake.com/llms.txt` and
   `https://docs.snowflake.com/en/user-guide/snowflake-cortex/llms.txt`.
 
-All sources were re-observed at `2026-08-11T18:36:01Z`. The official
-pages and indexes remained reachable, and the setup facts above were unchanged.
+The 15 sources requested by GRW-626 were re-observed at
+`2026-12-18T03:37:28Z`. The official pages and indexes remained reachable. The
+changes to Cortex Analyst access, secondary-role behavior, and generated Agent
+run-management tools are reflected above.
 
 - `https://docs.snowflake.com/llms.txt` — documentation-property inventory and
   account URL guidance.
