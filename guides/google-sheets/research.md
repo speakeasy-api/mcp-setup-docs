@@ -1,33 +1,36 @@
 ---
 research_version: 1
 slug: google-sheets
-researched_at: 2026-07-29T20:37:05Z
+researched_at: 2026-12-18T00:00:00Z
 ---
 
 # Google Sheets — Research Dossier
 
 ## Server facts
 
-- Remote URL: `https://sheetsmcp.googleapis.com/mcp/v1`.
+- Primary remote URL: `https://sheetsmcp.googleapis.com/mcp/v1`. Google documents
+  `https://sheetsmcp.googleapis.com/mcp/v1self` as a limited fallback for MCP
+  hosts that cannot show form-elicitation approval prompts. The fallback omits
+  tools that always require approval, and specific remaining calls can still
+  require approval and fail in a host without elicitation support.
 - Transport: `streamable-http`. Google labels it **HTTP**. A direct MCP
   `initialize` request over HTTPS POST returned HTTP 200 and an MCP JSON
   response during this run.
-- Launch stage: Developer Preview. Re-verified `2026-09-30T21:25:45Z`: the
-  Sheets setup page lists "Membership in the Google Workspace Developer
-  Preview Program" as a prerequisite, so enrollment is a setup step
-  ({#join-developer-preview}). This supersedes the earlier note that no
-  preview-enrollment step was documented.
+- Launch stage: Generally Available. Google announced general availability on
+  November 24, 2026. The current Sheets-specific and shared Workspace setup
+  pages require a Google Cloud project but not Developer Preview enrollment.
 - Enable both **Google Sheets API** (`sheets.googleapis.com`) and
-  **Google Sheets MCP API** (`sheetsmcp.googleapis.com`) in one Google Cloud
+  **Sheets MCP API** (`sheetsmcp.googleapis.com`) in one Google Cloud
   project. Enabling APIs requires `serviceusage.services.enable`, normally
   supplied by **Service Usage Admin** or **Owner**.
 - Authentication Option: OAuth 2.0 with a manually registered
   **Web application** client, **Client ID**, and **Client secret**. Google and
   Google Cloud MCP servers do not support Dynamic Client Registration or OAuth
   Client ID Metadata Documents.
-- Each connecting principal needs **MCP Tool User** (`roles/mcp.toolUser`) on
-  the project. The Sheets server respects the signed-in user's existing Google
-  Sheets and Drive permissions and governance controls.
+- Google Workspace MCP servers do not require **MCP Tool User**. Each
+  connecting user authorizes the configured OAuth scopes, and the Sheets server
+  respects that user's existing Google Sheets and Drive permissions and
+  governance controls.
 - Google's Sheets setup page requires these scopes:
   - `https://www.googleapis.com/auth/drive.readonly`
   - `https://www.googleapis.com/auth/drive.file`
@@ -45,11 +48,11 @@ researched_at: 2026-07-29T20:37:05Z
 
 ## Credential flow
 
-An administrator uses one Google Cloud project for API enablement, IAM grants,
-the OAuth consent screen, and the OAuth client. They need permission to enable
-services, grant project roles, configure Google Auth platform, and create OAuth
-credentials. Each connecting user needs **MCP Tool User** and access to the
-intended spreadsheets.
+An administrator uses one Google Cloud project for API enablement, the OAuth
+consent screen, and the OAuth client. They need permission to enable services,
+configure Google Auth Platform, and create OAuth credentials. Each connecting
+user needs access to the intended spreadsheets and authorizes the configured
+OAuth scopes.
 
 Create a **Web application** OAuth client. Enter
 `{{ gram.oauth.callback_url }}` directly under **Authorized redirect URIs**.
@@ -72,66 +75,28 @@ Sign in at `https://console.cloud.google.com`. In the console toolbar, use the
 resource selector to select the project that will own this configuration. Keep
 that project selected throughout the Google steps.
 
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-- Re-verified at `2026-09-30T21:25:45Z`: Google's Sheets MCP setup page lists "Membership in
-  the Google Workspace Developer Preview Program" as the first prerequisite,
-  and the program page lists the **Sheets MCP server** among its preview
-  features.
-- Open `https://developers.google.com/workspace/preview` and review the
-  **Developer Preview Program Terms** with the application or security owner.
-- Click **Apply to join the Developer Preview Program**. The form requests
-  "Google Workspace account and Google Cloud project information"; Google does
-  not publish its exact field labels, so the submit control is rendered as
-  "visible or equivalent". Agree to the terms only with organizational
-  approval.
-- Wait for the project-registration confirmation. Google says "The whole
-  process should be done within a couple of days."
-- Result and transition: the registered project is used for every Google
-  Cloud step that follows.
-- Values entered: organization-specific Workspace account and Cloud project
-  information. Values copied: none.
-- Screenshot note: the program page with **Sheets MCP server** listed under
-  **Latest features**; do not capture application-form data.
-
 ### Enable the Google Sheets APIs {#enable-google-sheets-apis}
 
 - Open **APIs & Services** > **API Library**.
 - In **Search for APIs & Services**, search for `Google Sheets API`, open
   **Google Sheets API**, and click **Enable**. If already enabled, continue.
 - Reopen **APIs & Services** > **API Library**. Search for
-  `Google Sheets MCP API`, open **Google Sheets MCP API**, and click
+  `Sheets MCP API`, open **Sheets MCP API**, and click
   **Enable**. If already enabled, continue.
 - Permission gate: the administrator needs
   `serviceusage.services.enable`, normally through **Service Usage Admin** or
   **Owner**.
-- Result and transition: both required services are enabled. Next, open the
-  project's **IAM** page.
+- Result and transition: both required services are enabled. Next, configure
+  the OAuth consent screen.
 - Values entered: the two API names. Values copied: none.
-- Screenshot note: **Google Sheets MCP API** showing its enabled state.
-
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-- Go to `https://console.cloud.google.com/iam-admin/iam` and confirm the same
-  project is selected. This opens **IAM**.
-- Click **Grant access**.
-- In **New principals**, enter a connecting user's Google Account email.
-- Click **Select a role**, search for `MCP Tool User`, select
-  **MCP Tool User**, and click **Save**.
-- Repeat for each connecting user. Google's IAM procedure names **Project IAM
-  Admin** as the role required to grant project roles.
-- Result and transition: users can make MCP calls subject to their existing
-  Sheets and Drive access. Next, configure **Google Auth platform**.
-- Values entered: user emails and **MCP Tool User**. Values copied: none.
-- Screenshot note: **Grant access** with **New principals** and
-  **MCP Tool User** visible.
+- Screenshot note: **Sheets MCP API** showing its enabled state.
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
 - Warning: Google says an OAuth consent screen cannot be removed after it is
   configured.
-- Open **Google Auth platform** > **Branding**. If the page says
-  **Google Auth platform not configured yet**, click **Get Started**.
+- Open **Google Auth Platform** > **Branding**. If the page says
+  **Google Auth Platform not configured yet**, click **Get Started**.
 - In the first-time wizard:
   1. Under **App Information**, enter `Sheets MCP Server` in **App name**,
      choose a monitored **User support email**, and click **Next**.
@@ -143,7 +108,7 @@ that project selected throughout the Google steps.
   4. Under **Finish**, review the Google API Services User Data Policy. With
      application or security-owner approval, select **I agree to the Google API
      Services: User Data Policy**, click **Continue**, and click **Create**.
-- If Google Auth platform was already configured, retain its approved
+- If Google Auth Platform was already configured, retain its approved
   **Branding** and **Audience** and continue to **Data Access**.
 - Open **Data Access** and click **Add or Remove Scopes**.
 - Under **Manually add scopes**, paste the four scope URLs from Server facts.
@@ -161,19 +126,19 @@ that project selected throughout the Google steps.
 
 ### Create the OAuth client {#create-oauth-client}
 
-- Open **Google Auth platform** > **Clients**, then click **Create client**.
+- Open **Google Auth Platform** > **Clients**, then click **Create Client**.
 - In **Application type**, select **Web application**.
 - In **Name**, enter a recognizable name such as
   `Speakeasy AI Control Plane`.
 - Under **Authorized redirect URIs**, click **+ Add URI** and enter
   `{{ gram.oauth.callback_url }}` in **URIs**. **Authorized JavaScript
   origins** is not needed for this hosted server-side flow.
-- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
+- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-18).
 - Warning: prepare an approved secret store before clicking **Create**. The
   next dialog permits the client secret to be copied only once.
 - Click **Create**. This opens **OAuth 2.0 client created**.
 - Values entered: application type, name, and callback URL.
-- Screenshot note: **Create client** with **Web application** and the callback
+- Screenshot note: **Create Client** with **Web application** and the callback
   template under **Authorized redirect URIs**.
 
 ### Copy the OAuth credentials {#copy-oauth-credentials}
@@ -190,145 +155,144 @@ that project selected throughout the Google steps.
 
 ## Speakeasy setup
 
-Transcluded from `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`),
-re-rendered at `2026-09-30T21:25:45Z`. The fixed anchors are carried verbatim. This replaces
-the retired **Authentication** / **Attach Remote Identity Provider** flow.
+Transcluded from `doctrine/speakeasy-setup.md`, whose dashboard labels were
+checked against `speakeasy-api/aicp` `main` at
+`47051c969bc874b43e70533dad6353f7ea5b4437`, observed on `2026-12-18`.
+The fixed anchors are carried verbatim.
 
 Per-guide values:
 
-- Remote URL: `https://sheetsmcp.googleapis.com/mcp/v1` (shared public endpoint, not tenanted).
-- Add-server path: Custom remote only (**Hosted remotely**). Catalog lookup absent for `google-sheets` and `google sheets`.
-- Authentication Option: `oauth-client` (OAuth) → **User Identity**. Client
-  ID and Client secret come from {#copy-oauth-credentials}.
-- Probe outcome (`2026-09-30T21:25:45Z`): an unauthenticated JSON-RPC `initialize` POST with
-  `Accept: application/json, text/event-stream` returned HTTP 200 with a
-  result (protocol `2025-06-18`), not a 401. The create form therefore
-  preselects **No Identity**; the reader must select **User Identity**.
-- PRM: `https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  names issuer `https://accounts.google.com/`. The dashboard's discovery
-  probes this path-suffixed location (the origin-root location returns an
-  error), so the provider picker preselects the Google provider or badges it
-  **Will be created**.
-- Registration: `https://accounts.google.com/.well-known/oauth-authorization-server`
-  advertises no `registration_endpoint` and no
-  `client_id_metadata_document_supported`; Google states its remote MCP
-  servers support neither DCR nor CIMD. The dashboard defaults to **Manual**
-  (or **Existing client** when one exists). Registration choice: **Manual**.
-  Automatic configuration at creation cannot register a client, so the server
-  is saved **Disabled** and must be enabled under **Settings > Danger Zone >
-  Server Availability** after the Identity section is saved.
-- Token endpoint auth: the issuer advertises `client_secret_post` and
-  `client_secret_basic`; the dashboard picks the method automatically.
-- PRM `scopes_supported`: `https://www.googleapis.com/auth/drive.readonly`, `https://www.googleapis.com/auth/spreadsheets.readonly`, `https://www.googleapis.com/auth/drive`, `https://www.googleapis.com/auth/spreadsheets`. This is
-  broader than the consent-screen configuration (full `drive`), so **Scope**
-  must not be left blank.
-- Scope string for **Advanced > Scope** (space-separated, one line):
-  `https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/spreadsheets`
-- Further-reading URL: the provider's MCP setup page listed in Provenance.
+- Primary remote URL: `https://sheetsmcp.googleapis.com/mcp/v1` (shared public
+  endpoint, not tenanted). Limited fallback URL:
+  `https://sheetsmcp.googleapis.com/mcp/v1self`. Google documents the fallback
+  for MCP hosts that cannot show form-elicitation approval prompts. It omits
+  tools that always require approval; specific remaining calls can still
+  require approval and do not work through a host without elicitation support.
+- Add-server path: `speakeasy_add_server: custom-remote`; catalog lookup is
+  absent. Render only **Hosted remotely**.
+- Authentication Option: `oauth-client` → **User identity**.
+- Probe outcome (`2026-12-18`): unauthenticated JSON-RPC `initialize` POSTs to
+  both `/mcp/v1` and `/mcp/v1self`, with `Accept: application/json,
+  text/event-stream`, returned HTTP 200 with results using protocol `2025-06-18`. The create form can therefore preselect
+  **No identity**; the reader must select **User identity**.
+- PRM:
+  `https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
+  and
+  `https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
+  name issuer `https://accounts.google.com/` and advertise the four
+  product-documented scopes plus full Drive access.
+- Issuer metadata
+  (`https://accounts.google.com/.well-known/oauth-authorization-server`):
+  issuer `https://accounts.google.com`, authorization endpoint
+  `https://accounts.google.com/o/oauth2/v2/auth`, token endpoint
+  `https://oauth2.googleapis.com/token`, no `registration_endpoint`, and no
+  `client_id_metadata_document_supported`. Discovery works, so the dashboard
+  can match the Google Authorization Server; no custom-provider route is
+  needed.
+- Registration choice: **Manual** because the issuer advertises neither CIMD
+  nor DCR. Creation with **User identity** leaves the server disabled until a
+  credential is added under **Settings > Sign-in > Credentials** and the
+  server is enabled under **Settings > General > Availability**.
+- For a new credential, choose **Each person's own account** and **New from
+  scratch**, then confirm the **Authorization Server** is
+  `https://accounts.google.com` and, if shown, **Client type** is **Manual**.
+- Credential fields: a recognizable **Name**, plus **Client ID** and **Client
+  secret** from {#copy-oauth-credentials}; Google requires the secret even if
+  the dashboard describes it as optional.
+- Under **Scopes**, enter this value on one line:
+  `https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/spreadsheets`.
+  Blank is not safe because the PRM also advertises full
+  `https://www.googleapis.com/auth/drive`, which the consent screen does not
+  configure.
+- Redirect URI: credential setup does not display it;
+  {#create-oauth-client} registers `{{ gram.oauth.callback_url }}`.
+- First connection: use an account with access to the intended Sheets and
+  Drive files. An External app in **Testing** also requires that account under
+  **Test users**.
+- Screenshot notes: **New remote MCP server** after **Verify connectivity**
+  with **User identity** selected; **Settings > Sign-in > Credentials** with
+  the Google Authorization Server, **Manual**, and credentials redacted.
+- Further-reading URL:
+  `https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server`.
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-Under **MCP Gateway**, select **MCP**, click **Add new**, and choose **Hosted
-remotely**. On **New remote MCP server**, paste `https://sheetsmcp.googleapis.com/mcp/v1` into **MCP server
-URL**, leave **User session issuer** at its default, and click **Verify
-connectivity**. Under **Identity**, select **User Identity** (the page
-preselects **No Identity** for this 200-unauthenticated server). Leave
-**Guardrails** off if it appears, then click **Save**. The result keeps the
-server **Disabled** and says to finish setup in **Settings > Identity**; this
-is expected for Manual registration.
-
-Screenshot note: **New remote MCP server** with the URL verified and **User
-Identity** selected.
+Use the **Hosted remotely** path with **User identity** selected at creation,
+using the primary URL above. The server remains disabled while credential setup
+is incomplete. If users need to edit shared sheets that might require approval,
+use the limited `/mcp/v1self` fallback at creation instead. Actions that still
+require approval do not work through Speakeasy because it cannot show Google's
+form-elicitation prompt.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
-Open **Settings** > **Identity**. Confirm **User Identity**. In **Choose an
-identity provider**, confirm the Google provider (`https://accounts.google.com/`)
-or pick it via **Search identity providers…**. Choose **Manual**. Paste
-**Client ID** and **Client secret** from {#copy-oauth-credentials}; Google requires the
-secret despite the "Optional" placeholder. Under **Advanced > Scope**, enter the
-scope string above and do not leave it blank. Click **Save**. Then open
-**Settings > Danger Zone > Server Availability** and turn on **Enable MCP
-server** so it shows **Enabled**.
-
-This surface does not display the redirect URI; {#create-oauth-client}
-registers `{{ gram.oauth.callback_url }}` directly.
-
-On first use, Google's browser authorization prompt appears. The account must
-hold **MCP Tool User** ({#grant-mcp-tool-user}) and, for an External app in
-**Testing**, be listed under **Test users**.
-
-Screenshot note: **Settings > Identity** with **User Identity**, the Google
-provider, and **Manual** selected; values redacted.
+Under **Settings > Sign-in > Credentials**, keep a matching enabled credential
+or add one with **Each person's own account**, **New from scratch**, the Google
+Authorization Server, and **Manual** client type. Enter the client values and
+explicit scopes above, then select **Add credential**. If the server remains
+disabled, use **Settings > General > Availability** to select **Enabled**, then
+save and continue if prompted.
 
 ## Open questions
 
-- The Sheets setup page requires `drive.readonly`, `drive.file`,
-  `spreadsheets.readonly`, and `spreadsheets`, while the endpoint's current
-  protected-resource metadata advertises `drive.readonly`, `drive`,
-  `spreadsheets.readonly`, and `spreadsheets`. This Dossier follows the
-  product-specific setup page for the manual override. Public documentation
-  does not confirm whether the PRM scope set alone provides equivalent Drive
-  access, so **Advanced > Scope** is set explicitly.
+None. The product-specific setup page supplies the four scopes used for the
+manual override. The protected-resource metadata also advertises full Drive
+access, so leaving **Scopes** blank would exceed that documented set.
 
 ## Provenance
 
 Documentation-property sweep:
 
-- `developers.google.com` — primary Google Workspace developer property;
-  Sheets MCP setup, shared Workspace MCP setup, OAuth consent, security, and
-  release notes were used. `/llms.txt` returned 404.
-- `docs.cloud.google.com` and `cloud.google.com` — Google MCP authentication,
-  Service Usage, project, and IAM documentation were used.
-- `support.google.com/cloud` — Google Auth platform Audience and Data Access
+- `developers.google.com` — the Sheets-specific setup page and shared Workspace
+  setup page establish the current generally available flow; OAuth consent,
+  security, and release notes supply supporting facts.
+- `docs.cloud.google.com` and `cloud.google.com` — authentication distinguishes
+  Google Workspace from Google Cloud MCP IAM requirements; Service Usage,
+  project, and IAM pages confirm current console labels.
+- `support.google.com/cloud` — Google Auth Platform Audience and Data Access
   behavior was used.
-- `support.google.com/a` — Workspace app-access controls were swept; they can
-  independently restrict OAuth access but are not a universal setup step.
-- Google Cloud supported-products documentation was swept; the newer
-  Workspace release note supplies the Sheets-specific preview status.
+- `support.google.com/a` redirects to `knowledge.workspace.google.com`; current
+  Workspace app-access controls can independently restrict OAuth access but are
+  not a universal setup step.
 - `doctrine/speakeasy-setup.md` supplies Speakeasy labels and fixed anchors.
 
-All sources were observed at `2026-07-29T20:37:05Z`:
+All public sources below were observed on `2026-12-18`:
 
 - `https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server`
-  — URL, HTTP transport, APIs, OAuth, consent values, scopes, client creation,
-  security warning, and further-reading URL.
+  — generally available multi-user setup, APIs, OAuth consent values, scopes,
+  AI-agent Web client creation, credentials, remote URL, and troubleshooting.
 - `https://developers.google.com/workspace/guides/configure-mcp-servers` —
-  shared Workspace endpoints, enablement, scopes, and authentication.
+  generally available Workspace setup, hosted endpoints, enablement, OAuth, and
+  the distinction between GA and Developer Preview servers.
+- `https://developers.google.com/workspace/guides/mcp-elicitation` — the primary
+  `/mcp/v1` endpoint, limited `/mcp/v1self` fallback, omitted approval-dependent
+  tools, and the possibility that remaining calls can still require approval.
 - `https://developers.google.com/workspace/guides/configure-oauth-consent` —
   consent wizard, audience, scopes, test users, and irreversibility.
 - `https://developers.google.com/workspace/guides/configure-mcp-security` —
-  prompt/response screening requirement.
-- `https://developers.google.com/workspace/release-notes` — July 13, 2026
-  Developer Preview announcement.
+  required prompt/response screening and the documented Model Armor option.
+- `https://developers.google.com/workspace/release-notes` — July 13 Developer
+  Preview, October AI-agent client enforcement, November 24 general
+  availability, and November 26 additional generally available Sheets tools.
 - `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers` —
-  MCP Tool User, manual registration, web-client fields, and one-time secret.
+  Google Workspace servers do not require **MCP Tool User**; manual Web-client
+  fields and one-time client-secret handling.
 - `https://cloud.google.com/service-usage/docs/enable-disable` — API Library,
   API search, **Enable**, resource selector, and required permission.
 - `https://cloud.google.com/resource-manager/docs/creating-managing-projects`
-  — project prerequisite and project-creation permission.
-- `https://docs.cloud.google.com/iam/docs/grant-role-console` — IAM entry,
-  **Grant access**, **New principals**, role selection, and **Save**.
+  — project prerequisite, **Create project**, and project-creation permission.
+- `https://docs.cloud.google.com/iam/docs/grant-role-console` — current IAM
+  console labels; the Sheets-specific flow does not require this grant.
 - `https://support.google.com/cloud/answer/15549945` — Audience, Testing cap,
-  and seven-day expiry.
+  and seven-day expiry for the scopes used here.
 - `https://support.google.com/cloud/answer/15549135` — **Data Access**,
   **Add or Remove Scopes**, manual scopes, and **Update**.
-- `https://support.google.com/a/answer/7281227` — organization app controls.
-- `https://sheetsmcp.googleapis.com/mcp/v1` — endpoint observation:
-  MCP `initialize` over HTTPS POST returned HTTP 200.
-- `https://sheetsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  — authorization server, bearer method, resource URL, and advertised scopes.
-- `https://accounts.google.com/.well-known/oauth-authorization-server` —
-  authorization/token endpoints and no registration endpoint.
-- `doctrine/speakeasy-setup.md` — Custom remote and Manual OAuth flow.
-- `doctrine/personas/it-admin.md` — browser-only achievability requirements.
+- `https://support.google.com/a/answer/7281227` — redirects to the current
+  Workspace app-access controls, including **Manage App Access** and AI-agent
+  user-review controls.
 
-Re-observed at `2026-09-30T21:25:45Z` (identity-section refresh): the product MCP setup page,
-`https://developers.google.com/workspace/guides/configure-mcp-servers`,
-`https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers`, the MCP
-endpoint `initialize` probe, the path-suffixed PRM, Google's
-authorization-server metadata, and `doctrine/speakeasy-setup.md` (gram
-`68b3f78`). Newly drawn from:
-
-- `https://developers.google.com/workspace/preview` — Developer Preview
-  Program terms, apply action, form contents, timeline, and listed MCP servers.
+Endpoint observations revalidated on `2026-12-18` and recorded in `meta.yaml`
+establish both MCP endpoints' `initialize` responses, protected-resource
+metadata, and Google authorization server. `doctrine/speakeasy-setup.md` supplies the Custom remote and Manual
+OAuth flow, and `doctrine/personas/it-admin.md` supplies browser-only
+achievability requirements.
