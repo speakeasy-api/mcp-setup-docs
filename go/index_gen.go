@@ -62,6 +62,7 @@ var generatedSlugs = []GuideSlug{
 	"sentry",
 	"slack",
 	"snowflake",
+	"speakeasy-gmail",
 	"speakeasy-google-sheets",
 	"speakeasy-google-slides",
 	"vanta",
@@ -913,6 +914,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"speakeasy-gmail": {
+		Slug:               "speakeasy-gmail",
+		Title:              "Speakeasy-hosted Gmail",
+		Summary:            "Speakeasy-hosted MCP server for searching, reading, and drafting Gmail messages.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.speakeasy/google-gmail"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://catalog.speakeasy.com/gmail/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "google-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"speakeasy-google-sheets": {
 		Slug:               "speakeasy-google-sheets",
 		Title:              "Google Sheets via Speakeasy",
@@ -1079,6 +1094,7 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"com.pulsemcp.mirror/xdevplatform-xmcp": "x",
 	"com.pulsemcp.mirror/zapier":            "zapier",
 	"com.speakeasy/google-drive":            "google-drive-speakeasy-hosted",
+	"com.speakeasy/google-gmail":            "speakeasy-gmail",
 	"com.speakeasy/google-sheets":           "speakeasy-google-sheets",
 	"com.speakeasy/google-slides":           "speakeasy-google-slides",
 	"com.x.docs/mcp":                        "x-docs",
@@ -1182,6 +1198,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://catalog.speakeasy.com/drive/mcp": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
+	"https://catalog.speakeasy.com/gmail/mcp": {
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
 	"https://catalog.speakeasy.com/m365/mcp": {
 		{Guide: "microsoft-365", Remote: "hosted"},
@@ -1556,6 +1575,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"ChatGPT Connector": {
 		{Guide: "bamboohr", Remote: "tenant"},
 	},
+	"Choose Gmail API scopes": {
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
+	},
 	"Choose Google Docs API scopes": {
 		{Guide: "google-docs", Remote: "hosted"},
 	},
@@ -1640,6 +1662,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
+	"Configure OAuth clients for AI agents": {
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
+	},
 	"Configure OAuth consent": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
@@ -1686,6 +1711,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Configure the Drive MCP server": {
 		{Guide: "google-drive", Remote: "hosted"},
+	},
+	"Configure the Gmail MCP server": {
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
 	"Configure the Google Workspace MCP servers": {
 		{Guide: "google-docs", Remote: "hosted"},
@@ -1781,6 +1809,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
 	"Cortex Agents access control and authentication": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
@@ -2063,6 +2092,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "elevenlabs", Remote: "india"},
 		{Guide: "elevenlabs", Remote: "singapore"},
 	},
+	"Gmail": {
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
+	},
 	"Gmail MCP protected-resource metadata": {
 		{Guide: "gmail", Remote: "gmail"},
 	},
@@ -2107,6 +2139,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Google OpenID Connect discovery": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
+	"Google OpenID Connect metadata": {
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
 	"Google OpenID configuration": {
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
@@ -3161,6 +3196,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "wiz", Remote: "hosted"},
 		{Guide: "x-docs", Remote: "docs"},
 		{Guide: "x", Remote: "hosted"},
+	},
+	"Speakeasy-hosted Gmail setup guide": {
+		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
 	"Speakeasy-hosted Google Sheets MCP endpoint": {
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
