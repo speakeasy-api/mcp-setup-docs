@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: google-calendar-speakeasy-hosted
+title: Google Calendar (Speakeasy-hosted)
+summary: Connect Speakeasy's hosted Google Calendar MCP server to read events and check availability through each person's Google account.
+aliases:
+  - com.speakeasy/google-calendar
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-client
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: Client ID
+          setup:
+            - external.md#create-oauth-client
+        - id: client-secret
+          label: Client secret
+          setup:
+            - external.md#create-oauth-client
+  requirements:
+    - id: google-cloud-project
+      description: A Google Cloud project whose administrator can enable the Google Calendar API, configure the Google Auth platform, and create OAuth credentials
+    - id: google-account-access
+      description: Google accounts with access to the calendars they need and, for an External app in Testing, membership in the app's test users
+    - id: workspace-policy-access
+      description: When Workspace API controls restrict Calendar scopes or unconfigured apps, a Service Settings administrator who can allow the OAuth client
+    - id: speakeasy-permission
+      description: Permission to add a remote MCP server and configure credentials in the intended Speakeasy project
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://catalog.speakeasy.com/calendar/mcp
+    transport: streamable-http
+    tenanted: false
+    authentication:
+      - oauth-client
+    provenance:
+      - source: speakeasy-source
+        locator: https://github.com/speakeasy-api/aicp/tree/main/server/internal/mcpregistry/catalogue/entries/com.speakeasy/google-calendar
+        name: Speakeasy Google Calendar catalogue entry
+        classification: official
+        observed_at: "2026-12-18T06:37:02Z"
+provenance:
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server
+    name: Configure the Calendar MCP server
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/create-project
+    name: Create a Google Cloud project
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/enable-apis
+    name: Enable Google Workspace APIs
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/configure-oauth-consent
+    name: Configure OAuth consent
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/create-credentials
+    name: Create access credentials
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/calendar/api/guides/api-specific-auth
+    name: Choose Google Calendar API scopes
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549945?hl=en
+    name: Google Auth platform audience settings
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257?hl=en
+    name: OAuth client settings
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-documentation
+    locator: https://support.google.com/a/answer/7281227?hl=en
+    name: Control third-party and internal app access
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: provider-metadata
+    locator: https://accounts.google.com/.well-known/openid-configuration
+    name: Google OpenID Connect discovery
+    classification: official
+    observed_at: "2026-12-18T06:37:02Z"
+  - source: repository-doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical file
+    observed_at: "2026-12-18T06:37:02Z"
