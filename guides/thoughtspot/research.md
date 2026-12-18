@@ -60,13 +60,27 @@ Obtain the exact HTTPS URL of the ThoughtSpot application instance and confirm t
 
 ## Speakeasy setup
 
+### Guided setup {#guided-setup}
+
+The paired ThoughtSpot wizard starts from **Add** in the catalogue. Adding the entry creates the ThoughtSpot server in a disabled state and routes the administrator to **Setup**. The wizard then:
+
+1. Presents the setup plan.
+2. Opens `https://agent.thoughtspot.app/clients` and supplies the Speakeasy API callback URL for **Redirect URIs**. It instructs the administrator to enter the intended **ThoughtSpot Instance URL** when they want to bind sign-in to that instance, keep `client_secret_basic`, leave scope blank, select `authorization_code` and `refresh_token`, select response type `code`, register the client, and copy the one-time **OAuth Client ID** and **OAuth Client Secret**.
+3. Uses the shared credential flow to create or reuse the custom authorization server at `https://agent.thoughtspot.app`, commit the Manual per-user client, sign in, and test the connection before setup completes.
+
+The wizard does not change ThoughtSpot's OAuth requirements or make automatic DCR available; it guides the supported manual registration and shared credential flow. [paired AICP wizard PR #922; ThoughtSpot registration form; authorization-server metadata; current AICP guided-setup and credential product-source behavior; observed 2026-12-18]
+
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-Use the ThoughtSpot catalogue entry only. Choose **User identity** because OAuth is delegated per person. The entry contains only `https://agent.thoughtspot.app/mcp`; there is no guided setup wizard, and the catalogue auth fields are intentionally omitted because automatic discovery fails. [GRW-597 catalogue decision; `doctrine/speakeasy-setup.md`; observed 2026-12-18]
+For the manual fallback, use the ThoughtSpot catalogue entry only. Choose **User identity** because OAuth is delegated per person. The entry contains only `https://agent.thoughtspot.app/mcp`, and its authentication-discovery fields remain omitted because automatic discovery fails. [GRW-597 catalogue decision; paired AICP wizard PR #922; `doctrine/speakeasy-setup.md`; observed 2026-12-18]
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
 From the ThoughtSpot server's **Settings > Sign-in > Credentials**, select **Add credential**, choose **Each person's own account** and **New from scratch**, then open **Choose an authorization server** and select **Create a custom authorization server**. On the authorization-server page, select **New Authorization Server**, enter issuer `https://agent.thoughtspot.app`, select **Discover**, and verify authorization endpoint `/authorize` and token endpoint `/token`. Selecting **Create** opens the new authorization server's detail page; select **Clients**, then **New Client**. Add a client for **Each user**, select client type **Manual**, enter the copied client ID and required secret, choose `client_secret_basic`, leave the scope override blank, and select **Create**. The client sheet closes on the **Clients** tab. Return to the ThoughtSpot server, select **Add credential**, choose **Each person's own account** and **New from existing**, then use **Copy from (required)** to choose the new client and select **Add credential** to submit. Enable the server and have each person sign in. [authorization-server metadata; current AICP authorization-server and credential product-source precedent; `doctrine/speakeasy-setup.md`; observed 2026-12-18]
+
+### Verify the intended instance {#verify-intended-instance}
+
+After either setup path signs the user in, search for a known worksheet or model with the read-only object search and confirm that the expected result appears. A missing expected result can indicate that OAuth used the wrong ThoughtSpot instance; confirm the instance URL, reconnect, and repeat the same search. [ThoughtSpot MCP Server with Spotter 3 capabilities, Find a ThoughtSpot object; MCP Server repository, `SearchObjectsInputSchema`; observed 2026-12-18]
 
 ## Setup-affecting constraints
 
@@ -81,11 +95,11 @@ From the ThoughtSpot server's **Settings > Sign-in > Credentials**, select **Add
 
 - Automatic DCR through the catalogue could not be completed because the MCP endpoint does not expose protected-resource metadata. The documented manual path avoids that discovery dependency.
 - Browser authorization was not completed because it requires a human ThoughtSpot account and compatible application instance. Registration-form labels and behavior were verified publicly; the final consent controls are not claimed.
-- The paired catalogue entry is represented by GRW-597 and is not copied from private catalogue content. It includes only the fixed `/mcp` endpoint and omits authentication-discovery fields.
+- The paired catalogue and guided setup are represented by GRW-597 and AICP PR #922 and are not copied from private catalogue content. The entry still includes only the fixed `/mcp` endpoint and omits authentication-discovery fields; the wizard guides manual registration rather than adding discovery.
 
 ## Operator decisions
 
-- Install ThoughtSpot from the catalogue with **User identity** and only the fixed `/mcp` endpoint.
+- Prefer the paired guided setup from the ThoughtSpot catalogue; retain the manual **User identity** setup as a fallback for the same fixed `/mcp` endpoint.
 - Use manual OAuth registration with `client_secret_basic`, grants `authorization_code` and `refresh_token`, response type `code`, the Speakeasy callback, and no scope.
 - Associate the ThoughtSpot instance URL during registration to simplify each user's sign-in.
 - Create and discover a custom ThoughtSpot authorization server in Speakeasy, store the one-time client credentials as a Manual client, and attach that existing client to the server.
@@ -102,8 +116,8 @@ From the ThoughtSpot server's **Settings > Sign-in > Credentials**, select **Add
 4. ThoughtSpot, [MCP Server repository](https://github.com/thoughtspot/mcp-server), especially [`server.json`](https://github.com/thoughtspot/mcp-server/blob/main/server.json) and [`tool-definitions.ts`](https://github.com/thoughtspot/mcp-server/blob/main/src/servers/tool-definitions.ts), official, observed 2026-12-18. Establishes the registry endpoint and transport, the read-only object-search schema, manual registration, one-time credentials, and optional instance association.
 5. ThoughtSpot, [MCP OAuth Client Registration](https://agent.thoughtspot.app/clients), official, observed 2026-12-18. Establishes current registration labels, supported choices, and the default token authentication method.
 6. Live observations of `https://agent.thoughtspot.app/mcp`, both protected-resource metadata locations, and [authorization-server metadata](https://agent.thoughtspot.app/.well-known/oauth-authorization-server), official endpoint observations, observed 2026-12-18. Establishes the missing protected-resource metadata and the issuer, endpoints, methods, grants, response type, and PKCE methods.
-7. `doctrine/speakeasy-setup.md` and current AICP authorization-server/client product-source precedent, observed 2026-12-18. Establishes the catalogue path, custom authorization-server discovery, Manual client, existing-client attachment, and availability controls.
-8. GRW-597, observed 2026-12-18. Establishes the paired catalogue scope: fixed `/mcp` endpoint, no auth-discovery fields, and no wizard.
+7. `doctrine/speakeasy-setup.md` and current AICP guided-setup and authorization-server/client product-source precedent, observed 2026-12-18. Establishes the guided and manual catalogue paths, custom authorization-server discovery, Manual client, existing-client attachment, and availability controls.
+8. GRW-597 and paired [AICP wizard PR #922](https://github.com/speakeasy-api/aicp/pull/922), observed 2026-12-18. Establish the paired catalogue and wizard scope: fixed `/mcp` endpoint, no auth-discovery fields, guided manual OAuth registration, shared credential flow, sign-in, and connection test.
 
 ### Source records
 

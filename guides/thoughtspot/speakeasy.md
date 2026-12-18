@@ -1,5 +1,25 @@
 # Speakeasy setup
 
+## Guided setup (recommended) {#guided-setup}
+
+In the MCP Catalog, find **ThoughtSpot** and select **Add**. Speakeasy creates the server in a disabled state and opens **Setup**.
+
+1. Review the setup plan and continue to OAuth client registration.
+2. Open the link to ThoughtSpot's registration page at `https://agent.thoughtspot.app/clients`.
+3. Copy the **API callback URL** supplied by the wizard and paste it into ThoughtSpot's **Redirect URIs**.
+4. In **ThoughtSpot Instance URL (Optional)**, enter the intended instance URL to associate this client with that instance. If you leave it blank, each user must enter the instance URL during sign-in.
+5. Keep **Token Endpoint Auth Method** set to `client_secret_basic`.
+6. Leave **Scope (Optional)** blank.
+7. Under **Grant Types**, select `authorization_code` and `refresh_token`.
+8. Under **Response Types**, select `code`.
+9. Select **Register Client**, then immediately copy the one-time **OAuth Client ID** and **OAuth Client Secret** into the wizard. ThoughtSpot does not show these values again.
+10. Continue to the shared credential flow. Create or reuse the custom authorization server for `https://agent.thoughtspot.app`, then commit the Manual client for **Each user**.
+11. Sign in to ThoughtSpot and run the wizard's connection test. Complete setup only after the test succeeds.
+
+After setup completes, use the [read-only intended-instance check](#verify-intended-instance).
+
+## Manual setup in Speakeasy
+
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 1. In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**.
@@ -17,7 +37,7 @@ The catalogue entry uses only this fixed endpoint:
 https://agent.thoughtspot.app/mcp
 ```
 
-There is no guided setup wizard. The catalogue omits authentication-discovery fields because ThoughtSpot's MCP endpoint does not publish protected-resource metadata. Do not substitute ThoughtSpot's SSE, bearer-token, or versioned endpoints; they are not part of this catalogue entry.
+This manual path is the fallback when you do not use guided setup. The catalogue omits authentication-discovery fields because ThoughtSpot's MCP endpoint does not publish protected-resource metadata. Do not substitute ThoughtSpot's SSE, bearer-token, or versioned endpoints; they are not part of this catalogue entry.
 
 <!-- screenshot: ThoughtSpot catalogue entry with User identity selected -->
 
@@ -66,12 +86,14 @@ Finally attach that existing client to ThoughtSpot:
 
 The first time each person uses the server, ThoughtSpot opens in their browser for sign-in. If you associated the ThoughtSpot instance URL during client registration, ThoughtSpot uses that instance. If you left it blank, the user must enter the instance URL before signing in. Their existing ThoughtSpot permissions continue to control which models and tables they can access.
 
-After signing in, verify that the connection uses the intended ThoughtSpot instance:
+<!-- screenshot: ThoughtSpot Sign-in credentials using the agent.thoughtspot.app authorization server and existing Manual client; client values redacted -->
+
+## Verify the intended instance {#verify-intended-instance}
+
+After signing in through guided or manual setup, verify that the connection uses the intended ThoughtSpot instance:
 
 1. In the assistant, ask it to search for a worksheet or model that you know exists in the intended instance and return matching names. Tell it not to create or modify anything. This uses ThoughtSpot's read-only object search.
 2. Confirm that the expected worksheet or model appears in the response.
 3. If it does not appear, confirm the instance URL used during OAuth, reconnect the credential, and repeat the same search.
-
-<!-- screenshot: ThoughtSpot Sign-in credentials using the agent.thoughtspot.app authorization server and existing Manual client; client values redacted -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [ThoughtSpot's MCP documentation](https://developers.thoughtspot.com/docs/mcp-integration).
