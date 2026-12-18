@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: gc-ai
+title: GC AI
+summary: Connect GC AI so users can work with permitted files, projects, playbooks, and legal tasks through its hosted MCP server.
+aliases:
+  - ai.gc/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: provider-steps
+  requirements:
+    - id: gc-ai-account
+      description: Each connecting user has a GC AI account with access to the intended resources
+    - id: mcp-enabled
+      description: A GC AI organization admin enables the MCP server under Settings > API
+    - id: user-access
+      description: Each connecting user signs in with their own GC AI account
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://app.gc.ai/api/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-dcr
+    provenance:
+      - source: provider-documentation
+        locator: https://docs.gc.ai/api-reference/mcp/connecting
+        name: Connecting
+        classification: official
+        observed_at: "2026-12-18T02:38:28Z"
+      - source: endpoint-observation
+        locator: https://app.gc.ai/api/mcp
+        classification: official
+        observed_at: "2026-12-18T02:38:28Z"
+      - source: endpoint-observation
+        locator: https://app.gc.ai/.well-known/oauth-protected-resource/api/mcp
+        classification: official
+        observed_at: "2026-12-18T02:38:28Z"
+      - source: endpoint-observation
+        locator: https://app.gc.ai/.well-known/oauth-authorization-server
+        classification: official
+        observed_at: "2026-12-18T02:38:28Z"
+provenance:
+  - source: provider-documentation
+    locator: https://docs.gc.ai/api-reference/mcp/connecting
+    name: Connecting
+    classification: official
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: provider-documentation
+    locator: https://gc.ai/mcp
+    name: GC AI MCP
+    classification: official
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: provider-documentation
+    locator: https://docs.gc.ai/api-reference/mcp/surface-map
+    name: MCP tools surface map
+    classification: official
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: endpoint-observation
+    locator: https://app.gc.ai/api/mcp
+    classification: official
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: endpoint-observation
+    locator: https://app.gc.ai/.well-known/oauth-protected-resource/api/mcp
+    classification: official
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: endpoint-observation
+    locator: https://app.gc.ai/.well-known/oauth-authorization-server
+    classification: official
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: speakeasy-native-catalog
+    locator: ai.gc/mcp
+    name: GC AI
+    classification: official
+    status: paired catalogue entry with remote https://app.gc.ai/api/mcp
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: repository-observation
+    name: GC AI catalogue setup wizard
+    classification: official
+    status: paired AICP work for GRW-578
+    observed_at: "2026-12-18T02:38:28Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-18T02:38:28Z"
