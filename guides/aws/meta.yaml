@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: aws
+title: AWS
+summary: Connect AWS so users can access AWS services and current AWS guidance through the managed AWS MCP Server.
+aliases:
+  - aws.api/mcp
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-dcr
+      kind: oauth
+      client_registration: dynamic
+      upstream_setup: provider-steps
+  requirements:
+    - id: aws-account
+      description: AWS account with an existing IAM, IAM Identity Center, or federated identity for each person
+    - id: iam-administrator
+      description: AWS administrator access to grant the required AWS Sign-in OAuth permissions
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: us-east-1
+    url: https://aws-mcp.us-east-1.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+  - id: us-west-2
+    url: https://aws-mcp.us-west-2.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+  - id: ap-southeast-1
+    url: https://aws-mcp.ap-southeast-1.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+  - id: ap-southeast-2
+    url: https://aws-mcp.ap-southeast-2.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+  - id: ap-northeast-1
+    url: https://aws-mcp.ap-northeast-1.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+  - id: eu-central-1
+    url: https://aws-mcp.eu-central-1.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+  - id: eu-west-1
+    url: https://aws-mcp.eu-west-1.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+  - id: eu-west-2
+    url: https://aws-mcp.eu-west-2.api.aws/mcp
+    transport: streamable-http
+    authentication: [oauth-dcr]
+provenance:
+  - source: speakeasy-native-catalog
+    locator: aws.api/mcp
+    name: AWS
+    classification: official
+    version: 1.0.0
+    status: published
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: provider-documentation
+    locator: https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html
+    name: Setting up the AWS MCP Server
+    classification: official
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: provider-documentation
+    locator: https://docs.aws.amazon.com/agent-toolkit/latest/userguide/oauth-authentication.html
+    name: OAuth 2.1 authentication for AWS MCP Server
+    classification: official
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: provider-documentation
+    locator: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html
+    name: Adding and removing IAM identity permissions
+    classification: official
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: provider-documentation
+    locator: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtoviewandchangepermissionset.html
+    name: View and change a permission set
+    classification: official
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: provider-documentation
+    locator: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocreatepermissionset.html
+    name: Create a permission set
+    classification: official
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: endpoint-observation
+    locator: All eight aws-mcp.<region>.api.aws/mcp catalogue endpoints and matching OAuth discovery metadata
+    classification: official
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-18T06:17:19Z"
+  - source: doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    observed_at: "2026-12-18T06:17:19Z"
