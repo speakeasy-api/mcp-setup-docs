@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: google-calendar
-researched_at: 2026-08-29T15:13:24Z
+researched_at: 2026-12-18T03:07:56Z
 ---
 
 # Google Calendar — Research Dossier
@@ -377,10 +377,13 @@ organizational knowledge.
 
 ### Sources
 
-All public sources below were observed at `2026-08-29T15:13:24Z`. The Calendar
-setup page (scopes, endpoint; last updated 2026-09-18 UTC), the Developer
-Preview page, the PRM, and the Google authorization-server metadata were
-re-verified at `2026-09-30T21:25:46Z`.
+The eight Google Cloud and Google Help sources named in GRW-628—from the
+shared MCP authentication pages through the Workspace app-access page—were
+re-verified at `2026-12-18T03:07:56Z`. Their setup requirements and console
+paths remain consistent with this guide. The Calendar setup page (scopes, endpoint; last
+updated 2026-09-18 UTC), the Developer Preview page, the PRM, and the Google
+authorization-server metadata were last re-verified at
+`2026-09-30T21:25:46Z`.
 
 - `https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server`
   — hosted endpoint; HTTP transport label; required services and scopes; exact

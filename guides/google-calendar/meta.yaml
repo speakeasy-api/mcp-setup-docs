@@ -57,7 +57,7 @@ provenance:
     locator: https://support.google.com/cloud/answer/15549257#agentic-client
     name: Configure OAuth Clients for AI Agents
     classification: official
-    observed_at: "2026-12-10T18:21:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server
     name: Configure the Calendar MCP server
@@ -72,42 +72,42 @@ provenance:
     locator: https://docs.cloud.google.com/mcp/authenticate-mcp
     name: Authenticate to Google and Google Cloud MCP servers
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers
     name: Set up authentication for Google Cloud MCP servers
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://cloud.google.com/service-usage/docs/enable-disable
     name: Enable and disable services
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/iam/docs/grant-role-console
     name: Grant an IAM role by using the Google Cloud console
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549945?hl=en
     name: Manage App Audience
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549135?hl=en
     name: Manage App Data Access
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549257?hl=en
     name: Manage OAuth Clients
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-documentation
     locator: https://support.google.com/a/answer/7281227?hl=en
     name: Control which apps access Google Workspace data
     classification: official
-    observed_at: "2026-08-29T15:13:24Z"
+    observed_at: "2026-12-18T03:07:56Z"
   - source: provider-metadata
     locator: https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
     name: Google Calendar MCP protected-resource metadata
