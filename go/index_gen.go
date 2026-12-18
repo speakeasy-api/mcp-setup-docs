@@ -27,6 +27,7 @@ var generatedSlugs = []GuideSlug{
 	"fathom",
 	"fly",
 	"gc-ai",
+	"gem",
 	"github",
 	"gmail",
 	"gong",
@@ -60,6 +61,7 @@ var generatedSlugs = []GuideSlug{
 	"okta",
 	"pagerduty",
 	"pendo",
+	"pigment",
 	"plain",
 	"postman",
 	"salesforce",
@@ -413,6 +415,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Aliases:            []string{"ai.gc/mcp"},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://app.gc.ai/api/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+		},
+	},
+	"gem": {
+		Slug:               "gem",
+		Title:              "Gem",
+		Summary:            "Connect Gem so each person can use GeMCP with the Gem data, products, and actions their existing permissions allow.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.gem/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.gem.com/mcp", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
@@ -889,6 +905,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-cimd", Kind: "oauth", ClientRegistration: "cimd", UpstreamSetup: "none", SpeakeasySetup: "cimd"},
 		},
 	},
+	"pigment": {
+		Slug:               "pigment",
+		Title:              "Pigment",
+		Summary:            "Connect a Pigment workspace through its generated MCP endpoint so users can explore and analyze data allowed by their existing Pigment permissions.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{},
+		Remotes: []generatedRemote{
+			{ID: "workspace", URL: "https://pigment.app/api/mcp/public/{id}", Transport: "streamable-http", Tenanted: true},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
+		},
+	},
 	"plain": {
 		Slug:               "plain",
 		Title:              "Plain",
@@ -1178,6 +1208,7 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"com.cloudflare/mcp":                    "cloudflare",
 	"com.datadoghq/mcp":                     "datadog",
 	"com.egnyte/mcp-server":                 "egnyte",
+	"com.gem/mcp":                           "gem",
 	"com.googleapis.bigquery/mcp":           "google-big-query",
 	"com.googleapis.compute/mcp":            "google-compute-engine",
 	"com.microsoft/mcp":                     "microsoft-mcp-server-for-it-admins",
@@ -1440,6 +1471,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://mcp.fly.io": {
 		{Guide: "fly", Remote: "hosted"},
+	},
+	"https://mcp.gem.com/mcp": {
+		{Guide: "gem", Remote: "hosted"},
 	},
 	"https://mcp.getaugust.ai/mcp": {
 		{Guide: "august", Remote: "hosted"},
@@ -1962,6 +1996,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-production"},
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 	},
+	"Connect custom MCP Clients": {
+		{Guide: "pigment", Remote: "workspace"},
+	},
 	"Connect other MCP clients": {
 		{Guide: "amplitude", Remote: "eu"},
 		{Guide: "amplitude", Remote: "us"},
@@ -2300,6 +2337,27 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"GRANT privileges to role": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
+	},
+	"GeMCP FAQs and troubleshooting": {
+		{Guide: "gem", Remote: "hosted"},
+	},
+	"GeMCP endpoint": {
+		{Guide: "gem", Remote: "hosted"},
+	},
+	"GeMCP legal and security questions": {
+		{Guide: "gem", Remote: "hosted"},
+	},
+	"GeMCP prompt examples and use cases": {
+		{Guide: "gem", Remote: "hosted"},
+	},
+	"GeMCP protected-resource metadata": {
+		{Guide: "gem", Remote: "hosted"},
+	},
+	"Gem": {
+		{Guide: "gem", Remote: "hosted"},
+	},
+	"Gem authorization-server metadata": {
+		{Guide: "gem", Remote: "hosted"},
 	},
 	"Get Started with the NetSuite AI Connector Service": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
@@ -2679,6 +2737,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"MCP Reference: bigquery.googleapis.com": {
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
+	"MCP Server": {
+		{Guide: "pigment", Remote: "workspace"},
+	},
 	"MCP Server with Spotter 3 capabilities": {
 		{Guide: "thoughtspot", Remote: "hosted"},
 	},
@@ -2913,6 +2974,15 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"People API MCP reference": {
 		{Guide: "google-people", Remote: "hosted"},
+	},
+	"Pigment AI Plugins": {
+		{Guide: "pigment", Remote: "workspace"},
+	},
+	"Pigment catalogue entry": {
+		{Guide: "pigment", Remote: "workspace"},
+	},
+	"Pigment catalogue entry and guided setup": {
+		{Guide: "pigment", Remote: "workspace"},
 	},
 	"Plain": {
 		{Guide: "plain", Remote: "hosted"},
@@ -3266,6 +3336,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "datadog", Remote: "us3"},
 		{Guide: "datadog", Remote: "us5"},
 	},
+	"Set up GeMCP": {
+		{Guide: "gem", Remote: "hosted"},
+	},
 	"Set up Greenhouse MCP with supported AI tools": {
 		{Guide: "greenhouse", Remote: "hosted"},
 	},
@@ -3383,6 +3456,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Speakeasy MCP server Credentials section": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
+	"Speakeasy OAuth capability reference": {
+		{Guide: "gem", Remote: "hosted"},
+	},
 	"Speakeasy OAuth client capabilities": {
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
@@ -3454,6 +3530,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "fathom", Remote: "hosted"},
 		{Guide: "fly", Remote: "hosted"},
 		{Guide: "gc-ai", Remote: "hosted"},
+		{Guide: "gem", Remote: "hosted"},
 		{Guide: "github", Remote: "hosted"},
 		{Guide: "gong", Remote: "hosted"},
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -3553,6 +3630,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-calendar", Remote: "hosted"},
 		{Guide: "google-compute-engine", Remote: "hosted"},
 		{Guide: "google-drive", Remote: "hosted"},
+	},
+	"Supported tools": {
+		{Guide: "pigment", Remote: "workspace"},
 	},
 	"Tableau Next": {
 		{Guide: "salesforce", Remote: "data360-production"},
