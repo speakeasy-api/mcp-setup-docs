@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: thoughtspot
+title: ThoughtSpot
+summary: Connect ThoughtSpot so each user can query the models and tables their ThoughtSpot account is permitted to access.
+speakeasy_add_server: catalog
+aliases:
+  - app.thoughtspot/mcp-server
+credential_setup:
+  options:
+    - id: oauth-app
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: OAuth Client ID
+          setup:
+            - external.md#register-oauth-client
+        - id: client-secret
+          label: OAuth Client Secret
+          setup:
+            - external.md#register-oauth-client
+  requirements:
+    - id: compatible-instance
+      description: Access to a ThoughtSpot application instance running 10.11.0.cl or later, or 26.2.0.cl or later for Spotter 3 capabilities
+    - id: thoughtspot-account
+      description: A ThoughtSpot account that can sign in to the target instance and access the required models and tables
+    - id: content-privileges
+      description: Data-download and content-creation privileges when the user needs to create charts or dashboards
+    - id: instance-url
+      description: The exact HTTPS URL of the ThoughtSpot application instance to associate with the OAuth client or enter during sign-in
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://agent.thoughtspot.app/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-app
+    provenance:
+      - source: provider-documentation
+        locator: https://developers.thoughtspot.com/docs/connect-mcp-server-to-clients
+        name: Connecting MCP Server to clients
+        classification: official
+        observed_at: "2026-12-18T02:48:54Z"
+      - source: provider-repository
+        locator: https://github.com/thoughtspot/mcp-server/blob/main/server.json
+        name: ThoughtSpot MCP Server registry metadata
+        classification: official
+        observed_at: "2026-12-18T02:48:54Z"
+      - source: endpoint-observation
+        locator: https://agent.thoughtspot.app/mcp
+        classification: official
+        observed_at: "2026-12-18T02:48:54Z"
+provenance:
+  - source: provider-documentation
+    locator: https://developers.thoughtspot.com/docs/connect-mcp-server-to-clients
+    name: Connecting MCP Server to clients
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: provider-documentation
+    locator: https://developers.thoughtspot.com/docs/mcp-integration
+    name: ThoughtSpot Spotter MCP Server
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: provider-documentation
+    locator: https://developers.thoughtspot.com/docs/mcp-server-spotter3
+    name: MCP Server with Spotter 3 capabilities
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: provider-repository
+    locator: https://github.com/thoughtspot/mcp-server
+    name: ThoughtSpot MCP Server
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: provider-repository
+    locator: https://github.com/thoughtspot/mcp-server/blob/main/server.json
+    name: ThoughtSpot MCP Server registry metadata
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: provider-documentation
+    locator: https://agent.thoughtspot.app/clients
+    name: ThoughtSpot MCP OAuth Client Registration
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: endpoint-observation
+    locator: https://agent.thoughtspot.app/mcp
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: endpoint-observation
+    locator: https://agent.thoughtspot.app/.well-known/oauth-protected-resource/mcp
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: endpoint-observation
+    locator: https://agent.thoughtspot.app/.well-known/oauth-authorization-server
+    classification: official
+    observed_at: "2026-12-18T02:48:54Z"
+  - source: doctrine
+    locator: doctrine/speakeasy-setup.md
+    observed_at: "2026-12-18T02:48:54Z"
