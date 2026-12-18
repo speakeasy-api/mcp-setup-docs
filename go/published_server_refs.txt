@@ -84,6 +84,7 @@ salesforce/tableau-next-sandbox
 sentry/hosted
 slack/hosted
 snowflake/cortex-agent-mcp
+speakeasy-gmail/hosted
 speakeasy-google-sheets/hosted
 speakeasy-google-slides/hosted
 vanta/australia
