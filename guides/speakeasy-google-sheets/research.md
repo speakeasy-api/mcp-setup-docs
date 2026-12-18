@@ -59,7 +59,7 @@ Open **APIs & Services** > **Library**, search for **Google Sheets API**, open i
 16. For an **External** audience in **Testing**, open **Audience**.
 17. Under **Test users**, select **Add users**, enter every connecting person's Google Account email address, then select **Save**.
 
-If Google Auth platform was already configured, retain the organization's approved **Branding** and **Audience** settings and add only the required scope and test users.
+If Google Auth platform was already configured, confirm that its **Audience** includes every person who needs to connect. Retain the organization's approved **Branding** and **Audience** settings and add only the required scope and test users. If the existing audience excludes a connecting person, select a suitable project and enable the Google Sheets API there before continuing.
 
 ### Create the OAuth client {#create-oauth-client}
 
@@ -84,7 +84,7 @@ If the dialog closes before the secret is copied, return to **Google Auth platfo
 
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
-In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**, then select **Add new** to open **Add MCP server**. Choose **From the catalog**. On **MCP Catalog**, search for **Google Sheets**, open the published `com.speakeasy/google-sheets` entry, and select **Add**. Under **Identity**, select **User identity** when the choice appears. Select **Add to Project** when shown. If the button says **Continue**, select it, then select **Skip** on **Guardrails**. When **Setup** opens, continue with the credential flow below. If **Added to your project** appears instead, select **View server**.
+In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select **MCP**, then select **Add new** to open **Add MCP server**. Choose **From the catalog**. On **MCP Catalog**, search for **Google Sheets**, open the published `com.speakeasy/google-sheets` entry, and select **Add**. Under **Identity**, select **User identity** when the choice appears. Select **Add to Project** when shown. If the button says **Continue**, select it, then select **Skip** on **Guardrails**. When **Setup** opens, continue with the credential flow below. If the server is added but disabled, select **Finish setup** to open **Settings > Sign-in** and add the credential. If **Added to your project** appears instead, select **View server**.
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 

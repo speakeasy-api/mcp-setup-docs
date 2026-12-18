@@ -12,7 +12,8 @@
 8. If the button says **Continue**, select it.
 9. If **Guardrails** opens, select **Skip**.
 10. When **Setup** opens, continue to [Connect your credentials](#connect-speakeasy-credentials).
-11. If **Added to your project** appears instead, select **View server**.
+11. If the server is added but disabled, select **Finish setup**. This opens **Settings > Sign-in**, where you can add the credential below.
+12. If **Added to your project** appears instead, select **View server**.
 
 <!-- screenshot: Google Sheets catalogue entry with User identity selected -->
 

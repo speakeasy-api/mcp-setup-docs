@@ -21,7 +21,7 @@ Sign in to [console.cloud.google.com](https://console.cloud.google.com). Use the
 
 Before continuing, confirm that you selected the correct project.
 
-Open **Google Auth platform** > **Branding**. If Google Auth platform is already configured, retain the approved **Branding** and **Audience** settings and continue to **Data Access** below.
+Open **Google Auth platform** > **Branding**. If Google Auth platform is already configured, confirm that its **Audience** includes every person who needs to connect. Retain the approved **Branding** and **Audience** settings, then continue to **Data Access** below. If the audience excludes anyone who needs access, use the project selector to choose a suitable project and repeat [Enable the Google Sheets API](#enable-google-sheets-api) there before continuing.
 
 If **Google Auth platform not configured yet** appears:
 
