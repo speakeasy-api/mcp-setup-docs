@@ -4,7 +4,7 @@ setup_version: 1
 
 # Connect GC AI to Speakeasy
 
-Each person needs a GC AI account with access to the files, projects, playbooks, and other resources they intend to use. A GC AI organization admin must enable the MCP server under **Settings > API** before tools can run. Users can add the server and sign in before enablement. You do not create an OAuth app or copy client credentials from GC AI.
+Each person needs a GC AI account with access to the files, projects, playbooks, and other resources they intend to use. The MCP server is available only on paid GC AI plans; trial users and users without a plan see an upgrade page when they connect. Separately, a GC AI organization admin must enable the MCP server under **Settings > API** before tools can run. Users can add the server and sign in before admin enablement. You do not create an OAuth app or copy client credentials from GC AI.
 
 ## Choose a setup method
 

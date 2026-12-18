@@ -15,6 +15,8 @@ credential_setup:
   requirements:
     - id: gc-ai-account
       description: Each connecting user has a GC AI account with access to the intended resources
+    - id: paid-plan
+      description: The organization has a paid GC AI plan; trial users and users without a plan see an upgrade page when they connect
     - id: mcp-enabled
       description: A GC AI organization admin enables the MCP server under Settings > API
     - id: user-access
@@ -52,6 +54,11 @@ provenance:
     name: Connecting
     classification: official
     observed_at: "2026-12-18T02:38:28Z"
+  - source: provider-documentation
+    locator: https://docs.gc.ai/api-reference/mcp/overview
+    name: MCP Introduction
+    classification: official
+    observed_at: "2026-12-18T04:27:39Z"
   - source: provider-documentation
     locator: https://gc.ai/mcp
     name: GC AI MCP
