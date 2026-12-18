@@ -1,33 +1,45 @@
 ---
 research_version: 1
 slug: google-docs
-researched_at: 2026-08-29T15:13:21Z
+researched_at: 2026-12-18T04:51:33Z
 ---
 
 # Google Docs — Research Dossier
 
 ## Server facts
 
-- **Remote URL:** `https://docsmcp.googleapis.com/mcp/v1`. Google publishes
-  one shared public endpoint; it is not region-, instance-, or
-  organization-specific, so the remote is not tenanted.
+- **Selected remote URL:** `https://docsmcp.googleapis.com/mcp/v1self`. Google
+  publishes `/mcp/v1` as the primary endpoint for hosts that support MCP form
+  elicitation and `/mcp/v1self` as a limited fallback for hosts that do not.
+  The Speakeasy AI Control Plane cannot display Google's form-elicitation
+  prompts, so this guide selects the fallback. Both URLs are shared public
+  endpoints and are not tenanted.
+- **Self-mode limits:** `/mcp/v1self` exposes `read_doc` and `update_doc`, but
+  only calls and results that work without form elicitation under the active
+  policy. A call can still require approval based on policy or its target
+  resource. In particular, an edit to a shared document can be blocked instead
+  of prompting. `/mcp/v1` exposes the full tool behavior but is unsuitable
+  until the host supports form elicitation.
 - **Transport:** Google labels the remote transport **HTTP**. Metadata uses the
   schema's `streamable-http` value for this remote HTTP MCP endpoint.
+- **Launch stage:** Generally Available. Google's shared Workspace MCP setup
+  page includes Docs among the generally available servers; Developer Preview
+  enrollment is now limited to Classroom and Universal Search.
 - **Enablement:** Enable **Google Docs API** (`docs.googleapis.com`) and
-  **Google Docs MCP API** (`docsmcp.googleapis.com`) in the Google Cloud
-  project that owns the OAuth client. Enabling services requires the
-  `serviceusage.services.enable` permission; **Service Usage Admin**
-  (`roles/serviceusage.serviceUsageAdmin`) provides it.
+  **Docs MCP API** (`docsmcp.googleapis.com`) in the Google Cloud project that
+  owns the OAuth client. Enabling services requires appropriate Service Usage
+  permissions; **Service Usage Admin**
+  (`roles/serviceusage.serviceUsageAdmin`) provides them.
 - **Authentication Option:** OAuth 2.0 with a manually registered client. The
   Speakeasy AI Control Plane is internet-hosted, so create a **Web
   application** client. Google states that its remote MCP servers do not
   support Dynamic Client Registration or OAuth Client ID Metadata Documents.
-- **Access:** Google documents **MCP Tool User** (`roles/mcp.toolUser`) as the
-  role that provides `mcp.tools.call`. The connecting user also needs access to
-  the Docs resources they will use; the server inherits that user's permissions
-  and data-governance controls.
+- **Access:** Google Workspace MCP servers do not require **MCP Tool User**.
+  Each connecting user authorizes the configured OAuth scopes and needs access
+  to the Docs resources they will use; the server inherits that user's
+  permissions and data-governance controls.
 - **OAuth discovery:** Protected-resource metadata is published at
-  `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`.
+  `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`.
   It names `https://accounts.google.com/` as the authorization server, so the
   Control Plane can offer discovered endpoints. Client registration remains
   manual.
@@ -38,12 +50,15 @@ researched_at: 2026-08-29T15:13:21Z
   - `https://www.googleapis.com/auth/documents`
 - The Docs API scope inventory classifies `drive.file` as non-sensitive, both
   `documents` scopes as sensitive, and `drive.readonly` as restricted.
-- **Audience and testing:** Select **Internal** when available for the Google
-  Workspace organization; otherwise select **External**. For an External app
-  in **Testing**, add every account that will connect under **Test users**.
-  Testing permits up to 100 listed test users, and their authorizations for
-  these scopes expire seven days after consent. Unverified apps that present
-  the warning screen also have a lifetime cap of 100 new users.
+- **Audience and testing:** For a multi-user deployment, select **Internal**
+  when available for the Google Workspace organization; otherwise select
+  **External**. Select **Personal** only when the creator account will
+  permanently be the sole user; Personal cannot later be changed to Internal
+  or External. For an External app in **Testing**, add every account that will
+  connect under **Test users**. Testing permits up to 100 listed test users, and
+  their authorizations for these scopes expire seven days after consent.
+  Unverified apps that present the warning screen also have a lifetime cap of
+  100 new users.
 - **Workspace policy gate:** Workspace API controls can restrict high-risk
   scopes or block unconfigured apps. When those controls apply, a **Service
   Settings administrator** must configure access for the OAuth client.
@@ -79,55 +94,17 @@ Sign in to the Google Cloud console, select the project that will own the OAuth
 client, enable both APIs, configure **Google Auth platform**, create the client,
 copy its credentials, and conditionally allow it in the Google Admin console.
 
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-- Re-verified at `2026-09-30T21:25:45Z`: Google's Docs MCP setup page lists "Membership in
-  the Google Workspace Developer Preview Program" as the first prerequisite,
-  and the program page lists the **Docs MCP server** among its preview
-  features.
-- Open `https://developers.google.com/workspace/preview` and review the
-  **Developer Preview Program Terms** with the application or security owner.
-- Click **Apply to join the Developer Preview Program**. The form requests
-  "Google Workspace account and Google Cloud project information"; Google does
-  not publish its exact field labels, so the submit control is rendered as
-  "visible or equivalent". Agree to the terms only with organizational
-  approval.
-- Wait for the project-registration confirmation. Google says "The whole
-  process should be done within a couple of days."
-- Result and transition: the registered project is used for every Google
-  Cloud step that follows.
-- Values entered: organization-specific Workspace account and Cloud project
-  information. Values copied: none.
-- Screenshot note: the program page with **Docs MCP server** listed under
-  **Latest features**; do not capture application-form data.
-
 ### Enable the Docs MCP APIs {#enable-docs-mcp-apis}
 
 - Open [console.cloud.google.com](https://console.cloud.google.com). On the
   toolbar, open the resource selector and select the intended project.
 - Open **APIs & Services** > **Library**. Open **Google Docs API**, then click
   **Enable**.
-- Return to **Library**. Open **Google Docs MCP API**, then click **Enable**.
-- If **Enable** is unavailable, obtain `serviceusage.services.enable` from the
-  project administrator before continuing.
-- Continue to **IAM** to grant **MCP Tool User**.
+- Return to **Library**. Open **Docs MCP API**, then click **Enable**.
+- If **Enable** is unavailable, obtain the required Service Usage permissions
+  from the project administrator before continuing.
 - Values entered: none. Values copied: none.
-- Screenshot note: **Google Docs MCP API** showing its enabled state.
-
-### Grant the MCP Tool User role {#grant-mcp-tool-user}
-
-- Added `2026-09-30T21:25:45Z` per the setup-docs audit: the prerequisites
-  already required **MCP Tool User** but no step granted it. Google Cloud's MCP
-  authentication page says: "ask your administrator to grant you the MCP Tool
-  User (roles/mcp.toolUser) IAM role", which contains `mcp.tools.call`.
-- Open `https://console.cloud.google.com/iam-admin/iam` and select the same
-  project. Click **Grant access**.
-- In **New principals**, enter a connecting user's Google Account email.
-- Click **Select a role**, search for `MCP Tool User`, select **MCP Tool
-  User**, and click **Save**. Repeat for each connecting user.
-- Result and transition: continue to **Google Auth platform** > **Branding**.
-- Values entered: user emails and **MCP Tool User**. Values copied: none.
-- Screenshot note: **Grant access** with the principal and **MCP Tool User**.
+- Screenshot note: **Docs MCP API** showing its enabled state.
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
@@ -222,16 +199,19 @@ the retired **Authentication** / **Attach Remote Identity Provider** flow.
 
 Per-guide values:
 
-- Remote URL: `https://docsmcp.googleapis.com/mcp/v1` (shared public endpoint, not tenanted).
+- Remote URL: `https://docsmcp.googleapis.com/mcp/v1self` (shared public
+  fallback endpoint, not tenanted). The Control Plane cannot display Google's
+  form-elicitation prompts, so `/mcp/v1` is not selected.
 - Add-server path: Custom remote only (**Hosted remotely**). `speakeasy_add_server: custom-remote` is preserved (Pulse
   snapshot had no confident exact catalog match).
 - Authentication Option: `oauth-client` (OAuth) → **User Identity**. Client
   ID and Client secret come from {#copy-client-credentials}.
-- Probe outcome (`2026-09-30T21:25:45Z`): an unauthenticated JSON-RPC `initialize` POST with
-  `Accept: application/json, text/event-stream` returned HTTP 200 with a
-  result (protocol `2025-06-18`), not a 401. The create form therefore
-  preselects **No Identity**; the reader must select **User Identity**.
-- PRM: `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
+- Probe outcome (`2026-12-18T04:51:33Z`): an unauthenticated JSON-RPC
+  `initialize` POST to `/mcp/v1self` with `Accept: application/json,
+  text/event-stream` returned HTTP 200 with a result (protocol `2025-06-18`),
+  not a 401. The create form therefore preselects **No Identity**; the reader
+  must select **User Identity**.
+- PRM: `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
   names issuer `https://accounts.google.com/`. The dashboard's discovery
   probes this path-suffixed location (the origin-root location returns an
   error), so the provider picker preselects the Google provider or badges it
@@ -246,9 +226,13 @@ Per-guide values:
   Server Availability** after the Identity section is saved.
 - Token endpoint auth: the issuer advertises `client_secret_post` and
   `client_secret_basic`; the dashboard picks the method automatically.
-- PRM `scopes_supported`: `https://www.googleapis.com/auth/drive.readonly`, `https://www.googleapis.com/auth/documents.readonly`, `https://www.googleapis.com/auth/drive`, `https://www.googleapis.com/auth/documents`. This is
-  broader than the consent-screen configuration (full `drive`), so **Scope**
-  must not be left blank.
+- PRM `scopes_supported`: `https://www.googleapis.com/auth/drive.readonly`,
+  `https://www.googleapis.com/auth/documents.readonly`,
+  `https://www.googleapis.com/auth/drive`,
+  `https://www.googleapis.com/auth/drive.file`, and
+  `https://www.googleapis.com/auth/documents`. This is broader than the
+  consent-screen configuration (full `drive`), so **Scope** must not be left
+  blank.
 - Scope string for **Advanced > Scope** (space-separated, one line):
   `https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/documents.readonly https://www.googleapis.com/auth/documents`
 - Further-reading URL: the provider's MCP setup page listed in Provenance.
@@ -256,7 +240,7 @@ Per-guide values:
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 Under **MCP Gateway**, select **MCP**, click **Add new**, and choose **Hosted
-remotely**. On **New remote MCP server**, paste `https://docsmcp.googleapis.com/mcp/v1` into **MCP server
+remotely**. On **New remote MCP server**, paste `https://docsmcp.googleapis.com/mcp/v1self` into **MCP server
 URL**, leave **User session issuer** at its default, and click **Verify
 connectivity**. Under **Identity**, select **User Identity** (the page
 preselects **No Identity** for this 200-unauthenticated server). Leave
@@ -282,7 +266,7 @@ This surface does not display the redirect URI; {#create-oauth-client}
 registers `{{ gram.oauth.callback_url }}` directly.
 
 On first use, Google's browser authorization prompt appears. The account must
-hold **MCP Tool User** ({#grant-mcp-tool-user}) and, for an External app in
+be able to access the intended Google Docs and, for an External app in
 **Testing**, be listed under **Test users**.
 
 Screenshot note: **Settings > Identity** with **User Identity**, the Google
@@ -298,12 +282,16 @@ provider, and **Manual** selected; values redacted.
 - Google's MCP authentication page requires copying a client secret for a web
   client, while the generic Workspace credentials page says web applications do
   not use client secrets. The guide follows the MCP-specific sources.
+- The generic credentials page describes **Use this client for an AI-powered
+  agent** as optional, while the Workspace MCP security page requires it for
+  Workspace MCP clients. The guide follows the MCP-specific requirement.
 - Google calls the transport HTTP but does not name the MCP transport revision
   on the product page. The metadata value uses the schema-supported
   `streamable-http` normalization for the remote HTTP MCP endpoint.
-- Exa could read the public OAuth metadata but could not perform a fresh POST
-  handshake against the MCP endpoint. The provider's current product page is
-  therefore the source for the endpoint and transport facts.
+- A direct unauthenticated `initialize` probe confirmed the self-mode endpoint
+  and protected-resource metadata. Tool discovery exposes both `read_doc` and
+  `update_doc`, but the provider's elicitation guide remains the authority for
+  policy-dependent call and result restrictions.
 - The provider documentation does not state a Google Docs MCP-specific paid
   plan or license gate. `https://developers.google.com/llms.txt` was not
   available during the documentation sweep.
@@ -322,7 +310,7 @@ Source inventory from the sweep: Google Workspace developer documentation
 (`codelabs.developers.google.com`, swept but not drawn from). The
 `developers.google.com` machine-readable index was unavailable.
 
-All sources below were observed at `2026-08-29T15:13:21Z`:
+All sources below were first observed at `2026-08-29T15:13:21Z`:
 
 - `https://developers.google.com/workspace/docs/api/guides/configure-mcp-server`
   — endpoint, HTTP transport, API enablement, OAuth flow, four scopes, audience,
@@ -349,21 +337,48 @@ All sources below were observed at `2026-08-29T15:13:21Z`:
 - `https://support.google.com/cloud/answer/15549945` — External testing,
   seven-day authorization expiry, and user cap.
 - `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  — resource URL, authorization server, bearer method, and advertised scopes.
+  — original resource URL, authorization server, bearer method, and advertised
+  scopes.
 - `https://accounts.google.com/.well-known/oauth-authorization-server` —
   authorization and token endpoints; no dynamic registration endpoint.
 - `doctrine/speakeasy-setup.md` — Control Plane labels and fixed anchors.
 - Credential-free Pulse snapshot — no confident exact Google Docs MCP catalog
   match; safe Custom remote override retained.
 
+Re-observed at `2026-12-18T03:24:20Z` (scheduled revalidation):
+
+- `https://developers.google.com/workspace/guides/configure-oauth-consent`
+- `https://developers.google.com/workspace/guides/create-credentials`
+- `https://developers.google.com/workspace/guides/enable-apis`
+- `https://developers.google.com/workspace/docs/api/auth`
+- `https://developers.google.com/workspace/guides/configure-mcp-security`
+- `https://docs.cloud.google.com/service-usage/docs/enable-disable`
+- `https://support.google.com/a/answer/7281227?hl=en`
+- `https://support.google.com/cloud/answer/15549945`
+
+The current pages retain the documented console paths, scope
+classifications, security requirement, access levels, test-user limit, and
+seven-day testing authorization expiry. The audience page now documents a
+**Personal** option for permanent single-user deployments; this guide retains
+the multi-user Internal-or-External flow and explains when Personal applies.
+The broader Workspace MCP documentation now classifies Docs as generally
+available and no longer requires Developer Preview enrollment or MCP Tool User,
+so those obsolete steps were removed.
+
+Re-observed at `2026-12-18T04:51:33Z` after review:
+
+- `https://developers.google.com/workspace/guides/mcp-elicitation` — primary
+  form-elicitation endpoint, limited self-mode fallback, and policy-dependent
+  approval behavior.
+- `https://developers.google.com/workspace/docs/api/reference/mcp` — Docs
+  `/mcp/v1` and `/mcp/v1self` endpoints and their `read_doc` and `update_doc`
+  toolsets.
+- `https://docsmcp.googleapis.com/mcp/v1self` and its path-suffixed
+  protected-resource metadata — successful initialize response, issuer, bearer
+  method, and advertised scopes.
 Re-observed at `2026-09-30T21:25:45Z` (identity-section refresh): the product MCP setup page,
 `https://developers.google.com/workspace/guides/configure-mcp-servers`,
 `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers`, the MCP
 endpoint `initialize` probe, the path-suffixed PRM, Google's
 authorization-server metadata, and `doctrine/speakeasy-setup.md` (gram
 `68b3f78`). Newly drawn from:
-
-- `https://developers.google.com/workspace/preview` — Developer Preview
-  Program terms, apply action, form contents, timeline, and listed MCP servers.
-- `https://docs.cloud.google.com/iam/docs/grant-role-console` — IAM
-  **Grant access**, **New principals**, role selection, and **Save**.
