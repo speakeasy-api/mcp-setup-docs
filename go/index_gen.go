@@ -12,6 +12,7 @@ var generatedSlugs = []GuideSlug{
 	"asana",
 	"atlassian",
 	"august",
+	"aws",
 	"azure-devops",
 	"bamboohr",
 	"box",
@@ -31,6 +32,7 @@ var generatedSlugs = []GuideSlug{
 	"gong",
 	"google-big-query",
 	"google-calendar",
+	"google-calendar-speakeasy-hosted",
 	"google-compute-engine",
 	"google-docs",
 	"google-drive",
@@ -65,6 +67,7 @@ var generatedSlugs = []GuideSlug{
 	"slack",
 	"snowflake",
 	"speakeasy-gmail",
+	"speakeasy-google-docs",
 	"speakeasy-google-sheets",
 	"speakeasy-google-slides",
 	"thoughtspot",
@@ -187,6 +190,27 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
+		},
+	},
+	"aws": {
+		Slug:               "aws",
+		Title:              "AWS",
+		Summary:            "Connect AWS so users can access AWS services and current AWS guidance through the managed AWS MCP Server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"aws.api/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "us-east-1", URL: "https://aws-mcp.us-east-1.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "us-west-2", URL: "https://aws-mcp.us-west-2.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "ap-southeast-1", URL: "https://aws-mcp.ap-southeast-1.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "ap-southeast-2", URL: "https://aws-mcp.ap-southeast-2.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "ap-northeast-1", URL: "https://aws-mcp.ap-northeast-1.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "eu-central-1", URL: "https://aws-mcp.eu-central-1.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "eu-west-1", URL: "https://aws-mcp.eu-west-1.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+			{ID: "eu-west-2", URL: "https://aws-mcp.eu-west-2.api.aws/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "provider-steps", SpeakeasySetup: "dcr"},
 		},
 	},
 	"azure-devops": {
@@ -459,6 +483,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Aliases:            []string{},
 		Remotes: []generatedRemote{
 			{ID: "hosted", URL: "https://calendarmcp.googleapis.com/mcp/v1self", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
+	"google-calendar-speakeasy-hosted": {
+		Slug:               "google-calendar-speakeasy-hosted",
+		Title:              "Google Calendar (Speakeasy-hosted)",
+		Summary:            "Connect Speakeasy's hosted Google Calendar MCP server to read events and check availability through each person's Google account.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.speakeasy/google-calendar"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://catalog.speakeasy.com/calendar/mcp", Transport: "streamable-http", Tenanted: false},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
@@ -963,6 +1001,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "google-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"speakeasy-google-docs": {
+		Slug:               "speakeasy-google-docs",
+		Title:              "Google Docs via Speakeasy",
+		Summary:            "Connect Google Docs through Speakeasy's hosted MCP server so each person can read and edit documents with their Google account.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.speakeasy/google-docs"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://catalog.speakeasy.com/docs/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "delegated-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"speakeasy-google-sheets": {
 		Slug:               "speakeasy-google-sheets",
 		Title:              "Google Sheets via Speakeasy",
@@ -1116,6 +1168,7 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"ai.juicebox/mcp":                       "juicebox",
 	"ai.kapa/mcp":                           "kapa",
 	"app.thoughtspot/mcp-server":            "thoughtspot",
+	"aws.api/mcp":                           "aws",
 	"com.amplitude/mcp":                     "amplitude",
 	"com.asana/mcp":                         "asana",
 	"com.atlassian/mcp":                     "atlassian",
@@ -1145,6 +1198,8 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"com.pulsemcp.mirror/x-docs":            "x-docs",
 	"com.pulsemcp.mirror/xdevplatform-xmcp": "x",
 	"com.pulsemcp.mirror/zapier":            "zapier",
+	"com.speakeasy/google-calendar":         "google-calendar-speakeasy-hosted",
+	"com.speakeasy/google-docs":             "speakeasy-google-docs",
 	"com.speakeasy/google-drive":            "google-drive-speakeasy-hosted",
 	"com.speakeasy/google-gmail":            "speakeasy-gmail",
 	"com.speakeasy/google-sheets":           "speakeasy-google-sheets",
@@ -1260,11 +1315,41 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://app.pendo.io/mcp/v0/shttp": {
 		{Guide: "pendo", Remote: "us"},
 	},
+	"https://aws-mcp.ap-northeast-1.api.aws/mcp": {
+		{Guide: "aws", Remote: "ap-northeast-1"},
+	},
+	"https://aws-mcp.ap-southeast-1.api.aws/mcp": {
+		{Guide: "aws", Remote: "ap-southeast-1"},
+	},
+	"https://aws-mcp.ap-southeast-2.api.aws/mcp": {
+		{Guide: "aws", Remote: "ap-southeast-2"},
+	},
+	"https://aws-mcp.eu-central-1.api.aws/mcp": {
+		{Guide: "aws", Remote: "eu-central-1"},
+	},
+	"https://aws-mcp.eu-west-1.api.aws/mcp": {
+		{Guide: "aws", Remote: "eu-west-1"},
+	},
+	"https://aws-mcp.eu-west-2.api.aws/mcp": {
+		{Guide: "aws", Remote: "eu-west-2"},
+	},
+	"https://aws-mcp.us-east-1.api.aws/mcp": {
+		{Guide: "aws", Remote: "us-east-1"},
+	},
+	"https://aws-mcp.us-west-2.api.aws/mcp": {
+		{Guide: "aws", Remote: "us-west-2"},
+	},
 	"https://bigquery.googleapis.com/mcp": {
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"https://calendarmcp.googleapis.com/mcp/v1self": {
 		{Guide: "google-calendar", Remote: "hosted"},
+	},
+	"https://catalog.speakeasy.com/calendar/mcp": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
+	},
+	"https://catalog.speakeasy.com/docs/mcp": {
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 	},
 	"https://catalog.speakeasy.com/drive/mcp": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
@@ -1473,6 +1558,16 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"API": {
 		{Guide: "asana", Remote: "hosted"},
 	},
+	"AWS": {
+		{Guide: "aws", Remote: "ap-northeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-2"},
+		{Guide: "aws", Remote: "eu-central-1"},
+		{Guide: "aws", Remote: "eu-west-1"},
+		{Guide: "aws", Remote: "eu-west-2"},
+		{Guide: "aws", Remote: "us-east-1"},
+		{Guide: "aws", Remote: "us-west-2"},
+	},
 	"About Box MCP Server": {
 		{Guide: "box", Remote: "hosted"},
 	},
@@ -1504,6 +1599,16 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Adding Integration Credentials for Customer-Instance Integrations": {
 		{Guide: "box", Remote: "hosted"},
+	},
+	"Adding and removing IAM identity permissions": {
+		{Guide: "aws", Remote: "ap-northeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-2"},
+		{Guide: "aws", Remote: "eu-central-1"},
+		{Guide: "aws", Remote: "eu-west-1"},
+		{Guide: "aws", Remote: "eu-west-2"},
+		{Guide: "aws", Remote: "us-east-1"},
+		{Guide: "aws", Remote: "us-west-2"},
 	},
 	"Admin Controls for Allowed Apps in MCP Server": {
 		{Guide: "egnyte", Remote: "hosted"},
@@ -1631,6 +1736,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"CREATE SECURITY INTEGRATION (Snowflake OAuth)": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
 	},
+	"Calendar settings get method": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
+	},
 	"Canonical Speakeasy setup": {
 		{Guide: "box", Remote: "hosted"},
 		{Guide: "pagerduty", Remote: "hosted-us"},
@@ -1656,8 +1764,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Choose Gmail API scopes": {
 		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
+	"Choose Google Calendar API scopes": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
+	},
 	"Choose Google Docs API scopes": {
 		{Guide: "google-docs", Remote: "hosted"},
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 	},
 	"Choose Google Drive API scopes": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
@@ -1745,6 +1857,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
 	"Configure OAuth consent": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
@@ -1784,6 +1897,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-slides", Remote: "hosted"},
 	},
 	"Configure the Calendar MCP server": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
 	"Configure the Drive MCP server": {
@@ -1814,6 +1928,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted-self"},
 		{Guide: "google-slides", Remote: "hosted"},
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Configure the Okta Managed MCP Server": {
@@ -1903,6 +2018,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "atlassian", Remote: "rovo"},
 	},
 	"Control third-party and internal app access": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 	},
 	"Control which apps access Google Workspace data": {
@@ -1922,6 +2038,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
 	"Create a Google Cloud project": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 	},
 	"Create a custom MCP connector": {
@@ -1931,7 +2048,18 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "amplitude", Remote: "eu"},
 		{Guide: "amplitude", Remote: "us"},
 	},
+	"Create a permission set": {
+		{Guide: "aws", Remote: "ap-northeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-2"},
+		{Guide: "aws", Remote: "eu-central-1"},
+		{Guide: "aws", Remote: "eu-west-1"},
+		{Guide: "aws", Remote: "eu-west-2"},
+		{Guide: "aws", Remote: "us-east-1"},
+		{Guide: "aws", Remote: "us-west-2"},
+	},
 	"Create access credentials": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive", Remote: "hosted"},
@@ -2070,6 +2198,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "elevenlabs", Remote: "singapore"},
 	},
 	"Enable Google Workspace APIs": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
@@ -2230,6 +2359,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "gmail", Remote: "gmail"},
 	},
 	"Google Auth platform audience settings": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 	},
 	"Google Calendar API release notes": {
@@ -2281,12 +2411,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
 	"Google OpenID Connect discovery": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 	},
 	"Google OpenID Connect metadata": {
 		{Guide: "speakeasy-gmail", Remote: "hosted"},
 	},
 	"Google OpenID configuration": {
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
@@ -2433,6 +2565,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Higgsfield protected-resource metadata": {
 		{Guide: "higgsfield", Remote: "hosted"},
+	},
+	"Hosted Google Calendar scope validation": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 	},
 	"Hosted Google Slides authentication contract": {
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
@@ -2610,6 +2745,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Manage OAuth Clients": {
 		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Manage tool access": {
@@ -2683,6 +2819,16 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"OAuth 2.0 for web server applications": {
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
+	"OAuth 2.1 authentication for AWS MCP Server": {
+		{Guide: "aws", Remote: "ap-northeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-2"},
+		{Guide: "aws", Remote: "eu-central-1"},
+		{Guide: "aws", Remote: "eu-west-1"},
+		{Guide: "aws", Remote: "eu-west-2"},
+		{Guide: "aws", Remote: "us-east-1"},
+		{Guide: "aws", Remote: "us-west-2"},
+	},
 	"OAuth Architecture: MCP OAuth vs Sentry OAuth": {
 		{Guide: "sentry", Remote: "hosted"},
 	},
@@ -2697,6 +2843,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"OAuth client settings": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 	},
 	"OAuth information manifest schema": {
@@ -3166,6 +3313,16 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Setting up Carta Plugins": {
 		{Guide: "carta", Remote: "hosted"},
 	},
+	"Setting up the AWS MCP Server": {
+		{Guide: "aws", Remote: "ap-northeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-2"},
+		{Guide: "aws", Remote: "eu-central-1"},
+		{Guide: "aws", Remote: "eu-west-1"},
+		{Guide: "aws", Remote: "eu-west-2"},
+		{Guide: "aws", Remote: "us-east-1"},
+		{Guide: "aws", Remote: "us-west-2"},
+	},
 	"Setting up the GitHub MCP Server": {
 		{Guide: "github", Remote: "hosted"},
 	},
@@ -3198,6 +3355,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Speakeasy Add a credential sheet": {
 		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"Speakeasy Google Calendar catalogue entry": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
+	},
+	"Speakeasy Google Docs catalogue entry": {
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 	},
 	"Speakeasy Google Drive catalogue entry": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
@@ -3260,6 +3423,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
 	"Speakeasy setup canonical file": {
+		{Guide: "google-calendar-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "microsoft-365", Remote: "hosted"},
@@ -3343,6 +3507,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Speakeasy-hosted Gmail setup guide": {
 		{Guide: "speakeasy-gmail", Remote: "hosted"},
+	},
+	"Speakeasy-hosted Google Docs MCP endpoint": {
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 	},
 	"Speakeasy-hosted Google Sheets MCP endpoint": {
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
@@ -3468,6 +3635,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "asana", Remote: "hosted"},
 	},
 	"Using OAuth 2.0 for Web Server Applications": {
+		{Guide: "speakeasy-google-docs", Remote: "hosted"},
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Using OAuth 2.0 to Access Google APIs": {
@@ -3501,6 +3669,16 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "vanta", Remote: "australia"},
 		{Guide: "vanta", Remote: "europe"},
 		{Guide: "vanta", Remote: "united-states"},
+	},
+	"View and change a permission set": {
+		{Guide: "aws", Remote: "ap-northeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-1"},
+		{Guide: "aws", Remote: "ap-southeast-2"},
+		{Guide: "aws", Remote: "eu-central-1"},
+		{Guide: "aws", Remote: "eu-west-1"},
+		{Guide: "aws", Remote: "eu-west-2"},
+		{Guide: "aws", Remote: "us-east-1"},
+		{Guide: "aws", Remote: "us-west-2"},
 	},
 	"What is the admin console?": {
 		{Guide: "asana", Remote: "hosted"},
