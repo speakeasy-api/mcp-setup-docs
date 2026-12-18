@@ -3,6 +3,8 @@ schema_version: 1
 slug: atlassian
 title: Atlassian
 summary: Connect Atlassian so users can access permitted work across Jira, Confluence, Bitbucket, and other Atlassian apps through the hosted MCP server.
+aliases:
+  - com.atlassian/mcp
 speakeasy_add_server: catalog
 credential_setup:
   options:

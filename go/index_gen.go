@@ -167,7 +167,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Summary:            "Connect Atlassian so users can access permitted work across Jira, Confluence, Bitbucket, and other Atlassian apps through the hosted MCP server.",
 		SpeakeasyAddServer: "catalog",
 		SetupRequired:      true,
-		Aliases:            []string{},
+		Aliases:            []string{"com.atlassian/mcp"},
 		Remotes: []generatedRemote{
 			{ID: "rovo", URL: "https://mcp.atlassian.com/v2/mcp", Transport: "streamable-http", Tenanted: false},
 		},
@@ -211,7 +211,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		SetupRequired:      true,
 		Aliases:            []string{"com.bamboohr/mcp"},
 		Remotes: []generatedRemote{
-			{ID: "tenant", URL: "https://{subdomain}.bamboohr.com/api/mcp", Transport: "streamable-http", Tenanted: true},
+			{ID: "tenant", URL: "https://{your-subdomain}.bamboohr.com/api/mcp", Transport: "streamable-http", Tenanted: true},
 		},
 		CredentialOptions: []generatedCredentialOption{
 			{ID: "oauth-developer-app", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
@@ -1118,6 +1118,7 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"app.thoughtspot/mcp-server":            "thoughtspot",
 	"com.amplitude/mcp":                     "amplitude",
 	"com.asana/mcp":                         "asana",
+	"com.atlassian/mcp":                     "atlassian",
 	"com.bamboohr/mcp":                      "bamboohr",
 	"com.box/mcp":                           "box",
 	"com.carta/mcp":                         "carta",
@@ -1569,6 +1570,8 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "github", Remote: "hosted"},
 	},
 	"Authentication": {
+		{Guide: "intercom", Remote: "eu"},
+		{Guide: "intercom", Remote: "us"},
 		{Guide: "x", Remote: "hosted"},
 	},
 	"Authentication and authorization": {
@@ -2478,6 +2481,14 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Integrating with Asana's MCP Server": {
 		{Guide: "asana", Remote: "hosted"},
 	},
+	"Intercom developer documentation index": {
+		{Guide: "intercom", Remote: "eu"},
+		{Guide: "intercom", Remote: "us"},
+	},
+	"Intercom sign-in": {
+		{Guide: "intercom", Remote: "eu"},
+		{Guide: "intercom", Remote: "us"},
+	},
 	"Juicebox MCP": {
 		{Guide: "juicebox", Remote: "hosted"},
 	},
@@ -2677,6 +2688,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"OAuth Functionality": {
 		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"OAuth Scopes": {
+		{Guide: "intercom", Remote: "eu"},
+		{Guide: "intercom", Remote: "us"},
 	},
 	"OAuth client secret handling and rotation": {
 		{Guide: "speakeasy-google-slides", Remote: "hosted"},
@@ -3112,6 +3127,10 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Set up a Custom Lattice MCP Server": {
 		{Guide: "lattice", Remote: "hosted"},
+	},
+	"Set up a Workspace": {
+		{Guide: "intercom", Remote: "eu"},
+		{Guide: "intercom", Remote: "us"},
 	},
 	"Set up authentication for Google Cloud MCP servers": {
 		{Guide: "google-calendar", Remote: "hosted"},
