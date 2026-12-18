@@ -8,7 +8,7 @@
 4. On **New remote MCP server**, paste this URL into **MCP server URL**:
 
    ```
-   https://drivemcp.googleapis.com/mcp/v1
+   https://drivemcp.googleapis.com/mcp/v1self
    ```
 
 5. Leave **User session issuer** at its default.
@@ -40,7 +40,7 @@ Speakeasy saves the server as **Disabled** and says to finish setup in **Setting
 8. Click **Save**.
 9. Open **Settings > Danger Zone > Server Availability** and turn on **Enable MCP server** so it shows **Enabled**.
 
-When a person first uses the server, Google's browser authorization prompt appears. They must sign in with an account granted [MCP Tool User](external.md#grant-mcp-tool-user). If the app's audience is **External** and in **Testing**, the account must also be listed under **Test users**.
+When a person first uses the server, Google's browser authorization prompt appears. They must sign in with an account that can access the intended Drive files. If the app's audience is **External** and in **Testing**, the account must also be listed under **Test users**.
 
 <!-- screenshot: Settings > Identity with User Identity, the Google provider, and Manual selected; values redacted -->
 

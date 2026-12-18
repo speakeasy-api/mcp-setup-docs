@@ -4,55 +4,27 @@ setup_version: 1
 
 # Set up Google Drive
 
-The Drive MCP server is available only through the Google Workspace Developer Preview Program, so the Google Cloud project must be registered in it. Use a Google Cloud project where you can enable services, configure the Google Auth platform, create credentials, and grant project roles. You need **Service Usage Admin** or **Owner** to enable the APIs and appropriate IAM administration access to grant **MCP Tool User**. Every connecting user needs a Google Account with access to the intended Drive files.
+Use a Google Cloud project where you can enable services, configure the Google Auth platform, and create credentials. You need **Service Usage Admin** or equivalent permissions to enable the APIs. Every connecting user needs a Google Account with access to the intended Drive files.
 
-Sign in at [console.cloud.google.com](https://console.cloud.google.com) and select the project registered in the Developer Preview Program. It owns the APIs and credentials. If your organization restricts high-risk Drive scopes, arrange access to a **Service Settings administrator** and obtain an approved app-access setting from the application or cloud security owner.
-
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-1. Open [developers.google.com/workspace/preview](https://developers.google.com/workspace/preview).
-2. Review the **Developer Preview Program Terms** with the application or security owner.
-3. Click **Apply to join the Developer Preview Program**.
-4. In the application form, enter the requested Google Workspace account and Google Cloud project information.
-5. Agree to the terms only with organizational approval.
-6. Submit the form with the visible or equivalent submission control.
-7. Wait for Google's project-registration confirmation at the submitted email address. Google says this should complete within a couple of days.
-
-Use the registered project for every Google Cloud step that follows.
-
-<!-- screenshot: the program page with Drive MCP server listed under Latest features -->
+Sign in at [console.cloud.google.com](https://console.cloud.google.com) and select the project that will own the APIs and credentials. If your organization restricts high-risk Drive scopes, arrange access to a **Service Settings administrator** and obtain an approved app-access setting from the application or cloud security owner.
 
 ### Enable the Google Drive API {#enable-drive-api}
 
-1. Open [console.cloud.google.com/flows/enableapi?apiid=drive.googleapis.com](https://console.cloud.google.com/flows/enableapi?apiid=drive.googleapis.com).
-2. Confirm the intended project if prompted.
+1. In the selected project, open **APIs & Services** > **API Library**.
+2. Search for and select **Google Drive API**.
 3. Click **Enable**. If the API is already enabled, continue to the next section.
 
 <!-- screenshot: Google Drive API with Enable, or its enabled state -->
 
 ### Enable the Google Drive MCP API {#enable-drive-mcp-api}
 
-1. Open [console.cloud.google.com/flows/enableapi?apiid=drivemcp.googleapis.com](https://console.cloud.google.com/flows/enableapi?apiid=drivemcp.googleapis.com).
-2. Confirm the intended project if prompted.
+1. Return to **APIs & Services** > **API Library**.
+2. Search for and select **Google Drive MCP API**.
 3. Click **Enable**. If the API is already enabled, continue to the next section.
 
+Existing Drive sharing and Workspace policy determine which files each user can access. Drive must be enabled for the user's organization, and the user needs at least reader access. IRM controls that prevent download, copy, or print—including DLP-enforced IRM—can make items ineligible, as can Context-Aware Access, client-side encryption, and spam or malware status. Search and list operations silently omit ineligible items; single-item operations return an error. See [Drive MCP file eligibility](https://developers.google.com/workspace/drive/api/guides/drive-mcp-server-file-eligibility).
+
 <!-- screenshot: Google Drive MCP API with Enable, or its enabled state -->
-
-### Grant the MCP Tool User role {#grant-mcp-tool-user}
-
-1. Open [console.cloud.google.com/iam-admin/iam](https://console.cloud.google.com/iam-admin/iam).
-2. Select the same project.
-3. Click **Grant access**.
-4. In **New principals**, enter the Google Account email of a user who will connect from the Speakeasy AI Control Plane.
-5. Click **Select a role**.
-6. Search for `MCP Tool User`.
-7. Select **MCP Tool User**.
-8. Click **Save**.
-9. Repeat these steps for every connecting user.
-
-Existing Drive sharing and Workspace policy determine which files each user can access.
-
-<!-- screenshot: Grant access with the principal and MCP Tool User -->
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
@@ -66,7 +38,7 @@ If **Google Auth platform not configured yet** appears, complete the first-time 
 2. Under **App Information**, enter `Drive MCP Server` in **App name**.
 3. Select an approved **User support email**.
 4. Click **Next**.
-5. Under **Audience**, select **Internal** if every connecting account belongs to the project's Workspace organization. Otherwise, select **External**.
+5. Under **Audience**, select **Internal** if every connecting account belongs to the project's Workspace organization. Otherwise, select **External**. Google also offers **Personal**, an irreversible single-account option; use Internal or External for a shared deployment.
 6. Click **Next**.
 7. Under **Contact Information**, enter an approved **Email address**.
 8. Click **Next**.
