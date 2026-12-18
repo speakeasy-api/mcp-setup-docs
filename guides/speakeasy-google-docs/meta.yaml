@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: speakeasy-google-docs
+title: Google Docs via Speakeasy
+summary: Connect Google Docs through Speakeasy's hosted MCP server so each person can read and edit documents with their Google account.
+aliases:
+  - com.speakeasy/google-docs
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: delegated-oauth
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: OAuth client ID
+          setup:
+            - external.md#create-oauth-client
+            - external.md#copy-oauth-credentials
+        - id: client-secret
+          label: OAuth client secret
+          setup:
+            - external.md#create-oauth-client
+            - external.md#copy-oauth-credentials
+  requirements:
+    - id: google-cloud-project
+      description: A Google Cloud project where an administrator can enable the Google Docs API, configure Google Auth platform, and create OAuth credentials
+    - id: connecting-user-access
+      description: Each connecting person has a Google account with access to the intended documents
+    - id: speakeasy-permission
+      description: Permission to add a catalogue server and configure credentials in the intended Speakeasy project
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://catalog.speakeasy.com/docs/mcp
+    transport: streamable-http
+    authentication:
+      - delegated-oauth
+    tenanted: false
+    provenance:
+      - source: speakeasy-catalogue
+        locator: https://github.com/speakeasy-api/aicp/tree/main/server/internal/mcpregistry/catalogue/entries/com.speakeasy/google-docs
+        name: Speakeasy Google Docs catalogue entry
+        classification: official
+        observed_at: "2026-12-18T06:30:17Z"
+      - source: endpoint-probe
+        locator: https://catalog.speakeasy.com/docs/mcp
+        name: Speakeasy-hosted Google Docs MCP endpoint
+        classification: official
+        status: Private-network endpoint could not be reached from the public research environment
+        observed_at: "2026-12-18T06:30:17Z"
+provenance:
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/configure-oauth-consent
+    name: Configure the OAuth consent screen and choose scopes
+    classification: official
+    observed_at: "2026-12-18T06:30:17Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/docs/api/auth
+    name: Choose Google Docs API scopes
+    classification: official
+    observed_at: "2026-12-18T06:30:17Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/identity/protocols/oauth2/web-server
+    name: Using OAuth 2.0 for Web Server Applications
+    classification: official
+    observed_at: "2026-12-18T06:30:17Z"
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257
+    name: Manage OAuth Clients
+    classification: official
+    observed_at: "2026-12-18T06:30:17Z"
+  - source: provider-metadata
+    locator: https://accounts.google.com/.well-known/openid-configuration
+    name: Google OpenID configuration
+    classification: official
+    observed_at: "2026-12-18T06:30:17Z"
