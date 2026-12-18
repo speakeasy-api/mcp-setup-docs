@@ -1,27 +1,27 @@
 ---
 research_version: 1
 slug: google-calendar
-researched_at: 2026-12-18T03:07:56Z
+researched_at: 2026-12-18T04:49:32Z
 ---
 
 # Google Calendar — Research Dossier
 
 ## Server facts
 
-- Google publishes a hosted Google Calendar MCP server at
-  `https://calendarmcp.googleapis.com/mcp/v1`. This is a single shared public
-  endpoint, not a region-, organization-, or instance-specific endpoint, so
-  the remote is not tenanted.
-- Google describes the transport as **HTTP**. Map this to the guide schema's
-  `streamable-http` transport.
-- The Calendar MCP server remains in the Google Workspace Developer Preview
-  Program. The program page lists **Calendar MCP server** under **Latest
-  features** and requires program application, a Google Workspace account that
-  can be added to Google Groups, account verification, and Google Cloud project
-  registration before use. The Developer Preview Program Terms restrict access
-  to pre-GA offerings outside the applicant's domain or company unless Google
-  permits otherwise; every connecting user must pass this eligibility gate.
-- The registered Google Cloud project must have **Google Calendar API**
+- Google generally released the Calendar MCP server on November 24, 2026. The
+  current setup prerequisites are a Google Cloud project and an MCP host; no
+  Developer Preview application or project registration is required.
+- Selected remote URL: `https://calendarmcp.googleapis.com/mcp/v1self`. The
+  Speakeasy AI Control Plane does not support Google's form-mode elicitation,
+  so this guide uses Google's fallback self-mode endpoint. The primary
+  `/mcp/v1` endpoint is for MCP hosts that support form elicitation.
+- The selected `/mcp/v1self` endpoint exposes eight tools. It omits
+  `delete_event`, which is present on `/mcp/v1`, because the fallback endpoint
+  excludes tools that require form elicitation under Google's default policy.
+- The endpoint is a shared public HTTP endpoint, not a region-, organization-,
+  or instance-specific endpoint. Map Google's HTTP transport to the guide
+  schema's `streamable-http` transport.
+- The Google Cloud project must have **Google Calendar API**
   (`calendar-json.googleapis.com`) and **Calendar MCP API**
   (`calendarmcp.googleapis.com`) enabled.
 - For Speakeasy, use OAuth 2.0 with a manually registered **Web application**
@@ -29,10 +29,11 @@ researched_at: 2026-12-18T03:07:56Z
   authentication documentation supports OAuth client ID and secret for
   third-party applications and states that Google remote MCP servers do not
   support Dynamic Client Registration or OAuth Client ID Metadata Documents.
-- Each connecting user must have `mcp.tools.call` on the project and access to
-  the Calendar resources they will use. **MCP Tool User**
-  (`roles/mcp.toolUser`) is the normal predefined grant, but another predefined
-  or custom role is sufficient if it contains `mcp.tools.call`.
+- Calendar is a Google Workspace MCP server, which Google documents separately
+  from Google Cloud MCP servers. The shared authentication page explicitly says
+  non-Google Cloud MCP servers do not require **MCP Tool User**
+  (`roles/mcp.toolUser`). Each connecting user only needs access to the Calendar
+  resources they will use.
 - Google's Calendar setup procedure requires these OAuth scopes:
   - `https://www.googleapis.com/auth/calendar.calendarlist.readonly`
   - `https://www.googleapis.com/auth/calendar.events.freebusy`
@@ -44,26 +45,27 @@ researched_at: 2026-12-18T03:07:56Z
 - If a Google Workspace administrator has set Calendar access to
   **Restricted**, only apps configured as **Trusted** or **Specific Google
   data** can access Calendar data. **Limited** is insufficient in that case.
+- Direct observations at `2026-12-18T04:49:32Z`:
+  - An unauthenticated GET to
+    `https://calendarmcp.googleapis.com/mcp/v1self` returned HTTP 405,
+    confirming that the endpoint route exists.
+  - An unauthenticated MCP `initialize` request returned HTTP 200 and protocol
+    version `2025-06-18`.
+  - `https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
+    returned HTTP 200 and identified the self-mode resource, Google
+    authorization server, bearer-header support, and Calendar scopes.
 - The coordinator's credential-free Pulse snapshot was `ready` at
-  `2026-08-29T15:13:24Z` and contained no Google Calendar catalog entry. With
-  the non-tenanted remote and `speakeasy_add_server: auto`, the snapshot
-  resolves the current guide to the **Hosted remotely** (custom remote) path. This is
-  snapshot evidence, not a permanent claim that the catalog cannot gain an
-  entry and not a reason to force `speakeasy_add_server: custom-remote`.
+  `2026-08-29T15:13:24Z` and contained no Google Calendar catalog entry. The
+  guide therefore forces the **Hosted remotely** path with
+  `speakeasy_add_server: custom-remote`.
 
 ## Credential flow
 
-An administrator first registers the intended Google Cloud project for the
-Google Workspace Developer Preview Program and waits for Google's confirmation.
-In that registered project, the administrator enables both services, grants
-each connecting user `mcp.tools.call`—normally through **MCP Tool User**—configures
+A Google Cloud project administrator enables both services, configures
 **Google Auth Platform**, and creates one OAuth 2.0 **Web application** client.
-
 The service-enabling operator needs `serviceusage.services.enable`; Google
-documents **Service Usage Admin** as the role to request and notes that project
-**Owner** commonly has the permission. The role-granting operator needs
-permission to change project IAM policy; Google's console procedure uses
-**Project IAM Admin**.
+lists **Service Usage Admin** as the role to request and notes that project
+**Owner** commonly has the permission.
 
 Enter `{{ gram.oauth.callback_url }}` directly under **Authorized redirect
 URIs** while creating the OAuth client in {#create-oauth-client}. The
@@ -75,45 +77,18 @@ confirmation; there is no Speakeasy-first callback-copy detour.
 | Client ID | **OAuth 2.0 client created** after {#create-oauth-client} |
 | Client Secret | **OAuth 2.0 client created** after {#create-oauth-client}; copy it in {#copy-oauth-credentials} because Google says it is shown only after creation and cannot be viewed again |
 
-For an **External** audience, add each eligible connecting account under **Test
-users** while the app is in **Testing**. Do not add a user outside the Developer
-Preview applicant's domain or company unless Google has permitted that access.
-Because the Calendar scopes are outside the profile-only exception, Testing
-authorizations expire after seven days and the user must authorize again. An
-**Internal** audience is available only when the users belong to the Google
-Cloud project's organization.
+For an **External** audience, add each connecting account under **Test users**
+while the app is in **Testing**. Because the Calendar scopes are outside the
+profile-only exception, Testing authorizations expire after seven days and the
+user must authorize again. An **Internal** audience is available only when the
+users belong to the Google Cloud project's organization.
 
 ## Console walkthrough
 
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-- Open Google's **Google Workspace Developer Preview Program** page and review
-  the published **Developer Preview Program Terms** with the organization's
-  application or security owner. The terms restrict access to pre-GA offerings
-  outside the applicant's domain or company unless Google permits otherwise.
-- Before applying, confirm that the submitted Google Workspace account can be
-  added to Google Groups, as required by the program.
-- Click **Apply to join the Developer Preview Program**. In the current
-  application form, provide the requested Google Workspace account and Google
-  Cloud project information, agree to the terms only with organizational
-  approval, and submit the form. Google does not publish the form's exact field
-  labels on the program page.
-- Google verifies the Workspace account, adds it to the program group, and then
-  registers the Cloud project; the source documents no post-submission
-  Google Groups acceptance action.
-- Wait for the final project-registration confirmation at the submitted email
-  address before continuing. Google says the process should complete within a
-  couple of days.
-- Values entered: organization-specific Workspace account and Cloud project
-  information requested by Google's current form. Values copied: none.
-- Screenshot note: the program page with **Calendar MCP server** listed under
-  **Latest features**; do not capture application-form account or project data.
-- Transition: open the provider-documented Google Cloud console entry URL,
-  `https://console.cloud.google.com/`, sign in, and select the registered project
-  in the toolbar resource selector. Keep that project selected.
-
 ### Enable the Google Calendar APIs {#enable-google-calendar-apis}
 
+- Open `https://console.cloud.google.com/`, sign in, and select the project in
+  the toolbar resource selector. Keep that project selected.
 - Open **APIs & Services** > **API Library**.
 - In **Search for APIs & Services**, search for `Google Calendar API`, open
   **Google Calendar API**, and click **Enable**. Continue if it is already
@@ -124,22 +99,6 @@ Cloud project's organization.
   Admin** if the operator does not already have that permission.
 - Values entered: the two API names. Values copied: none.
 - Screenshot note: **Calendar MCP API** in its enabled state.
-- Transition: open the registered project's **IAM** page at
-  `https://console.cloud.google.com/iam-admin/iam`.
-
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-- On the project's **IAM** page, click **Grant access**.
-- In **New principals**, enter a connecting user's Google Account email.
-- Click **Select a role**, search for `MCP Tool User`, select **MCP Tool User**,
-  and click **Save**.
-- Repeat for every connecting user. A custom or other predefined role is also
-  sufficient only if it contains `mcp.tools.call`; the documented path uses
-  **MCP Tool User**.
-- Values entered: connecting-user email addresses and **MCP Tool User**. Values
-  copied: none.
-- Screenshot note: **Grant access** with a non-sensitive test principal and the
-  role visible.
 - Transition: open **Google Auth Platform** > **Branding** for the same project.
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
@@ -163,10 +122,8 @@ Cloud project's organization.
   scopes**, enter all three scopes from Server facts, click **Add to Table**,
   click **Update**, and on **Data Access** click **Save**.
 - If the audience is **External** and the app is in **Testing**, open
-  **Audience**. Under **Test users**, click **Add users**, enter each eligible
-  connecting user's email address, and click **Save**. Do not add users outside
-  the Developer Preview applicant's domain or company unless Google has
-  permitted their access.
+  **Audience**. Under **Test users**, click **Add users**, enter each connecting
+  user's email address, and click **Save**.
 - Values entered: organization-approved app/contact details, audience, the
   three documented scopes, and applicable test-user emails. Values copied:
   none.
@@ -240,16 +197,17 @@ observed at `2026-09-30T21:25:46Z`. Fixed anchors are carried verbatim.
 
 Per-guide values:
 
-- Remote URL `https://calendarmcp.googleapis.com/mcp/v1`; `streamable-http`;
-  shared, not tenanted; `speakeasy_add_server: auto`.
+- Remote URL `https://calendarmcp.googleapis.com/mcp/v1self`;
+  `streamable-http`; shared, not tenanted;
+  `speakeasy_add_server: custom-remote`.
 - Add-server path: **Hosted remotely** only. The coordinator's ready Pulse
   snapshot at `2026-08-29T15:13:24Z` had no Google Calendar entry (absent).
 - Authentication Option `oauth-client` (OAuth) → **User Identity**.
-- Probe outcome (`2026-09-30T21:25:46Z`): an unauthenticated JSON-RPC
-  `initialize` POST with `Accept: application/json, text/event-stream`
-  returns **200** with no challenge, so the create form preselects **No
-  Identity**; the reader must select **User Identity**.
-- PRM `https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
+- Endpoint observation (`2026-12-18T04:49:32Z`): an unauthenticated JSON-RPC
+  `initialize` POST with `Accept: application/json, text/event-stream` returned
+  **200** with protocol version `2025-06-18`; the reader must select **User
+  Identity** rather than leaving **No Identity** selected.
+- PRM `https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
   names issuer `https://accounts.google.com/` and advertises 12 scopes,
   including full `https://www.googleapis.com/auth/calendar`,
   `calendar.events`, `calendar.acls`, and `calendar.calendars`, well beyond
@@ -285,7 +243,7 @@ remotely**. On **New remote MCP server**, paste the following value into
 **Verify connectivity**:
 
 ```text
-https://calendarmcp.googleapis.com/mcp/v1
+https://calendarmcp.googleapis.com/mcp/v1self
 ```
 
 Under **Identity**, change the preselected **No Identity** to **User
@@ -307,12 +265,11 @@ above on one line; do not leave it blank. Click **Save** (**Save changes** if
 asked to confirm). Open **Settings > Danger Zone > Server Availability** and
 turn on **Enable MCP server** so it shows **Enabled**.
 
-At first connection, authorize with an intended Google account that has
-`mcp.tools.call` on the project, access to the required calendars, applicable
-**Test user** status, and Workspace API-control approval when required. The
-normal predefined grant for `mcp.tools.call` is **MCP Tool User**. Google does not document
-the exact Calendar authorization-prompt button labels, so the Writer must name
-the purpose and use the labels shown rather than inventing chrome.
+At first connection, authorize with an intended Google account that can access
+the required calendars, has applicable **Test user** status, and is permitted by
+Workspace API controls when required. Google does not document the exact
+Calendar authorization-prompt button labels, so the Writer must name the
+purpose and use the labels shown rather than inventing chrome.
 
 <!-- screenshot: Settings > Identity with User Identity, the Google provider, and Manual selected; values redacted -->
 
@@ -320,13 +277,10 @@ This guide covers setup only. For anything beyond it — billing, tool behavior,
 
 ## Research limitations
 
-- The public Developer Preview page documents the application action, required
-  Workspace account and Cloud project information, Google Groups precondition,
-  verification sequence, and expected confirmation, but not the current
-  application form's exact field or final-button labels. It documents no
-  post-submission Google Groups acceptance control. The walkthrough preserves
-  the documented identifiers and tells the reader to complete the current form
-  without inventing UI chrome.
+- Google documents `/mcp/v1self` as the fallback for MCP hosts without form
+  elicitation. Its unauthenticated tool list contains eight tools and omits
+  `delete_event`, while the primary `/mcp/v1` endpoint contains nine. The guide
+  uses the compatible fallback and does not promise deletion behavior.
 - The Calendar MCP page says the server can create, update, and delete events,
   but its setup procedure lists only calendar-list read, event free/busy, and
   event read scopes. Public documentation does not explain how write
@@ -341,7 +295,8 @@ This guide covers setup only. For anything beyond it — billing, tool behavior,
   access with the intended account.
 - The Pulse result proves only that the ready credential-free snapshot at
   `2026-08-29T15:13:24Z` had no Google Calendar entry. It does not establish
-  permanent catalog absence; `auto` preserves future catalog resolution.
+  permanent catalog absence; the guide currently forces the custom-remote path
+  to match the verified setup.
 
 ## Operator decisions
 
@@ -354,15 +309,16 @@ organizational knowledge.
 
 ### Source inventory
 
-- Google for Developers (`developers.google.com`): Calendar MCP setup, the
-  Google Workspace Developer Preview Program, shared Workspace MCP guidance,
-  OAuth consent guidance, Calendar scopes, and MCP security guidance. The
-  Calendar setup and preview pages were primary. Exa could not retrieve a
-  Workspace `/llms.txt` index.
+- Google for Developers (`developers.google.com`): Calendar MCP setup and
+  release notes, shared Workspace MCP guidance, OAuth consent guidance,
+  Calendar scopes, and MCP security guidance. The Calendar setup and release
+  notes were primary. Exa could not retrieve a Workspace `/llms.txt` index.
 - Google Cloud Documentation (`cloud.google.com` and
-  `docs.cloud.google.com`): shared MCP authentication, Service Usage, and IAM
-  administration. These pages supplied the cross-product MCP role, registration
-  limitation, API-enablement permission, and IAM console labels. Exa could not
+  `docs.cloud.google.com`): supported-product classification, shared MCP
+  authentication, and Service Usage. These pages established that Calendar is
+  not a Google Cloud MCP server, requires no MCP Tool User grant, and retains
+  the documented API-enablement permission and console labels. The IAM grant
+  page was checked for GRW-628 but is no longer drawn from. Exa could not
   retrieve the tested Cloud `/llms.txt` index.
 - Google Cloud Platform Console Help (`support.google.com/cloud`): Google Auth
   platform audience, data-access, and OAuth-client administration. Drawn from
@@ -377,34 +333,34 @@ organizational knowledge.
 
 ### Sources
 
-The eight Google Cloud and Google Help sources named in GRW-628—from the
-shared MCP authentication pages through the Workspace app-access page—were
-re-verified at `2026-12-18T03:07:56Z`. Their setup requirements and console
-paths remain consistent with this guide. The Calendar setup page (scopes, endpoint; last
-updated 2026-09-18 UTC), the Developer Preview page, the PRM, and the Google
-authorization-server metadata were last re-verified at
-`2026-09-30T21:25:46Z`.
+The eight Google Cloud and Google Help sources named in GRW-628 were
+re-verified at `2026-12-18T04:49:32Z`. This revalidation found that the prior Preview and IAM
+requirements were obsolete. The Calendar setup page, release notes,
+supported-products page, and self-mode endpoint were also checked to settle the
+current launch stage, access requirements, and compatible remote URL.
 
 - `https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server`
-  — hosted endpoint; HTTP transport label; required services and scopes; exact
-  Google Auth platform and OAuth-client labels; manual client ID/secret
-  configuration; first-connection test; and mandatory prompt-injection
-  screening.
-- `https://developers.google.com/workspace/preview` — current Developer Preview
-  status for **Calendar MCP server**, program terms, application action, account
-  and project verification, Google Groups requirement, project registration,
-  eligible-user terms, and confirmation sequence.
+  — observed `2026-12-18T04:49:32Z`; current prerequisites, required services and scopes,
+  OAuth-client setup, endpoint selection, first-connection test, and mandatory
+  prompt-injection screening.
+- `https://developers.google.com/workspace/calendar/release-notes` — observed
+  `2026-12-18T04:49:32Z`; the November 24, 2026 entry announces general availability and the
+  `/mcp/v1self` fallback for hosts without form elicitation.
+- `https://docs.cloud.google.com/mcp/supported-products` — observed `2026-12-18T04:49:32Z`;
+  lists Calendar under Google Workspace MCP servers rather than Google Cloud MCP
+  servers.
 - `https://docs.cloud.google.com/mcp/authenticate-mcp` — OAuth client ID/secret
   support and lack of Dynamic Client Registration and OAuth Client ID Metadata
   Documents.
 - `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers` —
-  **MCP Tool User**, `mcp.tools.call`, and the connecting user's separate
-  resource-access requirement.
+  non-Google Cloud MCP servers do not require **MCP Tool User**; connecting
+  users still need access to the resources they use.
 - `https://cloud.google.com/service-usage/docs/enable-disable` — **Service
   Usage Admin**, `serviceusage.services.enable`, project selection, **APIs &
   Services** > **API Library**, search, service selection, and **Enable**.
-- `https://docs.cloud.google.com/iam/docs/grant-role-console` — **Project IAM
-  Admin**, **Grant access**, **New principals**, **Select a role**, and **Save**.
+- `https://docs.cloud.google.com/iam/docs/grant-role-console` — checked for
+  GRW-628; no longer drawn from because Calendar does not require a project IAM
+  grant for connecting users.
 - `https://support.google.com/cloud/answer/15549945?hl=en` — **Internal** and
   **External** audiences, **Testing**, test users, 100-user cap, and seven-day
   authorization expiry outside the profile-only exception.
@@ -418,8 +374,9 @@ authorization-server metadata were last re-verified at
   apps**, **Configure new app**, **Trusted**,
   **Specific Google data**, **Limited**, Calendar's Restricted behavior, and the
   **Service Settings** privilege.
-- `https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  — protected-resource metadata for the remote endpoint, Google authorization
+- `https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
+  — observed `2026-12-18T04:49:32Z`; protected-resource metadata for the
+  remote endpoint, Google authorization
   server, bearer-header support, and the broader advertised Calendar scope set.
 - `https://accounts.google.com/.well-known/oauth-authorization-server` — Google
   authorization and token endpoint metadata and supported client-secret token
@@ -429,7 +386,8 @@ authorization-server metadata were last re-verified at
   2026-09-30T21:25:46Z; fixed Speakeasy anchors, **Hosted remotely**, Identity
   section, **Manual** client, **Advanced > Scope**, and **Server
   Availability** labels, transitions, and closing-pointer contract.
-- `https://calendarmcp.googleapis.com/mcp/v1` — probed 2026-09-30T21:25:46Z;
-  unauthenticated `initialize` returns 200.
+- `https://calendarmcp.googleapis.com/mcp/v1self` — probed `2026-12-18T04:49:32Z`;
+  unauthenticated GET returned 405 and `initialize` returned 200 with protocol
+  version `2025-06-18`.
 - Coordinator operator note — observed 2026-08-29T15:13:24Z; credential-free
   Pulse snapshot status `ready` with no Google Calendar catalog entry.

@@ -22,12 +22,10 @@ credential_setup:
             - external.md#create-oauth-client
             - external.md#copy-oauth-credentials
   requirements:
-    - id: developer-preview
-      description: Google has confirmed the intended Google Workspace account and registered the Google Cloud project in the Google Workspace Developer Preview Program; each connecting user belongs to the applicant's domain or company unless Google permits otherwise
     - id: google-cloud-project
-      description: An administrator can enable Google Calendar API and Calendar MCP API in the registered project, configure Google Auth Platform, create OAuth credentials, and change project IAM; enabling services requires serviceusage.services.enable
+      description: An administrator can enable Google Calendar API and Calendar MCP API in the project, configure Google Auth Platform, and create OAuth credentials; enabling services requires serviceusage.services.enable
     - id: connecting-user-access
-      description: Each Developer Preview-eligible connecting user has mcp.tools.call on the project, normally through MCP Tool User though another predefined or custom role containing that permission suffices, access to the intended calendars, and applicable External-audience test-user status
+      description: Each connecting user has access to the intended calendars and applicable External-audience test-user status
     - id: workspace-app-approval
       description: If Calendar is Restricted or the new app requires approval, a Google Workspace administrator with the Service Settings privilege can approve the app under Workspace API controls
     - id: prompt-injection-screening
@@ -37,7 +35,7 @@ documentation:
   speakeasy: speakeasy.md
 remotes:
   - id: hosted
-    url: https://calendarmcp.googleapis.com/mcp/v1
+    url: https://calendarmcp.googleapis.com/mcp/v1self
     transport: streamable-http
     authentication:
       - oauth-client
@@ -46,12 +44,29 @@ remotes:
         locator: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server
         name: Configure the Calendar MCP server
         classification: official
-        observed_at: "2026-09-30T21:25:46Z"
-      - source: provider-metadata
-        locator: https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
-        name: Google Calendar MCP protected-resource metadata
+        observed_at: "2026-12-18T04:49:32Z"
+      - source: provider-documentation
+        locator: https://developers.google.com/workspace/calendar/release-notes
+        name: Google Calendar API release notes
         classification: official
-        observed_at: "2026-09-30T21:25:46Z"
+        observed_at: "2026-12-18T04:49:32Z"
+      - source: provider-documentation
+        locator: https://docs.cloud.google.com/mcp/supported-products
+        name: Supported products
+        classification: official
+        observed_at: "2026-12-18T04:49:32Z"
+      - source: endpoint-observation
+        locator: https://calendarmcp.googleapis.com/mcp/v1self
+        name: Google Calendar MCP self-mode endpoint
+        classification: official
+        status: MCP initialize returned HTTP 200
+        version: "2025-06-18"
+        observed_at: "2026-12-18T04:49:32Z"
+      - source: provider-metadata
+        locator: https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+        name: Google Calendar MCP self-mode protected-resource metadata
+        classification: official
+        observed_at: "2026-12-18T04:49:32Z"
 provenance:
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549257#agentic-client
@@ -62,12 +77,17 @@ provenance:
     locator: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server
     name: Configure the Calendar MCP server
     classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    observed_at: "2026-12-18T04:49:32Z"
   - source: provider-documentation
-    locator: https://developers.google.com/workspace/preview
-    name: Google Workspace Developer Preview Program
+    locator: https://developers.google.com/workspace/calendar/release-notes
+    name: Google Calendar API release notes
     classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    observed_at: "2026-12-18T04:49:32Z"
+  - source: provider-documentation
+    locator: https://docs.cloud.google.com/mcp/supported-products
+    name: Supported products
+    classification: official
+    observed_at: "2026-12-18T04:49:32Z"
   - source: provider-documentation
     locator: https://docs.cloud.google.com/mcp/authenticate-mcp
     name: Authenticate to Google and Google Cloud MCP servers
@@ -108,11 +128,18 @@ provenance:
     name: Control which apps access Google Workspace data
     classification: official
     observed_at: "2026-12-18T03:07:56Z"
-  - source: provider-metadata
-    locator: https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
-    name: Google Calendar MCP protected-resource metadata
+  - source: endpoint-observation
+    locator: https://calendarmcp.googleapis.com/mcp/v1self
+    name: Google Calendar MCP self-mode endpoint
     classification: official
-    observed_at: "2026-09-30T21:25:46Z"
+    status: MCP initialize returned HTTP 200
+    version: "2025-06-18"
+    observed_at: "2026-12-18T04:49:32Z"
+  - source: provider-metadata
+    locator: https://calendarmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+    name: Google Calendar MCP self-mode protected-resource metadata
+    classification: official
+    observed_at: "2026-12-18T04:49:32Z"
   - source: provider-metadata
     locator: https://accounts.google.com/.well-known/oauth-authorization-server
     name: Google OAuth authorization-server metadata
