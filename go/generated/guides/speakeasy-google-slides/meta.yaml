@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../../schema/guide.v1.schema.json
+schema_version: 1
+slug: speakeasy-google-slides
+title: Speakeasy-hosted Google Slides
+summary: Connect Google Slides through Speakeasy's hosted Google Slides MCP server using your organization's Google OAuth client.
+aliases:
+  - com.speakeasy/google-slides
+speakeasy_add_server: catalog
+credential_setup:
+  options:
+    - id: oauth-client
+      kind: oauth
+      client_registration: manual
+      upstream_setup: provider-steps
+      fields:
+        - id: client-id
+          label: Client ID
+          setup:
+            - external.md#create-oauth-client
+            - external.md#copy-oauth-credentials
+        - id: client-secret
+          label: Client Secret
+          setup:
+            - external.md#create-oauth-client
+            - external.md#copy-oauth-credentials
+  requirements:
+    - id: google-cloud-project
+      description: An organization's Google Cloud project where an administrator can enable the Google Slides API, configure an Internal Google Auth application, and create OAuth credentials
+    - id: connecting-user-access
+      description: Each connecting person belongs to the Google Workspace organization, can authorize the OAuth app, and can access the intended Google Slides presentations
+documentation:
+  external: external.md
+  speakeasy: speakeasy.md
+remotes:
+  - id: hosted
+    url: https://catalog.speakeasy.com/slides/mcp
+    transport: streamable-http
+    authentication:
+      - oauth-client
+    provenance:
+      - source: repository-doctrine
+        locator: ../aicp/server/internal/mcpregistry/catalogue/entries/com.speakeasy/google-slides/versions/1.0.0.json
+        name: Speakeasy Google Slides catalogue entry
+        classification: official
+        observed_at: "2026-12-17T23:17:46Z"
+provenance:
+  - source: internal-validation
+    locator: GRW-665
+    name: Hosted Google Slides authentication contract
+    classification: official
+    status: Verified against the hosted implementation; private locator omitted
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/enable-apis
+    name: Enable Google Workspace APIs
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/configure-oauth-consent
+    name: Configure OAuth consent
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/identity/protocols/oauth2/web-server
+    name: OAuth 2.0 for web server applications
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: provider-documentation
+    locator: https://support.google.com/cloud/answer/15549257#client-secret-hashing
+    name: OAuth client secret handling and rotation
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: endpoint-observation
+    locator: https://accounts.google.com/.well-known/openid-configuration
+    name: Google OpenID configuration
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/slides/api/scopes
+    name: Google Slides API scopes
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: repository-doctrine
+    locator: doctrine/speakeasy-setup.md
+    name: Speakeasy setup canonical section
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"
+  - source: repository-doctrine
+    locator: doctrine/ai-control-plane-oauth.md
+    name: Speakeasy OAuth client capabilities
+    classification: official
+    observed_at: "2026-12-17T23:17:46Z"

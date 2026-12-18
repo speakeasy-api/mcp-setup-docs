@@ -90,7 +90,7 @@ provenance:
   - source: provider-documentation
     locator: https://docs.slack.dev/reference/app-manifest/
     classification: official
-    observed_at: "2026-09-17T01:37:05Z"
+    observed_at: "2026-12-18T01:17:02Z"
   - source: provider-documentation
     locator: https://docs.slack.dev/app-manifests/configuring-apps-with-app-manifests/
     name: Slack prefilled manifest creation links
