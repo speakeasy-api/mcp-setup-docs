@@ -9,7 +9,7 @@ You’ll need:
 - An existing Cortex Agent and its database, schema, and name.
 - A Snowflake warehouse and the usernames of the people who will connect.
 - `USERADMIN`, or a delegated role with account-level `CREATE ROLE`, to create the MCP access role.
-- `ACCOUNTADMIN`, or a role authorized to grant Snowflake database roles, to grant `SNOWFLAKE.CORTEX_AGENT_USER` to the MCP access role.
+- `ACCOUNTADMIN`, or a role authorized to grant Snowflake database roles, to grant `SNOWFLAKE.CORTEX_AGENT_USER` to the MCP access role and, if the Agent uses Cortex Analyst tools, to grant `SNOWFLAKE.CORTEX_ANALYST_USER`.
 - A role with `CREATE MCP SERVER` on the target schema, namespace access, and `USAGE` on the existing Cortex Agent to create the MCP server.
 - `ACCOUNTADMIN`, or a delegated role with the global `CREATE INTEGRATION` privilege, to create the OAuth integration.
 - A role authorized to alter each connecting user and set their `DEFAULT_ROLE` to the non-privileged MCP access role. Snowflake blocks `ACCOUNTADMIN`, `SECURITYADMIN`, `GLOBALORGADMIN`, and `ORGADMIN` from custom Snowflake OAuth by default.
@@ -40,7 +40,7 @@ When a code block contains multiple statements, select and run each completed st
 
 ### Create and assign the MCP access role {#grant-first-connection-access}
 
-1. Obtain the approved non-privileged role name, connecting usernames, default warehouse, existing Cortex Agent database, schema, and name, and complete agent-tool grants from the security and agent owners.
+1. Obtain the approved non-privileged role name, connecting usernames, default warehouse, existing Cortex Agent database, schema, and name, and complete agent-tool grants from the security and agent owners. Ask the agent owner whether the Agent uses Cortex Analyst tools.
 2. With `USERADMIN` or a delegated role holding account-level `CREATE ROLE`, run:
 
    ```sql
@@ -54,13 +54,20 @@ When a code block contains multiple statements, select and run each completed st
      TO ROLE <mcp_access_role>;
    ```
 
-4. With the role that owns `<mcp_access_role>` or holds `MANAGE GRANTS`, run this statement for each connecting user:
+4. If the existing Agent uses Cortex Analyst tools, use the same database-role grant authority to run:
+
+   ```sql
+   GRANT DATABASE ROLE SNOWFLAKE.CORTEX_ANALYST_USER
+     TO ROLE <mcp_access_role>;
+   ```
+
+5. With the role that owns `<mcp_access_role>` or holds `MANAGE GRANTS`, run this statement for each connecting user:
 
    ```sql
    GRANT ROLE <mcp_access_role> TO USER <username>;
    ```
 
-5. With the security or agent owner role, run:
+6. With the security or agent owner role, run:
 
    ```sql
    GRANT USAGE ON WAREHOUSE <warehouse_name>
@@ -76,8 +83,8 @@ When a code block contains multiple statements, select and run each completed st
      TO ROLE <mcp_access_role>;
    ```
 
-6. Have the agent owner grant `<mcp_access_role>` every additional privilege required by the objects configured in the existing Cortex Agent.
-7. With the role authorized to alter each user, run:
+7. Have the agent owner grant `<mcp_access_role>` every additional privilege required by the objects configured in the existing Cortex Agent.
+8. With the role authorized to alter each user, run:
 
    ```sql
    ALTER USER <username>
@@ -165,7 +172,7 @@ GRANT USAGE ON MCP SERVER <mcp_database>.<mcp_schema>.<mcp_server_name>
   TO ROLE <mcp_access_role>;
 ```
 
-If authorization succeeds but initialization fails, confirm the user's `DEFAULT_ROLE`, `DEFAULT_WAREHOUSE`, role assignment, and warehouse `USAGE`. If the MCP server is visible but the Agent tool cannot run, confirm `SNOWFLAKE.CORTEX_AGENT_USER`, Cortex Agent `USAGE`, parent namespace `USAGE`, and every privilege required by the agent's configured tools.
+If authorization succeeds but initialization fails, confirm the user's `DEFAULT_ROLE`, `DEFAULT_WAREHOUSE`, role assignment, and warehouse `USAGE`. If the MCP server is visible but the Agent tool cannot run, confirm `SNOWFLAKE.CORTEX_AGENT_USER`, Cortex Agent `USAGE`, parent namespace `USAGE`, and every privilege required by the agent's configured tools. If the Agent uses Cortex Analyst tools, also confirm `SNOWFLAKE.CORTEX_ANALYST_USER`.
 
 <!-- screenshot: successful MCP namespace and server grants -->
 
