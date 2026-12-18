@@ -20,6 +20,7 @@ No commercial edition or plan requirement is claimed because the official source
 - The authorization-server metadata orders supported token endpoint authentication methods as `client_secret_basic`, `client_secret_post`, and `none`; supports grants `authorization_code` and `refresh_token`; supports response type `code`; and advertises PKCE methods `plain` and `S256`. The registration form defaults to the first advertised token method, `client_secret_basic`. [authorization-server metadata; registration-form source; observed 2026-12-18]
 - A ThoughtSpot application instance must run `10.11.0.cl` or later. Spotter 3 capabilities require `26.2.0.cl` or later. [ThoughtSpot Connecting MCP Server to clients, Before you begin; ThoughtSpot MCP integration; observed 2026-12-18]
 - ThoughtSpot enforces each user's existing model and table permissions, including row-level and column-level security. Creating charts or dashboards also requires data-download and content-creation privileges. [ThoughtSpot Connecting MCP Server to clients, Before you begin; observed 2026-12-18]
+- The read-only `search_objects` tool searches object names and descriptions and can restrict results to `WORKSHEET` objects. Asking it to find a known worksheet or model provides a repeatable post-sign-in check that the user connected to the intended instance without creating or changing content. [ThoughtSpot MCP Server with Spotter 3 capabilities, Find a ThoughtSpot object; MCP Server repository, `SearchObjectsInputSchema`; observed 2026-12-18]
 
 ## Credential flow
 
@@ -89,6 +90,7 @@ From the ThoughtSpot server's **Settings > Sign-in > Credentials**, select **Add
 - Associate the ThoughtSpot instance URL during registration to simplify each user's sign-in.
 - Create and discover a custom ThoughtSpot authorization server in Speakeasy, store the one-time client credentials as a Manual client, and attach that existing client to the server.
 - Preserve the automatic-discovery limitation; do not claim the catalogue can use DCR until protected-resource metadata is available.
+- After sign-in, use a read-only search for a known worksheet or model and confirm it appears to catch an accidental connection to the wrong ThoughtSpot instance.
 
 ## Provenance
 
@@ -96,8 +98,8 @@ From the ThoughtSpot server's **Settings > Sign-in > Credentials**, select **Add
 
 1. ThoughtSpot Developers, [Connecting MCP Server to clients](https://developers.thoughtspot.com/docs/connect-mcp-server-to-clients), official, observed 2026-12-18. Establishes prerequisites, permissions, endpoints, OAuth registration paths, and instance selection.
 2. ThoughtSpot Developers, [ThoughtSpot Spotter MCP Server](https://developers.thoughtspot.com/docs/mcp-integration), official, observed 2026-12-18. Establishes the MCP integration and compatible application baseline.
-3. ThoughtSpot Developers, [MCP Server with Spotter 3 capabilities](https://developers.thoughtspot.com/docs/mcp-server-spotter3), official, observed 2026-12-18. Establishes Spotter 3 behavior; its minimum supported version is stated by the client-connection prerequisite page.
-4. ThoughtSpot, [MCP Server repository](https://github.com/thoughtspot/mcp-server), especially [`server.json`](https://github.com/thoughtspot/mcp-server/blob/main/server.json), official, observed 2026-12-18. Establishes registry endpoint and transport; the README establishes manual registration, one-time credentials, and optional instance association.
+3. ThoughtSpot Developers, [MCP Server with Spotter 3 capabilities](https://developers.thoughtspot.com/docs/mcp-server-spotter3), official, observed 2026-12-18. Establishes Spotter 3 behavior and the read-only `search_objects` lookup; its minimum supported version is stated by the client-connection prerequisite page.
+4. ThoughtSpot, [MCP Server repository](https://github.com/thoughtspot/mcp-server), especially [`server.json`](https://github.com/thoughtspot/mcp-server/blob/main/server.json) and [`tool-definitions.ts`](https://github.com/thoughtspot/mcp-server/blob/main/src/servers/tool-definitions.ts), official, observed 2026-12-18. Establishes the registry endpoint and transport, the read-only object-search schema, manual registration, one-time credentials, and optional instance association.
 5. ThoughtSpot, [MCP OAuth Client Registration](https://agent.thoughtspot.app/clients), official, observed 2026-12-18. Establishes current registration labels, supported choices, and the default token authentication method.
 6. Live observations of `https://agent.thoughtspot.app/mcp`, both protected-resource metadata locations, and [authorization-server metadata](https://agent.thoughtspot.app/.well-known/oauth-authorization-server), official endpoint observations, observed 2026-12-18. Establishes the missing protected-resource metadata and the issuer, endpoints, methods, grants, response type, and PKCE methods.
 7. `doctrine/speakeasy-setup.md` and current AICP authorization-server/client product-source precedent, observed 2026-12-18. Establishes the catalogue path, custom authorization-server discovery, Manual client, existing-client attachment, and availability controls.

@@ -66,6 +66,12 @@ Finally attach that existing client to ThoughtSpot:
 
 The first time each person uses the server, ThoughtSpot opens in their browser for sign-in. If you associated the ThoughtSpot instance URL during client registration, ThoughtSpot uses that instance. If you left it blank, the user must enter the instance URL before signing in. Their existing ThoughtSpot permissions continue to control which models and tables they can access.
 
+After signing in, verify that the connection uses the intended ThoughtSpot instance:
+
+1. In the assistant, ask it to search for a worksheet or model that you know exists in the intended instance and return matching names. Tell it not to create or modify anything. This uses ThoughtSpot's read-only object search.
+2. Confirm that the expected worksheet or model appears in the response.
+3. If it does not appear, confirm the instance URL used during OAuth, reconnect the credential, and repeat the same search.
+
 <!-- screenshot: ThoughtSpot Sign-in credentials using the agent.thoughtspot.app authorization server and existing Manual client; client values redacted -->
 
 This guide covers setup only. For anything beyond it — billing, tool behavior, limits — see [ThoughtSpot's MCP documentation](https://developers.thoughtspot.com/docs/mcp-integration).
