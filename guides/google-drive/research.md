@@ -1,22 +1,35 @@
 ---
 research_version: 1
 slug: google-drive
-researched_at: 2026-07-29T20:37:22Z
+researched_at: 2026-12-18T02:35:00Z
 ---
 
 # Google Drive — Research Dossier
 
 ## Server facts
 
-- Remote URL: `https://drivemcp.googleapis.com/mcp/v1`.
+- Current setup prerequisites: a Google Cloud project and an MCP host. The
+  Speakeasy AI Control Plane is the MCP host in this guide.
+- Selected remote URL: `https://drivemcp.googleapis.com/mcp/v1self`. The
+  Speakeasy AI Control Plane does not support Google's form-mode elicitation,
+  so this guide uses Google's fallback self-mode toolset. The MCP reference is
+  the more specific endpoint and toolset authority than the supported-products
+  table's generic `/mcp/v1` listing.
+- Google documents `https://drivemcp.googleapis.com/mcp/v1` as the primary
+  toolset for hosts that support form-mode elicitation for user approvals. The
+  selected `/mcp/v1self` toolset retains `copy_file`, `create_file`,
+  `download_file_content`, `get_file_metadata`, `get_file_permissions`,
+  `get_shared_drive_metadata`, `list_file_revisions`, `list_recent_files`,
+  `read_file_content`, `search_files`, `trash_file`, and `update_file`, but
+  omits approval-dependent capabilities.
 - Transport: `streamable-http`. Google labels it **HTTP**; its MCP reference
   shows JSON-RPC over HTTPS with `application/json, text/event-stream`.
-- Launch stage: **Developer Preview** in Google's supported-products table.
-  Re-verified `2026-09-30T21:25:45Z`: the Drive setup page lists "Membership in
-  the Google Workspace Developer Preview Program" as a prerequisite
-  ({#join-developer-preview}).
+- Google warns that some Google Workspace MCP tools are still rolling out and
+  might be temporarily unavailable. The supported-products table has no launch
+  stage qualifier for Drive.
 - Enable both **Google Drive API** (`drive.googleapis.com`) and **Google Drive
-  MCP API** (`drivemcp.googleapis.com`) in the same Google Cloud project.
+  MCP API** (`drivemcp.googleapis.com`) in the same Google Cloud project from
+  **APIs & Services** > **API Library**.
 - Authentication: OAuth 2.0 with a manually registered Web application
   client. Google remote MCP servers do not support Dynamic Client
   Registration. Live authorization-server metadata has no
@@ -27,31 +40,44 @@ researched_at: 2026-07-29T20:37:22Z
 - The first scope is a restricted, high-risk Drive scope. The second is
   non-sensitive and grants per-file create/write access. Both are required by
   Google's Drive MCP setup guide.
-- Every connecting identity needs **MCP Tool User**
-  (`roles/mcp.toolUser`) on the Google Cloud project. Drive access remains
-  bounded by that user's existing Drive permissions and Workspace governance.
+- Drive access remains bounded by the connecting user's existing Drive
+  permissions, Workspace governance, and MCP file-eligibility checks. Drive
+  must be enabled for the user's organization, and the user needs at least
+  reader access. IRM controls that prevent download, copy, or print—including
+  DLP-enforced IRM—make an item ineligible. Context-Aware Access can make an
+  item ineligible when `capabilities.canDownload` is blocked or client context
+  is missing. Client-side-encrypted, spam, and malware items are also
+  ineligible. Folder and shortcut metadata can be eligible, but nested and
+  target files are checked independently. Single-item operations return an
+  eligibility error; search and list operations silently omit ineligible
+  items.
 - If Workspace restricts high-risk Drive scopes, a Service Settings
   administrator must approve the generated OAuth client under **Security** >
   **Access and data control** > **API controls**.
-- An External OAuth app in **Testing** supports at most 100 test users and
-  their authorizations expire after seven days. Durable External use of
-  `drive.readonly` can require restricted-scope verification and, when data is
-  transmitted through servers, a security assessment. Internal-only use does
-  not require Google's external-app review.
-- Direct observation during this run:
-  - Unauthenticated `tools/list` returned HTTP 200 at the MCP URL.
-  - Protected-resource metadata at
-    `https://drivemcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-    identifies the MCP resource, Google authorization server, bearer-header
-    method, and Drive scopes.
+- Google Auth platform audiences are **Internal**, **External**, and
+  **Personal**. Personal is an irreversible single-account choice; shared
+  deployments use Internal for one Workspace organization or External for
+  users outside it. An External OAuth app in **Testing** supports at most 100
+  test users, and their authorizations expire after seven days. Durable
+  External use of `drive.readonly` can require restricted-scope verification
+  and, when data is transmitted through servers, a security assessment.
+  Internal-only use does not require Google's external-app review.
+- Direct observations at `2026-12-18T02:40:50Z`:
+  - An unauthenticated GET to
+    `https://drivemcp.googleapis.com/mcp/v1self` returned HTTP 405, confirming
+    that the endpoint route exists.
+  - `https://drivemcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
+    returned HTTP 200 and identified the protected resource and required Drive
+    scopes.
+- Google's authorization-server metadata was last observed separately at
+  `2026-09-30T21:25:45Z`; it advertised no registration endpoint.
 
 ## Credential flow
 
-A Google Cloud project administrator enables both APIs, grants connecting
-users **MCP Tool User**, configures the Google Auth platform, and creates one
-OAuth 2.0 **Web application** client. Enabling APIs requires
-`serviceusage.services.enable`, normally through **Service Usage Admin** or
-**Owner**. Granting roles requires appropriate IAM administration access.
+A Google Cloud project administrator enables both APIs, configures the Google
+Auth platform, and creates one OAuth 2.0 **Web application** client. Enabling
+APIs requires `serviceusage.services.enable`, normally through **Service Usage
+Admin** or equivalent permissions.
 
 Google generates:
 
@@ -66,65 +92,30 @@ URIs** in {#create-oauth-client}. The Control Plane's **Identity** section
 does not display the redirect URI, so this registration is the only callback
 check.
 
-Each user who connects must have **MCP Tool User**, access to the intended
-Drive files, permission under Workspace app-access policy, and—when the
-audience is External and Testing—membership in **Test users**.
+Each user who connects must have access to eligible Drive files, permission
+under Workspace app-access policy, and—when the audience is External and
+Testing—membership in **Test users**.
 
 ## Console walkthrough
 
 Sign in at `https://console.cloud.google.com` and select the project that will
 own the APIs and OAuth client.
 
-### Join the Google Workspace Developer Preview Program {#join-developer-preview}
-
-- Re-verified at `2026-09-30T21:25:45Z`: Google's Drive MCP setup page lists "Membership in
-  the Google Workspace Developer Preview Program" as the first prerequisite,
-  and the program page lists the **Drive MCP server** among its preview
-  features.
-- Open `https://developers.google.com/workspace/preview` and review the
-  **Developer Preview Program Terms** with the application or security owner.
-- Click **Apply to join the Developer Preview Program**. The form requests
-  "Google Workspace account and Google Cloud project information"; Google does
-  not publish its exact field labels, so the submit control is rendered as
-  "visible or equivalent". Agree to the terms only with organizational
-  approval.
-- Wait for the project-registration confirmation. Google says "The whole
-  process should be done within a couple of days."
-- Result and transition: the registered project is used for every Google
-  Cloud step that follows.
-- Values entered: organization-specific Workspace account and Cloud project
-  information. Values copied: none.
-- Screenshot note: the program page with **Drive MCP server** listed under
-  **Latest features**; do not capture application-form data.
-
 ### Enable the Google Drive API {#enable-drive-api}
 
-- Open Google's documented console flow:
-  `https://console.cloud.google.com/flows/enableapi?apiid=drive.googleapis.com`.
-- Confirm the project if prompted and click **Enable**. If already enabled,
-  no action is needed.
+- Open **APIs & Services** > **API Library** in the selected project.
+- Search for and select **Google Drive API**, then click **Enable**. If already
+  enabled, no action is needed.
 - Screenshot note: **Google Drive API** with **Enable**, or its enabled state.
-- Transition: continue to the separate MCP API flow.
+- Transition: return to **API Library** for the separate MCP API.
 
 ### Enable the Google Drive MCP API {#enable-drive-mcp-api}
 
-- Open
-  `https://console.cloud.google.com/flows/enableapi?apiid=drivemcp.googleapis.com`.
-- Confirm the project if prompted and click **Enable**. If already enabled,
-  no action is needed.
+- In **APIs & Services** > **API Library**, search for and select **Google
+  Drive MCP API**.
+- Click **Enable**. If already enabled, no action is needed.
 - Screenshot note: **Google Drive MCP API** with **Enable**, or its enabled
   state.
-- Transition: open project IAM.
-
-### Grant the MCP Tool User role {#grant-mcp-tool-user}
-
-- Open `https://console.cloud.google.com/iam-admin/iam` and select the project.
-- Click **Grant access**.
-- In **New principals**, enter a connecting user's Google Account email.
-- Click **Select a role**, search for and select **MCP Tool User**, then click
-  **Save**.
-- Repeat for every connecting user.
-- Screenshot note: **Grant access** with the principal and **MCP Tool User**.
 - Transition: open the Google Auth platform.
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
@@ -138,7 +129,8 @@ own the APIs and OAuth client.
      select an approved **User support email**, and click **Next**.
   2. Under **Audience**, select **Internal** when all connecting users belong
      to the project's Workspace organization; otherwise select **External**.
-     Click **Next**.
+     Google also offers **Personal**, an irreversible single-account option,
+     but use Internal or External for a shared deployment. Click **Next**.
   3. Under **Contact Information**, enter an approved **Email address** and
      click **Next**.
   4. Under **Finish**, review the Google API Services User Data Policy. With
@@ -165,7 +157,12 @@ own the APIs and OAuth client.
   `{{ gram.oauth.callback_url }}`.
 - Do not add **Authorized JavaScript origins**; Google's Drive MCP procedure
   requires only the redirect URI for this server-side flow.
-- Select **Use this client for an AI-powered agent** before clicking **Create**. See [Manage OAuth Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client) (observed 2026-12-10).
+- Select **Use this client for an AI-powered agent** before clicking **Create**.
+  The Drive-specific setup page requires this selection. The generic
+  credentials page describes it as optional and says it cannot be changed
+  later; the Drive-specific requirement controls here. See [Manage OAuth
+  Clients: Configure OAuth Clients for AI Agents](https://support.google.com/cloud/answer/15549257#agentic-client)
+  (observed 2026-12-10).
 - Warning before **Create**: prepare an approved secret store because the next
   dialog permits the secret to be copied only once.
 - Click **Create**.
@@ -176,6 +173,9 @@ own the APIs and OAuth client.
 
 - In **OAuth 2.0 client created**, copy **Client ID**.
 - Under **Client secrets**, copy **Client secret** and store it as a password.
+  The generic Web application credentials page says client secrets are not
+  used for Web applications, but the Drive-specific MCP setup requires both
+  Client ID and Client secret; the Drive-specific instruction controls.
 - Keep both values for {#connect-speakeasy-credentials}.
 - Screenshot exception: do not capture live credentials.
 - Recovery: Google says to delete and recreate a lost secret, but the fetched
@@ -211,20 +211,19 @@ the retired **Authentication** / **Attach Remote Identity Provider** flow.
 
 Per-guide values:
 
-- Remote URL: `https://drivemcp.googleapis.com/mcp/v1` (shared public endpoint, not tenanted).
+- Remote URL: `https://drivemcp.googleapis.com/mcp/v1self` (shared public endpoint, not tenanted).
 - Add-server path: Custom remote only (**Hosted remotely**). Operator notes record catalog queries `google-drive` and `google drive` as
   absent.
 - Authentication Option: `oauth-client` (OAuth) → **User Identity**. Client
   ID and Client secret come from {#copy-client-credentials}.
-- Probe outcome (`2026-09-30T21:25:45Z`): an unauthenticated JSON-RPC `initialize` POST with
-  `Accept: application/json, text/event-stream` returned HTTP 200 with a
-  result (protocol `2025-06-18`), not a 401. The create form therefore
-  preselects **No Identity**; the reader must select **User Identity**.
-- PRM: `https://drivemcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  names issuer `https://accounts.google.com/`. The dashboard's discovery
-  probes this path-suffixed location (the origin-root location returns an
-  error), so the provider picker preselects the Google provider or badges it
-  **Will be created**.
+- Endpoint observation (`2026-12-18T02:40:50Z`): an unauthenticated GET to
+  `/mcp/v1self` returned HTTP 405, confirming that the endpoint route exists.
+  In the create form, the reader must select **User Identity** rather than
+  leaving **No Identity** selected.
+- PRM: `https://drivemcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
+  returned HTTP 200 at `2026-12-18T02:40:50Z` and identified the protected
+  resource and required Drive scopes. The provider picker uses Google
+  (`https://accounts.google.com/`) or badges it **Will be created**.
 - Registration: `https://accounts.google.com/.well-known/oauth-authorization-server`
   advertises no `registration_endpoint` and no
   `client_id_metadata_document_supported`; Google states its remote MCP
@@ -245,7 +244,7 @@ Per-guide values:
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 Under **MCP Gateway**, select **MCP**, click **Add new**, and choose **Hosted
-remotely**. On **New remote MCP server**, paste `https://drivemcp.googleapis.com/mcp/v1` into **MCP server
+remotely**. On **New remote MCP server**, paste `https://drivemcp.googleapis.com/mcp/v1self` into **MCP server
 URL**, leave **User session issuer** at its default, and click **Verify
 connectivity**. Under **Identity**, select **User Identity** (the page
 preselects **No Identity** for this 200-unauthenticated server). Leave
@@ -270,9 +269,8 @@ server** so it shows **Enabled**.
 This surface does not display the redirect URI; {#create-oauth-client}
 registers `{{ gram.oauth.callback_url }}` directly.
 
-On first use, Google's browser authorization prompt appears. The account must
-hold **MCP Tool User** ({#grant-mcp-tool-user}) and, for an External app in
-**Testing**, be listed under **Test users**.
+On first use, Google's browser authorization prompt appears. For an External
+app in **Testing**, the account must be listed under **Test users**.
 
 Screenshot note: **Settings > Identity** with **User Identity**, the Google
 provider, and **Manual** selected; values redacted.
@@ -294,7 +292,7 @@ Documentation-property sweep:
   eligibility, OAuth consent, credentials, and token lifetime. Drawn from.
   Root `/llms.txt` returned 404.
 - `docs.cloud.google.com`: supported products, MCP authentication/management,
-  Service Usage, and IAM procedures. Drawn from.
+  and Service Usage procedures. Drawn from.
 - `support.google.com/cloud`: Auth platform Audience and Data Access. Drawn
   from.
 - `support.google.com/a`: Workspace API controls and high-risk Drive scopes.
@@ -302,47 +300,40 @@ Documentation-property sweep:
 - Google Codelabs and Google Cloud Blog: swept, not drawn from; current
   product docs were preferred.
 
-All entries were observed at `2026-07-29T20:37:22Z`:
+Re-observed at `2026-12-18T02:35:00Z`:
 
 - `https://developers.google.com/workspace/drive/api/guides/configure-mcp-server`
-  — endpoint, transport label, API enablement, scopes, consent, and client
-  setup.
-- `https://developers.google.com/workspace/drive/api/reference/mcp` — endpoint
-  and HTTP request shape.
+  — current project and MCP-host prerequisites, API Library enablement, scopes,
+  endpoint, client credentials, and required AI-powered-agent selection.
+- `https://developers.google.com/workspace/drive/api/reference/mcp` — primary
+  and fallback endpoint semantics, HTTP request shape, toolsets, and rollout
+  warning.
 - `https://developers.google.com/workspace/drive/api/guides/api-specific-auth`
   — Drive scope descriptions, classifications, and assessment rules.
 - `https://developers.google.com/workspace/drive/api/guides/drive-mcp-server-file-eligibility`
-  — inherited file policy.
+  — Drive availability, access and policy checks, and ineligible-item behavior.
 - `https://developers.google.com/workspace/guides/configure-oauth-consent` —
   consent wizard and test users.
 - `https://developers.google.com/workspace/guides/create-credentials#oauth-client-id`
-  — Web application client controls.
+  — generic Web application controls and client-secret contradiction.
 - `https://developers.google.com/identity/protocols/oauth2#expiration` —
   Testing refresh-token expiry.
-- `https://docs.cloud.google.com/mcp/supported-products` — Developer Preview.
-- `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers` — DCR
-  limitation, role, client secret, and recovery statement.
-- `https://docs.cloud.google.com/mcp/manage-mcp-servers` — MCP Tool User.
+- `https://docs.cloud.google.com/mcp/supported-products` — Drive endpoint with
+  no launch-stage qualifier.
+- `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers` — DCR,
+  client secret, and recovery guidance.
+- `https://docs.cloud.google.com/mcp/manage-mcp-servers` — Google Cloud MCP
+  role scope; its `roles/mcp.toolUser` guidance does not apply to Workspace
+  Drive.
 - `https://docs.cloud.google.com/service-usage/docs/enable-disable` — service
   enablement and required permissions.
-- `https://docs.cloud.google.com/iam/docs/grant-role-console` — IAM controls.
-- `https://support.google.com/cloud/answer/15549945` — Audience and Testing.
+- `https://support.google.com/cloud/answer/15549945` — Internal, External, and
+  Personal audiences and External Testing.
 - `https://support.google.com/cloud/answer/15549135` — Data Access controls.
 - `https://support.google.com/a/answer/7281227` — Workspace API controls.
-- `https://drivemcp.googleapis.com/mcp/v1` — successful unauthenticated
-  `tools/list` observation.
-- `https://drivemcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  — protected-resource metadata.
-- `https://accounts.google.com/.well-known/oauth-authorization-server` —
-  OAuth endpoints and no registration endpoint.
-- `doctrine/speakeasy-setup.md` — canonical Speakeasy labels and anchors.
 
-Re-observed at `2026-09-30T21:25:45Z` (identity-section refresh): the product MCP setup page,
-`https://developers.google.com/workspace/guides/configure-mcp-servers`,
-`https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers`, the MCP
-endpoint `initialize` probe, the path-suffixed PRM, Google's
-authorization-server metadata, and `doctrine/speakeasy-setup.md` (gram
-`68b3f78`). Newly drawn from:
-
-- `https://developers.google.com/workspace/preview` — Developer Preview
-  Program terms, apply action, form contents, timeline, and listed MCP servers.
+The `/mcp/v1self` endpoint and its path-specific protected-resource metadata
+were observed at `2026-12-18T02:40:50Z`. Previously observed sources not
+rechecked in this refresh retain their dates in `meta.yaml`: Google
+authorization-server metadata and canonical Speakeasy setup doctrine. The
+AI-powered-agent client documentation was observed at `2026-12-10T18:21:24Z`.
