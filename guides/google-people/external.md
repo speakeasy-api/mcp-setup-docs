@@ -4,7 +4,7 @@ setup_version: 1
 
 # Set up Google People
 
-The People API MCP server is in the Google Workspace Developer Preview Program. You need a Google Workspace account that can be added to Google Groups and a Google Cloud project that your organization can register in the program. To enable the People API, you need `serviceusage.services.enable`, normally through **Service Usage Admin** or **Owner**. To grant project roles, you need **Project IAM Admin**. Each connecting user must already have access to the intended Google profile, contacts, and directory data. Google documents that application developers are responsible for screening prompts and responses for malicious content or prompt injection; Model Armor is one documented option.
+The People API MCP server is in the Google Workspace Developer Preview Program. You need a Google Workspace account that can be added to Google Groups and a Google Cloud project that your organization can register in the program. To enable the People API, you need `serviceusage.services.enable`, normally through **Service Usage Admin** or **Owner**. Each connecting user must already have access to the intended Google profile, contacts, and directory data. Google documents that application developers are responsible for screening prompts and responses for malicious content or prompt injection; Model Armor is one documented option.
 
 ### Join the Google Workspace Developer Preview Program {#join-developer-preview}
 
@@ -29,21 +29,6 @@ The People API MCP server is in the Google Workspace Developer Preview Program. 
 
 <!-- screenshot: People API showing Enable or its enabled state -->
 
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-Repeat these steps for every person who will connect Google People.
-
-1. Open the project's [IAM](https://console.cloud.google.com/iam-admin/iam) page.
-2. Confirm that the same project is selected.
-3. Click **Grant access**.
-4. In **New principals**, enter the connecting user's Google Account email.
-5. Click **Select a role**.
-6. Search for `MCP Tool User`.
-7. Select **MCP Tool User**.
-8. Click **Save**.
-
-<!-- screenshot: Grant access with New principals and MCP Tool User visible -->
-
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
 Google does not allow an OAuth consent screen to be removed after it is configured. Confirm that you are using the intended project before continuing.
@@ -51,7 +36,7 @@ Google does not allow an OAuth consent screen to be removed after it is configur
 1. Open **Google Auth platform** > **Branding**.
 2. If the page shows **Google Auth platform not configured yet**, click **Get Started**.
 
-If Google Auth platform was already configured, retain its approved **Branding**. Retain its **Audience** only if it covers every intended connecting account. **Internal** qualifies only when all those accounts are in the Google Cloud organization associated with the project; otherwise use an approved **External** configuration. Then continue at step 14. Otherwise, complete the first-time wizard:
+If Google Auth platform was already configured, retain its approved **Branding**. Retain its **Audience** only if it covers every intended connecting account: **Internal** qualifies only when all those accounts are in the Google Cloud organization associated with the project, **Personal** qualifies only when the single account that created the app is the only connecting account, and **External** must be approved for the intended users. A **Personal** audience cannot be changed to **Internal** or **External**; use another suitable project if it does not qualify. Then continue at step 14. Otherwise, complete the first-time wizard:
 
 3. Under **App Information**, enter `People API MCP Server` in **App name**.
 4. Select a monitored **User support email**.

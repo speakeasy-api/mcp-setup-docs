@@ -1,7 +1,7 @@
 ---
 research_version: 1
 slug: google-people
-researched_at: 2026-08-29T15:13:24Z
+researched_at: 2026-12-18T03:55:02Z
 ---
 
 # Google People — Research Dossier
@@ -25,9 +25,10 @@ researched_at: 2026-08-29T15:13:24Z
 - Authentication Option: OAuth 2.0 with a manually registered **Web
   application** client, **Client ID**, and **Client secret**. Google MCP
   servers do not support Dynamic Client Registration.
-- Each connecting principal needs **MCP Tool User** (`roles/mcp.toolUser`) on
-  the project. Access remains bounded by the signed-in user's permissions and
-  data-governance controls.
+- People is a Google Workspace, non-Google Cloud MCP server. Google now says
+  non-Google Cloud MCP servers do not use **MCP Tool User** and cannot be
+  controlled with IAM policies or permissions. Access remains bounded by the
+  signed-in user's permissions and data-governance controls.
 - Required OAuth scopes:
   - `https://www.googleapis.com/auth/directory.readonly`
   - `https://www.googleapis.com/auth/userinfo.profile`
@@ -41,20 +42,14 @@ researched_at: 2026-08-29T15:13:24Z
   is one documented option; an organization can use another solution.
 - The URL is a shared global endpoint, not a region-, instance-, or
   organization-specific endpoint, so the remote is not tenanted.
-- Speakeasy MCP Catalog presence is unknown: the coordinator's safe Pulse
-  inspection found no confident Google People match. A reviewed-catalogue
-  search for `google people` on 2026-09-30 returned no candidates, but the
-  same tool was rate-limited before a control query could confirm it was
-  searching the full catalog, so presence stays unresolved. With no tenanted
-  remote and no `speakeasy_add_server` override, preserve both add-server
-  paths.
+- The guide explicitly uses `speakeasy_add_server: custom-remote`, so setup
+  uses the shared hosted endpoint rather than a catalog path.
 
 ## Credential flow
 
-Use one Google Cloud project for API enablement, IAM grants, Google Auth
-platform, and the OAuth client. Enabling an API requires
-`serviceusage.services.enable`, normally through **Service Usage Admin** or
-**Owner**. Granting project roles requires suitable IAM administration access.
+Use one Google Cloud project for API enablement, Google Auth platform, and the
+OAuth client. Enabling an API requires `serviceusage.services.enable`, normally
+through **Service Usage Admin** or **Owner**.
 
 Create a **Web application** OAuth client. Enter
 `{{ gram.oauth.callback_url }}` directly under **Authorized redirect URIs**.
@@ -68,10 +63,13 @@ Create a **Web application** OAuth client. Enter
 The chosen **Audience** must cover every intended connecting account. Choose
 **Internal** only when all those accounts are in the Google Cloud organization
 associated with the project; otherwise use an approved **External**
-configuration. Apply the same coverage check to an existing audience. For an
-**External** audience in **Testing**, add every connecting account under **Test
-users**. Testing supports no more than 100 test users, and these authorizations
-expire seven days after consent.
+configuration. Apply the same coverage check to an existing audience. An
+existing **Personal** audience qualifies only when its single creator account
+is the only connecting account; Google says **Personal** cannot be changed to
+**Internal** or **External**, so use another suitable project if it does not
+qualify. For an **External** audience in **Testing**, add every connecting
+account under **Test users**. Testing supports no more than 100 test users, and
+these authorizations expire seven days after consent.
 
 ## Console walkthrough
 
@@ -108,26 +106,10 @@ Keep it selected throughout the Google steps.
 - Permission gate: the administrator needs
   `serviceusage.services.enable`, normally through **Service Usage Admin** or
   **Owner**.
-- Result and transition: the API and MCP service are enabled. Next, open the
-  project's **IAM** page.
+- Result and transition: the API and MCP service are enabled. Next, configure
+  **Google Auth platform**.
 - Values entered: `People API`. Values copied: none.
 - Screenshot note: **People API** showing **Enable** or its enabled state.
-
-### Grant MCP Tool User access {#grant-mcp-tool-user}
-
-- Go to `https://console.cloud.google.com/iam-admin/iam` and confirm the same
-  project is selected.
-- Click **Grant access**.
-- In **New principals**, enter a connecting user's Google Account email.
-- Click **Select a role**, search for `MCP Tool User`, select **MCP Tool User**,
-  and click **Save**.
-- Repeat for each connecting user. Google's IAM procedure names **Project IAM
-  Admin** as the role required to grant project roles.
-- Result and transition: users can make MCP calls subject to their existing
-  People data access. Next, configure **Google Auth platform**.
-- Values entered: user emails and **MCP Tool User**. Values copied: none.
-- Screenshot note: **Grant access** with **New principals** and **MCP Tool
-  User** visible.
 
 ### Configure the OAuth consent screen {#configure-oauth-consent}
 
@@ -149,8 +131,11 @@ Keep it selected throughout the Google steps.
 - If Google Auth platform was already configured, retain its approved
   **Branding**. Retain its **Audience** only if it covers every intended
   connecting account: **Internal** qualifies only when all those accounts are
-  in the associated Google Cloud organization; otherwise use an approved
-  **External** configuration. Then continue to **Data Access**.
+  in the associated Google Cloud organization, **Personal** qualifies only for
+  the single creator account, and **External** must be approved for the
+  intended users. A **Personal** audience cannot be changed to **Internal** or
+  **External**; use another suitable project if it does not qualify. Then
+  continue to **Data Access**.
 - Open **Data Access** and click **Add or Remove Scopes**.
 - Under **Manually add scopes**, paste the three scope URLs from Server facts.
   Click **Add to Table**, **Update**, then **Save**.
@@ -205,16 +190,14 @@ verbatim.
 Per-guide values:
 
 - Remote URL `https://people.googleapis.com/mcp/v1`; `streamable-http`;
-  shared, not tenanted; `speakeasy_add_server: auto`.
-- Add-server path: catalog presence unresolved, so both bullets (dual
-  conditional) remain.
+  shared, not tenanted; `speakeasy_add_server: custom-remote`.
+- Add-server path: **Hosted remotely** only.
 - Authentication Option `oauth-client` (OAuth) → **User Identity**.
 - Probe outcome (`2026-09-30T21:25:46Z`): an unauthenticated JSON-RPC
   `initialize` POST with `Accept: application/json, text/event-stream`
   returns **200** with no challenge, so the create form preselects **No
-  Identity**. A catalog entry would also preselect **No Identity** because
-  Google offers no client registration. The reader must select **User
-  Identity** on either path.
+  Identity**. The reader must select **User Identity** on the hosted-remote
+  path.
 - PRM `https://people.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
   names issuer `https://accounts.google.com/` and advertises exactly the three
   required scopes.
@@ -245,22 +228,16 @@ Per-guide values:
 In the Speakeasy AI Control Plane sidebar, under **MCP Gateway**, select
 **MCP**, then click **Add new** to open **Add MCP server**.
 
-- If **Google People** is in the catalog, choose **From the catalog**. On the
-  **MCP Catalog** page, find Google People using **Search MCP servers...**,
-  open its entry, and click **Add**. In **Add to Project**, select **User
-  Identity**, click **Add to Project** (click **Skip for now** if a
-  **Guardrails** step appears), then after **Server added successfully** click
-  **Configure MCP settings**.
-- If it is not, choose **Hosted remotely**. On **New remote MCP server**,
-  paste `https://people.googleapis.com/mcp/v1` into **MCP server URL**, leave
-  **User session issuer** at its default, click **Verify connectivity**,
-  change the preselected **No Identity** to **User Identity**, leave
-  **Guardrails** off, and click **Save**.
+Choose **Hosted remotely**. On **New remote MCP server**, paste
+`https://people.googleapis.com/mcp/v1` into **MCP server URL**, leave **User
+session issuer** at its default, click **Verify connectivity**, change the
+preselected **No Identity** to **User Identity**, leave **Guardrails** off, and
+click **Save**.
 
-Either way the server is kept **Disabled** and the result says to finish
-setup in **Settings > Identity**; this is expected.
+The server is kept **Disabled** and the result says to finish setup in
+**Settings > Identity**; this is expected.
 
-<!-- screenshot: the Add MCP server page, or the matching provider catalog entry with User Identity selected -->
+<!-- screenshot: New remote MCP server with the URL verified and User Identity selected -->
 
 ### Connect your credentials {#connect-speakeasy-credentials}
 
@@ -273,8 +250,8 @@ preselected). Paste **Client ID** and **Client secret** from
 above on one line. Click **Save** (**Save changes** if asked to confirm).
 Open **Settings > Danger Zone > Server Availability** and turn on **Enable
 MCP server** so it shows **Enabled**. At first connection, authorize with an
-account granted **MCP Tool User** in {#grant-mcp-tool-user}.
-Provider-specific prompt labels are not documented.
+account that can access the intended Google profile, contacts, and directory
+data. Provider-specific prompt labels are not documented.
 
 Screenshot note: **Settings > Identity** with **User Identity**, the Google
 provider, and **Manual** selected; values redacted.
@@ -284,10 +261,6 @@ limits — see [Google's People API MCP documentation](https://developers.google
 
 ## Research limitations
 
-- Google public documentation cannot establish presence in the private
-  Speakeasy MCP Catalog. The coordinator's safe Pulse inspection found no
-  confident Google People match, so catalog presence remains unknown and both
-  add-server paths are retained. This is not an operator decision.
 - Google documents the OAuth client type, redirect-URI field, credential
   fields, scopes, and first authorization requirement, but not the exact
   provider-specific browser-consent prompt labels. The Writer should preserve
@@ -329,8 +302,12 @@ Documentation-property sweep:
   used because the People setup page prescribes no app-access control step.
 - `doctrine/speakeasy-setup.md` supplies Speakeasy labels and fixed anchors.
 
-All sources were observed at `2026-08-29T15:13:24Z` unless noted. The People
-setup page, PRM, and Google authorization-server metadata were re-verified at
+The 12 provider sources named in GRW-629 were revalidated at
+`2026-12-18T03:55:02Z`. Their current instructions remain consistent with this
+dossier; the generic credential page now also documents the AI-agent client
+setting already captured in {#create-oauth-client}. Other sources retain their
+noted observation dates. The People setup page, PRM, and Google
+authorization-server metadata were last verified at
 `2026-09-30T21:25:46Z`:
 
 - `https://developers.google.com/people/v1/configure-mcp-server` — endpoint,
@@ -348,13 +325,17 @@ setup page, PRM, and Google authorization-server metadata were re-verified at
 - `https://developers.google.com/workspace/guides/configure-mcp-security` —
   prompt and response screening.
 - `https://docs.cloud.google.com/mcp/supported-products` — Developer Preview.
-- `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers` — MCP
-  Tool User, DCR limitation, Web client fields, one-time secret, and recovery.
+- `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers` — no
+  MCP Tool User or IAM controls for non-Google Cloud MCP servers, DCR
+  limitation, Web client fields, one-time secret, and recovery.
 - `https://cloud.google.com/service-usage/docs/enable-disable` — API Library,
   labels, and enablement permission.
-- `https://docs.cloud.google.com/iam/docs/grant-role-console` — IAM controls.
-- `https://support.google.com/cloud/answer/15549945` — audiences, Testing cap,
-  and seven-day expiry.
+- `https://docs.cloud.google.com/iam/docs/grant-role-console` — swept but no
+  longer used because Google now says non-Google Cloud MCP servers cannot be
+  controlled with IAM policies or permissions.
+- `https://support.google.com/cloud/answer/15549945` — Internal, External, and
+  Personal audiences; Personal audience immutability; Testing cap; and
+  seven-day expiry.
 - `https://support.google.com/cloud/answer/15549135` — Data Access controls.
 - `https://support.google.com/a/answer/7281227` — app controls; swept only.
 - `https://people.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
@@ -362,9 +343,8 @@ setup page, PRM, and Google authorization-server metadata were re-verified at
 - `https://accounts.google.com/.well-known/oauth-authorization-server` —
   OAuth endpoints and no registration endpoint.
 - `doctrine/speakeasy-setup.md` (gram `main` `68b3f78`, observed
-  2026-09-30T21:25:46Z) — unresolved-catalog dual add-server paths, Identity
-  section, **Manual** client, **Advanced > Scope**, and **Server
-  Availability**.
+  2026-09-30T21:25:46Z) — custom-remote add-server path, Identity section,
+  **Manual** client, **Advanced > Scope**, and **Server Availability**.
 - `https://developers.google.com/workspace/preview` — observed
   2026-09-30T21:25:46Z; Developer Preview application, terms, Google Groups
   requirement, verification and project-registration sequence, and **People
