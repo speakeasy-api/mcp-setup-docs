@@ -33,6 +33,7 @@ var generatedSlugs = []GuideSlug{
 	"google-compute-engine",
 	"google-docs",
 	"google-drive",
+	"google-drive-speakeasy-hosted",
 	"google-people",
 	"google-sheets",
 	"google-slides",
@@ -61,12 +62,14 @@ var generatedSlugs = []GuideSlug{
 	"sentry",
 	"slack",
 	"snowflake",
+	"speakeasy-google-sheets",
 	"vanta",
 	"wiz",
 	"work-iq",
 	"x",
 	"x-docs",
 	"zapier",
+	"zoom",
 }
 
 type generatedRemote struct {
@@ -484,6 +487,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"google-drive-speakeasy-hosted": {
+		Slug:               "google-drive-speakeasy-hosted",
+		Title:              "Google Drive (Speakeasy-hosted)",
+		Summary:            "Connect Speakeasy's hosted Google Drive MCP server to search and read files through each person's Google account.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.speakeasy/google-drive"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://catalog.speakeasy.com/drive/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"google-people": {
 		Slug:               "google-people",
 		Title:              "Google People",
@@ -895,6 +912,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"speakeasy-google-sheets": {
+		Slug:               "speakeasy-google-sheets",
+		Title:              "Google Sheets via Speakeasy",
+		Summary:            "Connect Google Sheets through Speakeasy's hosted MCP server so each person can read and edit spreadsheets with their Google account.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.speakeasy/google-sheets"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://catalog.speakeasy.com/sheets/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "delegated-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"vanta": {
 		Slug:               "vanta",
 		Title:              "Vanta",
@@ -981,6 +1012,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "oauth-dcr", Kind: "oauth", ClientRegistration: "dynamic", UpstreamSetup: "none", SpeakeasySetup: "dcr"},
 		},
 	},
+	"zoom": {
+		Slug:               "zoom",
+		Title:              "Zoom",
+		Summary:            "Connect Zoom so users can search and work with permitted meetings, recordings, and Zoom Workspace content through Zoom's hosted MCP server.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.zoom/mcp"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://mcp.zoom.us/mcp/zoom/streamable", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-general-app", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 }
 
 var generatedAliasToSlug = map[string]GuideSlug{
@@ -1018,7 +1063,10 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"com.pulsemcp.mirror/x-docs":            "x-docs",
 	"com.pulsemcp.mirror/xdevplatform-xmcp": "x",
 	"com.pulsemcp.mirror/zapier":            "zapier",
+	"com.speakeasy/google-drive":            "google-drive-speakeasy-hosted",
+	"com.speakeasy/google-sheets":           "speakeasy-google-sheets",
 	"com.x/mcp":                             "x",
+	"com.zoom/mcp":                          "zoom",
 	"io.fly.mcp/fly":                        "fly",
 	"io.github.github/github-mcp-server":    "github",
 	"io.modernloop/mcp":                     "modernloop",
@@ -1115,8 +1163,14 @@ var generatedURLToRefs = map[string][]ServerRef{
 	"https://calendarmcp.googleapis.com/mcp/v1": {
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
+	"https://catalog.speakeasy.com/drive/mcp": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
 	"https://catalog.speakeasy.com/m365/mcp": {
 		{Guide: "microsoft-365", Remote: "hosted"},
+	},
+	"https://catalog.speakeasy.com/sheets/mcp": {
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"https://compute.googleapis.com/mcp": {
 		{Guide: "google-compute-engine", Remote: "hosted"},
@@ -1270,6 +1324,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://mcp.zapier.com/api/v1/connect": {
 		{Guide: "zapier", Remote: "hosted"},
+	},
+	"https://mcp.zoom.us/mcp/zoom/streamable": {
+		{Guide: "zoom", Remote: "hosted"},
 	},
 	"https://people.googleapis.com/mcp/v1": {
 		{Guide: "google-people", Remote: "hosted"},
@@ -1445,6 +1502,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Box docs index": {
 		{Guide: "box", Remote: "hosted"},
 	},
+	"Build your app": {
+		{Guide: "zoom", Remote: "hosted"},
+	},
 	"CREATE MCP SERVER": {
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
 	},
@@ -1480,7 +1540,11 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-docs", Remote: "hosted"},
 	},
 	"Choose Google Drive API scopes": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive", Remote: "hosted"},
+	},
+	"Choose Google Sheets API scopes": {
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Choose Google Slides API scopes": {
 		{Guide: "google-slides", Remote: "hosted"},
@@ -1556,6 +1620,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
 	},
+	"Configure OAuth consent": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
 	"Configure Postman": {
 		{Guide: "salesforce", Remote: "data360-production"},
 		{Guide: "salesforce", Remote: "data360-sandbox"},
@@ -1612,6 +1679,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-people", Remote: "hosted"},
 		{Guide: "google-sheets", Remote: "hosted"},
 		{Guide: "google-slides", Remote: "hosted"},
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Configure the Okta Managed MCP Server": {
 		{Guide: "okta", Remote: "managed"},
@@ -1682,6 +1750,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Control Atlassian MCP server settings": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
+	"Control third-party and internal app access": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
 	"Control which apps access Google Workspace data": {
 		{Guide: "google-calendar", Remote: "hosted"},
 		{Guide: "google-docs", Remote: "hosted"},
@@ -1696,6 +1767,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Create Integration Records for Applications to Use OAuth 2.0": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
+	"Create a Google Cloud project": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
 	"Create a custom MCP connector": {
 		{Guide: "hubspot", Remote: "hosted"},
 	},
@@ -1705,6 +1779,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Create access credentials": {
 		{Guide: "google-docs", Remote: "hosted"},
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-drive", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 	},
@@ -1797,6 +1872,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "datadog", Remote: "us3"},
 		{Guide: "datadog", Remote: "us5"},
 	},
+	"Default Zoom MCP General App template": {
+		{Guide: "zoom", Remote: "hosted"},
+	},
 	"Developer Console": {
 		{Guide: "x", Remote: "hosted"},
 	},
@@ -1838,6 +1916,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Enable Google Workspace APIs": {
 		{Guide: "google-docs", Remote: "hosted"},
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
 	},
 	"Enable and disable services": {
@@ -1965,6 +2044,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Gmail MCP protected-resource metadata": {
 		{Guide: "gmail", Remote: "gmail"},
 	},
+	"Google Auth platform audience settings": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
 	"Google Calendar MCP protected-resource metadata": {
 		{Guide: "google-calendar", Remote: "hosted"},
 	},
@@ -2000,6 +2082,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Google OAuth authorization-server metadata": {
 		{Guide: "gmail", Remote: "gmail"},
 		{Guide: "google-calendar", Remote: "hosted"},
+	},
+	"Google OpenID Connect discovery": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
+	"Google OpenID configuration": {
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Google People API MCP protected-resource metadata": {
 		{Guide: "google-people", Remote: "hosted"},
@@ -2284,6 +2372,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Manage OAuth Clients": {
 		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-calendar", Remote: "hosted"},
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Manage tool access": {
 		{Guide: "box", Remote: "hosted"},
@@ -2345,6 +2434,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"OAuth": {
 		{Guide: "asana", Remote: "hosted"},
+		{Guide: "zoom", Remote: "hosted"},
 	},
 	"OAuth 2.0 Authorization Code Flow with PKCE": {
 		{Guide: "x", Remote: "hosted"},
@@ -2357,6 +2447,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"OAuth Functionality": {
 		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"OAuth client settings": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
+	"OAuth information manifest schema": {
+		{Guide: "zoom", Remote: "hosted"},
 	},
 	"OAuth protected resource metadata": {
 		{Guide: "microsoft-mcp-server-for-it-admins", Remote: "hosted"},
@@ -2516,6 +2612,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Required Features and Permissions": {
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
+	},
+	"Restricted scope verification": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 	},
 	"Revoke access to a Google Cloud project": {
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -2877,6 +2976,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Speakeasy Add a credential sheet": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
+	"Speakeasy Google Drive catalogue entry": {
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+	},
+	"Speakeasy Google Sheets catalogue entry": {
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
+	},
 	"Speakeasy MCP Catalog Atlassian entry publication state": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
@@ -2943,6 +3048,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Speakeasy setup canonical file": {
 		{Guide: "google-calendar", Remote: "hosted"},
+		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "microsoft-365", Remote: "hosted"},
 		{Guide: "netsuite", Remote: "mcp-standard-tools"},
 	},
@@ -3013,6 +3119,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "wiz", Remote: "hosted"},
 		{Guide: "x-docs", Remote: "docs"},
 		{Guide: "x", Remote: "hosted"},
+	},
+	"Speakeasy-hosted Google Sheets MCP endpoint": {
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
 	"Specify IP addresses for product access": {
 		{Guide: "atlassian", Remote: "rovo"},
@@ -3121,6 +3230,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Using Asana's MCP Server": {
 		{Guide: "asana", Remote: "hosted"},
 	},
+	"Using OAuth 2.0 for Web Server Applications": {
+		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
+	},
 	"Using OAuth 2.0 to Access Google APIs": {
 		{Guide: "google-big-query", Remote: "hosted"},
 		{Guide: "google-compute-engine", Remote: "hosted"},
@@ -3189,6 +3301,12 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"X Docs MCP": {
 		{Guide: "x-docs", Remote: "docs"},
+	},
+	"Zoom MCP Server": {
+		{Guide: "zoom", Remote: "hosted"},
+	},
+	"Zoom MCP guidance": {
+		{Guide: "zoom", Remote: "hosted"},
 	},
 	"ai.fathom/mcp": {
 		{Guide: "fathom", Remote: "hosted"},
