@@ -1,16 +1,25 @@
 ---
 research_version: 1
 slug: google-docs
-researched_at: 2026-12-18T03:24:20Z
+researched_at: 2026-12-18T04:51:33Z
 ---
 
 # Google Docs — Research Dossier
 
 ## Server facts
 
-- **Remote URL:** `https://docsmcp.googleapis.com/mcp/v1`. Google publishes
-  one shared public endpoint; it is not region-, instance-, or
-  organization-specific, so the remote is not tenanted.
+- **Selected remote URL:** `https://docsmcp.googleapis.com/mcp/v1self`. Google
+  publishes `/mcp/v1` as the primary endpoint for hosts that support MCP form
+  elicitation and `/mcp/v1self` as a limited fallback for hosts that do not.
+  The Speakeasy AI Control Plane cannot display Google's form-elicitation
+  prompts, so this guide selects the fallback. Both URLs are shared public
+  endpoints and are not tenanted.
+- **Self-mode limits:** `/mcp/v1self` exposes `read_doc` and `update_doc`, but
+  only calls and results that work without form elicitation under the active
+  policy. A call can still require approval based on policy or its target
+  resource. In particular, an edit to a shared document can be blocked instead
+  of prompting. `/mcp/v1` exposes the full tool behavior but is unsuitable
+  until the host supports form elicitation.
 - **Transport:** Google labels the remote transport **HTTP**. Metadata uses the
   schema's `streamable-http` value for this remote HTTP MCP endpoint.
 - **Launch stage:** Generally Available. Google's shared Workspace MCP setup
@@ -30,7 +39,7 @@ researched_at: 2026-12-18T03:24:20Z
   to the Docs resources they will use; the server inherits that user's
   permissions and data-governance controls.
 - **OAuth discovery:** Protected-resource metadata is published at
-  `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`.
+  `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`.
   It names `https://accounts.google.com/` as the authorization server, so the
   Control Plane can offer discovered endpoints. Client registration remains
   manual.
@@ -190,16 +199,19 @@ the retired **Authentication** / **Attach Remote Identity Provider** flow.
 
 Per-guide values:
 
-- Remote URL: `https://docsmcp.googleapis.com/mcp/v1` (shared public endpoint, not tenanted).
+- Remote URL: `https://docsmcp.googleapis.com/mcp/v1self` (shared public
+  fallback endpoint, not tenanted). The Control Plane cannot display Google's
+  form-elicitation prompts, so `/mcp/v1` is not selected.
 - Add-server path: Custom remote only (**Hosted remotely**). `speakeasy_add_server: custom-remote` is preserved (Pulse
   snapshot had no confident exact catalog match).
 - Authentication Option: `oauth-client` (OAuth) → **User Identity**. Client
   ID and Client secret come from {#copy-client-credentials}.
-- Probe outcome (`2026-09-30T21:25:45Z`): an unauthenticated JSON-RPC `initialize` POST with
-  `Accept: application/json, text/event-stream` returned HTTP 200 with a
-  result (protocol `2025-06-18`), not a 401. The create form therefore
-  preselects **No Identity**; the reader must select **User Identity**.
-- PRM: `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
+- Probe outcome (`2026-12-18T04:51:33Z`): an unauthenticated JSON-RPC
+  `initialize` POST to `/mcp/v1self` with `Accept: application/json,
+  text/event-stream` returned HTTP 200 with a result (protocol `2025-06-18`),
+  not a 401. The create form therefore preselects **No Identity**; the reader
+  must select **User Identity**.
+- PRM: `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self`
   names issuer `https://accounts.google.com/`. The dashboard's discovery
   probes this path-suffixed location (the origin-root location returns an
   error), so the provider picker preselects the Google provider or badges it
@@ -214,9 +226,13 @@ Per-guide values:
   Server Availability** after the Identity section is saved.
 - Token endpoint auth: the issuer advertises `client_secret_post` and
   `client_secret_basic`; the dashboard picks the method automatically.
-- PRM `scopes_supported`: `https://www.googleapis.com/auth/drive.readonly`, `https://www.googleapis.com/auth/documents.readonly`, `https://www.googleapis.com/auth/drive`, `https://www.googleapis.com/auth/documents`. This is
-  broader than the consent-screen configuration (full `drive`), so **Scope**
-  must not be left blank.
+- PRM `scopes_supported`: `https://www.googleapis.com/auth/drive.readonly`,
+  `https://www.googleapis.com/auth/documents.readonly`,
+  `https://www.googleapis.com/auth/drive`,
+  `https://www.googleapis.com/auth/drive.file`, and
+  `https://www.googleapis.com/auth/documents`. This is broader than the
+  consent-screen configuration (full `drive`), so **Scope** must not be left
+  blank.
 - Scope string for **Advanced > Scope** (space-separated, one line):
   `https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/documents.readonly https://www.googleapis.com/auth/documents`
 - Further-reading URL: the provider's MCP setup page listed in Provenance.
@@ -224,7 +240,7 @@ Per-guide values:
 ### Add the server in Speakeasy {#add-server-in-speakeasy}
 
 Under **MCP Gateway**, select **MCP**, click **Add new**, and choose **Hosted
-remotely**. On **New remote MCP server**, paste `https://docsmcp.googleapis.com/mcp/v1` into **MCP server
+remotely**. On **New remote MCP server**, paste `https://docsmcp.googleapis.com/mcp/v1self` into **MCP server
 URL**, leave **User session issuer** at its default, and click **Verify
 connectivity**. Under **Identity**, select **User Identity** (the page
 preselects **No Identity** for this 200-unauthenticated server). Leave
@@ -272,9 +288,10 @@ provider, and **Manual** selected; values redacted.
 - Google calls the transport HTTP but does not name the MCP transport revision
   on the product page. The metadata value uses the schema-supported
   `streamable-http` normalization for the remote HTTP MCP endpoint.
-- Exa could read the public OAuth metadata but could not perform a fresh POST
-  handshake against the MCP endpoint. The provider's current product page is
-  therefore the source for the endpoint and transport facts.
+- A direct unauthenticated `initialize` probe confirmed the self-mode endpoint
+  and protected-resource metadata. Tool discovery exposes both `read_doc` and
+  `update_doc`, but the provider's elicitation guide remains the authority for
+  policy-dependent call and result restrictions.
 - The provider documentation does not state a Google Docs MCP-specific paid
   plan or license gate. `https://developers.google.com/llms.txt` was not
   available during the documentation sweep.
@@ -320,7 +337,8 @@ All sources below were first observed at `2026-08-29T15:13:21Z`:
 - `https://support.google.com/cloud/answer/15549945` — External testing,
   seven-day authorization expiry, and user cap.
 - `https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1`
-  — resource URL, authorization server, bearer method, and advertised scopes.
+  — original resource URL, authorization server, bearer method, and advertised
+  scopes.
 - `https://accounts.google.com/.well-known/oauth-authorization-server` —
   authorization and token endpoints; no dynamic registration endpoint.
 - `doctrine/speakeasy-setup.md` — Control Plane labels and fixed anchors.
@@ -346,6 +364,18 @@ the multi-user Internal-or-External flow and explains when Personal applies.
 The broader Workspace MCP documentation now classifies Docs as generally
 available and no longer requires Developer Preview enrollment or MCP Tool User,
 so those obsolete steps were removed.
+
+Re-observed at `2026-12-18T04:51:33Z` after review:
+
+- `https://developers.google.com/workspace/guides/mcp-elicitation` — primary
+  form-elicitation endpoint, limited self-mode fallback, and policy-dependent
+  approval behavior.
+- `https://developers.google.com/workspace/docs/api/reference/mcp` — Docs
+  `/mcp/v1` and `/mcp/v1self` endpoints and their `read_doc` and `update_doc`
+  toolsets.
+- `https://docsmcp.googleapis.com/mcp/v1self` and its path-suffixed
+  protected-resource metadata — successful initialize response, issuer, bearer
+  method, and advertised scopes.
 Re-observed at `2026-09-30T21:25:45Z` (identity-section refresh): the product MCP setup page,
 `https://developers.google.com/workspace/guides/configure-mcp-servers`,
 `https://docs.cloud.google.com/mcp/set-up-authentication-mcp-servers`, the MCP

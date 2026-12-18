@@ -2,7 +2,7 @@
 schema_version: 1
 slug: google-docs
 title: Google Docs
-summary: Read and update Google Docs through Google's hosted Docs MCP server.
+summary: Read and update Google Docs through Google's self-mode MCP endpoint; actions that require interactive approval, including some shared-document edits, remain unavailable.
 speakeasy_add_server: custom-remote
 credential_setup:
   options:
@@ -37,7 +37,7 @@ documentation:
   speakeasy: speakeasy.md
 remotes:
   - id: hosted
-    url: https://docsmcp.googleapis.com/mcp/v1
+    url: https://docsmcp.googleapis.com/mcp/v1self
     transport: streamable-http
     tenanted: false
     authentication:
@@ -48,11 +48,26 @@ remotes:
         name: Configure the Google Docs MCP server
         classification: official
         observed_at: "2026-12-18T03:24:20Z"
-      - source: endpoint-observation
-        locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
-        name: Google Docs MCP protected-resource metadata
+      - source: provider-documentation
+        locator: https://developers.google.com/workspace/guides/mcp-elicitation
+        name: Handle user approvals with MCP form elicitation
         classification: official
-        observed_at: "2026-09-30T21:25:45Z"
+        observed_at: "2026-12-18T04:51:33Z"
+      - source: provider-documentation
+        locator: https://developers.google.com/workspace/docs/api/reference/mcp
+        name: Google Docs MCP reference
+        classification: official
+        observed_at: "2026-12-18T04:51:33Z"
+      - source: endpoint-observation
+        locator: https://docsmcp.googleapis.com/mcp/v1self
+        name: Google Docs MCP self-mode endpoint
+        classification: official
+        observed_at: "2026-12-18T04:51:33Z"
+      - source: endpoint-observation
+        locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+        name: Google Docs MCP self-mode protected-resource metadata
+        classification: official
+        observed_at: "2026-12-18T04:51:33Z"
 provenance:
   - source: provider-documentation
     locator: https://support.google.com/cloud/answer/15549257#agentic-client
@@ -69,6 +84,16 @@ provenance:
     name: Configure the Google Workspace MCP servers
     classification: official
     observed_at: "2026-12-18T03:24:20Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/guides/mcp-elicitation
+    name: Handle user approvals with MCP form elicitation
+    classification: official
+    observed_at: "2026-12-18T04:51:33Z"
+  - source: provider-documentation
+    locator: https://developers.google.com/workspace/docs/api/reference/mcp
+    name: Google Docs MCP reference
+    classification: official
+    observed_at: "2026-12-18T04:51:33Z"
   - source: provider-documentation
     locator: https://developers.google.com/workspace/guides/configure-oauth-consent
     name: Configure the OAuth consent screen and choose scopes
@@ -115,10 +140,10 @@ provenance:
     classification: official
     observed_at: "2026-12-18T03:24:20Z"
   - source: endpoint-observation
-    locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1
-    name: Google Docs MCP protected-resource metadata
+    locator: https://docsmcp.googleapis.com/.well-known/oauth-protected-resource/mcp/v1self
+    name: Google Docs MCP self-mode protected-resource metadata
     classification: official
-    observed_at: "2026-09-30T21:25:45Z"
+    observed_at: "2026-12-18T04:51:33Z"
   - source: endpoint-observation
     locator: https://accounts.google.com/.well-known/oauth-authorization-server
     name: Google authorization-server metadata

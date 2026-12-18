@@ -8,8 +8,15 @@
 4. On **New remote MCP server**, paste this URL into **MCP server URL**:
 
    ```
-   https://docsmcp.googleapis.com/mcp/v1
+   https://docsmcp.googleapis.com/mcp/v1self
    ```
+
+   The Speakeasy AI Control Plane cannot display Google's
+   [form-elicitation approval prompts](https://developers.google.com/workspace/guides/mcp-elicitation),
+   so use this limited self-mode endpoint instead of
+   `/mcp/v1`. It exposes `read_doc` and `update_doc`, but Google can still
+   block a call that requires approval under the active policy or for its
+   target resource. This includes some edits to shared documents.
 
 5. Leave **User session issuer** at its default.
 6. Click **Verify connectivity**.
