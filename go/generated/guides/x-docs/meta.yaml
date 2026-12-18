@@ -4,6 +4,7 @@ slug: x-docs
 title: X Docs
 summary: Connect X's public documentation MCP server for searching and reading X API documentation.
 aliases:
+  - com.x.docs/mcp
   - com.pulsemcp.mirror/x-docs
 speakeasy_add_server: catalog
 credential_setup:

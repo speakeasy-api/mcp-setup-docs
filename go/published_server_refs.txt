@@ -85,6 +85,7 @@ sentry/hosted
 slack/hosted
 snowflake/cortex-agent-mcp
 speakeasy-google-sheets/hosted
+speakeasy-google-slides/hosted
 vanta/australia
 vanta/europe
 vanta/united-states

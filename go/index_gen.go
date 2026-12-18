@@ -63,6 +63,7 @@ var generatedSlugs = []GuideSlug{
 	"slack",
 	"snowflake",
 	"speakeasy-google-sheets",
+	"speakeasy-google-slides",
 	"vanta",
 	"wiz",
 	"work-iq",
@@ -926,6 +927,20 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 			{ID: "delegated-oauth", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
 		},
 	},
+	"speakeasy-google-slides": {
+		Slug:               "speakeasy-google-slides",
+		Title:              "Speakeasy-hosted Google Slides",
+		Summary:            "Connect Google Slides through Speakeasy's hosted Google Slides MCP server using your organization's Google OAuth client.",
+		SpeakeasyAddServer: "catalog",
+		SetupRequired:      true,
+		Aliases:            []string{"com.speakeasy/google-slides"},
+		Remotes: []generatedRemote{
+			{ID: "hosted", URL: "https://catalog.speakeasy.com/slides/mcp", Transport: "streamable-http", Tenanted: false},
+		},
+		CredentialOptions: []generatedCredentialOption{
+			{ID: "oauth-client", Kind: "oauth", ClientRegistration: "manual", UpstreamSetup: "provider-steps", SpeakeasySetup: "manual-oauth"},
+		},
+	},
 	"vanta": {
 		Slug:               "vanta",
 		Title:              "Vanta",
@@ -990,7 +1005,7 @@ var generatedGuides = map[GuideSlug]generatedGuide{
 		Summary:            "Connect X's public documentation MCP server for searching and reading X API documentation.",
 		SpeakeasyAddServer: "catalog",
 		SetupRequired:      false,
-		Aliases:            []string{"com.pulsemcp.mirror/x-docs"},
+		Aliases:            []string{"com.x.docs/mcp", "com.pulsemcp.mirror/x-docs"},
 		Remotes: []generatedRemote{
 			{ID: "docs", URL: "https://docs.x.com/mcp", Transport: "streamable-http", Tenanted: false},
 		},
@@ -1065,6 +1080,8 @@ var generatedAliasToSlug = map[string]GuideSlug{
 	"com.pulsemcp.mirror/zapier":            "zapier",
 	"com.speakeasy/google-drive":            "google-drive-speakeasy-hosted",
 	"com.speakeasy/google-sheets":           "speakeasy-google-sheets",
+	"com.speakeasy/google-slides":           "speakeasy-google-slides",
+	"com.x.docs/mcp":                        "x-docs",
 	"com.x/mcp":                             "x",
 	"com.zoom/mcp":                          "zoom",
 	"io.fly.mcp/fly":                        "fly",
@@ -1171,6 +1188,9 @@ var generatedURLToRefs = map[string][]ServerRef{
 	},
 	"https://catalog.speakeasy.com/sheets/mcp": {
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
+	},
+	"https://catalog.speakeasy.com/slides/mcp": {
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"https://compute.googleapis.com/mcp": {
 		{Guide: "google-compute-engine", Remote: "hosted"},
@@ -1622,6 +1642,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Configure OAuth consent": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"Configure Postman": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -1918,6 +1939,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "google-docs", Remote: "hosted"},
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
 		{Guide: "google-people", Remote: "hosted"},
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"Enable and disable services": {
 		{Guide: "google-big-query", Remote: "hosted"},
@@ -2088,6 +2110,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Google OpenID configuration": {
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"Google People API MCP protected-resource metadata": {
 		{Guide: "google-people", Remote: "hosted"},
@@ -2097,6 +2120,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Google Sheets MCP protected-resource metadata": {
 		{Guide: "google-sheets", Remote: "hosted"},
+	},
+	"Google Slides API scopes": {
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"Google Slides MCP endpoint": {
 		{Guide: "google-slides", Remote: "hosted"},
@@ -2217,6 +2243,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Higgsfield protected-resource metadata": {
 		{Guide: "higgsfield", Remote: "hosted"},
+	},
+	"Hosted Google Slides authentication contract": {
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"Hosted MCP server": {
 		{Guide: "elevenlabs", Remote: "europe"},
@@ -2442,11 +2471,17 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"OAuth 2.0 Scopes for Google APIs": {
 		{Guide: "google-big-query", Remote: "hosted"},
 	},
+	"OAuth 2.0 for web server applications": {
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
+	},
 	"OAuth Architecture: MCP OAuth vs Sentry OAuth": {
 		{Guide: "sentry", Remote: "hosted"},
 	},
 	"OAuth Functionality": {
 		{Guide: "pagerduty", Remote: "hosted-us"},
+	},
+	"OAuth client secret handling and rotation": {
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"OAuth client settings": {
 		{Guide: "google-drive-speakeasy-hosted", Remote: "hosted"},
@@ -2982,6 +3017,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	"Speakeasy Google Sheets catalogue entry": {
 		{Guide: "speakeasy-google-sheets", Remote: "hosted"},
 	},
+	"Speakeasy Google Slides catalogue entry": {
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
+	},
 	"Speakeasy MCP Catalog Atlassian entry publication state": {
 		{Guide: "atlassian", Remote: "rovo"},
 	},
@@ -2993,6 +3031,9 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 	},
 	"Speakeasy MCP server Credentials section": {
 		{Guide: "atlassian", Remote: "rovo"},
+	},
+	"Speakeasy OAuth client capabilities": {
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 	},
 	"Speakeasy Salesforce application installation and mandatory support OAuth handoff": {
 		{Guide: "salesforce", Remote: "data360-production"},
@@ -3113,6 +3154,7 @@ var generatedProvenanceToRefs = map[string][]ServerRef{
 		{Guide: "salesforce", Remote: "tableau-next-sandbox"},
 		{Guide: "sentry", Remote: "hosted"},
 		{Guide: "snowflake", Remote: "cortex-agent-mcp"},
+		{Guide: "speakeasy-google-slides", Remote: "hosted"},
 		{Guide: "vanta", Remote: "australia"},
 		{Guide: "vanta", Remote: "europe"},
 		{Guide: "vanta", Remote: "united-states"},
